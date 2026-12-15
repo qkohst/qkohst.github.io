@@ -63,6 +63,28 @@
           <button class="btn" type="button" data-status="belum">Belum tayang</button>
           <button class="btn" type="button" data-status="rencana">Belum dibuat</button>
         </div>
+        <div class="filtergrup">
+          <span class="filtergrup__label" id="labelTopik">Topik</span>
+          <div class="topic-picker" id="filterTopik">
+            <button class="topic-picker__trigger" id="topikToggle" type="button" aria-expanded="false" aria-controls="topikMenu" aria-labelledby="labelTopik topikRingkasan">
+              <span id="topikRingkasan">Semua topik</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="topic-picker__selected" id="topikPilihan" hidden></div>
+            <div class="topic-picker__menu" id="topikMenu" role="group" aria-labelledby="labelTopik" hidden>
+              <div class="topic-picker__search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+                <input id="topikCari" type="search" placeholder="Cari topik…" aria-label="Cari topik" aria-controls="topikOpsi" autocomplete="off">
+              </div>
+              <div class="topic-picker__options" id="topikOpsi"></div>
+              <p class="topic-picker__empty" id="topikKosong" hidden>Topik tidak ditemukan.</p>
+              <div class="topic-picker__footer">
+                <span id="topikHasil" role="status"></span>
+                <button type="button" id="topikReset">Reset topik</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -151,10 +173,69 @@
   }
 
   /* ------------------------------------------------------------ filter */
-  var pilihan = { jenis: "semua", status: "semua" };
+  var pilihan = { jenis: "semua", status: "semua", topik: [] };
+
+  var filterTopik = document.getElementById("filterTopik");
+  var topikToggle = document.getElementById("topikToggle");
+  var topikMenu = document.getElementById("topikMenu");
+  var topikCari = document.getElementById("topikCari");
+  var topikOpsi = document.getElementById("topikOpsi");
+  var topikPilihan = document.getElementById("topikPilihan");
+  var topik = semua.map(function (item) { return item.topic; })
+    .filter(function (nama, indeks, daftar) { return !!nama && daftar.indexOf(nama) === indeks; })
+    .sort(function (a, b) { return a.localeCompare(b, "id"); });
+  topikOpsi.innerHTML = topik.map(function (nama, indeks) {
+    var jumlah = semua.filter(function (item) { return item.topic === nama; }).length;
+    return '<label class="topic-picker__option" for="topik-opsi-' + indeks + '">' +
+      '<input id="topik-opsi-' + indeks + '" type="checkbox" value="' + indeks + '">' +
+      '<span class="topic-picker__name">' + esc(nama) + "</span>" +
+      '<span class="topic-picker__count" aria-label="' + jumlah + ' konten">' + jumlah + "</span>" +
+    "</label>";
+  }).join("");
+
+  function cariTopik() {
+    var kata = topikCari.value.trim().toLocaleLowerCase("id");
+    var jumlah = 0;
+    [].forEach.call(topikOpsi.querySelectorAll("label"), function (opsi, indeks) {
+      opsi.hidden = topik[indeks].toLocaleLowerCase("id").indexOf(kata) === -1;
+      if (!opsi.hidden) jumlah++;
+    });
+    document.getElementById("topikKosong").hidden = jumlah !== 0;
+    document.getElementById("topikHasil").textContent = jumlah + " topik";
+  }
+
+  function perbaruiTopik() {
+    document.getElementById("topikRingkasan").textContent = pilihan.topik.length
+      ? pilihan.topik.length + " topik dipilih" : "Semua topik";
+    topikToggle.classList.toggle("has-selection", !!pilihan.topik.length);
+    [].forEach.call(topikOpsi.querySelectorAll("input"), function (input) {
+      input.checked = pilihan.topik.indexOf(topik[Number(input.value)]) !== -1;
+      input.parentElement.classList.toggle("is-selected", input.checked);
+    });
+    topikPilihan.hidden = !pilihan.topik.length;
+    topikPilihan.innerHTML = pilihan.topik.map(function (nama) {
+      return '<button class="topic-picker__chip" type="button" data-topik-remove="' + topik.indexOf(nama) + '" aria-label="Hapus topik ' + esc(nama) + '">' +
+        '<span>' + esc(nama) + '</span><span aria-hidden="true">×</span></button>';
+    }).join("");
+    document.getElementById("topikReset").disabled = !pilihan.topik.length;
+    gambarKalender();
+    gambarPanel();
+    perbaruiRingkasan();
+  }
+
+  function bukaTopik(buka, kembalikanFokus) {
+    topikMenu.hidden = !buka;
+    topikToggle.setAttribute("aria-expanded", String(buka));
+    if (buka) {
+      topikCari.value = "";
+      cariTopik();
+      topikCari.focus();
+    } else if (kembalikanFokus) topikToggle.focus();
+  }
 
   function cocok(item) {
     if (pilihan.jenis !== "semua" && pilihan.jenis !== jenisItem(item)) return false;
+    if (pilihan.topik.length && pilihan.topik.indexOf(item.topic) === -1) return false;
     if (pilihan.status === "semua") return true;
     var s = stateItem(item);
     if (pilihan.status === "belum") return s === "belum" || s === "hari-ini";
@@ -213,8 +294,10 @@
       var chips = isi.slice(0, 3).map(function (it) {
         var m = it.event ? " chip-mini--event" : it.promo ? " chip-mini--promo" : "";
         if (!it.file) m += " chip-mini--rencana";
-        return '<span class="chip-mini' + m + '" style="--accent:' + esc(it.accent || "#00A99D") + '">' +
-          esc(it.topic) + "</span>";
+        return '<span class="chip-mini' + m + '" title="' + esc(it.title) + '" style="--accent:' + esc(it.accent || "#00A99D") + '">' +
+          '<span class="chip-mini__topic">' + esc(it.topic) + "</span>" +
+          '<span class="chip-mini__title">' + esc(it.title) + "</span>" +
+        "</span>";
       }).join("");
 
       var dots = isi.slice(0, 4).map(function (it) {
@@ -339,6 +422,10 @@
       var btn = document.querySelector('.filtercard [' + pasang[0] + '="' + pasang[1] + '"]');
       if (btn) chip.push('<span class="filterchip">' + esc(btn.textContent.trim()) + "</span>");
     });
+    pilihan.topik.slice(0, 2).forEach(function (nama) {
+      chip.push('<span class="filterchip">' + esc(nama) + "</span>");
+    });
+    if (pilihan.topik.length > 2) chip.push('<span class="filterchip">+' + (pilihan.topik.length - 2) + " topik</span>");
 
     document.getElementById("filterSum").innerHTML = chip.length
       ? chip.join("") + '<span class="filtersum__n">' + n + " konten</span>"
@@ -395,20 +482,70 @@
   tombolFilter.addEventListener("click", function () {
     var buka = kartuFilter.classList.toggle("is-open");
     tombolFilter.setAttribute("aria-expanded", String(buka));
+    if (!buka) bukaTopik(false);
   });
 
   pasangTombol("data-filter", "jenis");
   pasangTombol("data-status", "status");
 
+  topikToggle.addEventListener("click", function () { bukaTopik(topikMenu.hidden); });
+  topikCari.addEventListener("input", cariTopik);
+  topikOpsi.addEventListener("change", function (e) {
+    if (!e.target.matches('input[type="checkbox"]')) return;
+    var nama = topik[Number(e.target.value)];
+    if (e.target.checked && pilihan.topik.indexOf(nama) === -1) pilihan.topik.push(nama);
+    else if (!e.target.checked) pilihan.topik = pilihan.topik.filter(function (t) { return t !== nama; });
+    perbaruiTopik();
+  });
+  topikPilihan.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-topik-remove]");
+    if (!btn) return;
+    var nama = topik[Number(btn.getAttribute("data-topik-remove"))];
+    pilihan.topik = pilihan.topik.filter(function (t) { return t !== nama; });
+    perbaruiTopik();
+    topikToggle.focus();
+  });
+  document.getElementById("topikReset").addEventListener("click", function () {
+    pilihan.topik = [];
+    topikCari.value = "";
+    cariTopik();
+    perbaruiTopik();
+    topikCari.focus();
+  });
+  filterTopik.addEventListener("keydown", function (e) {
+    if (e.key === "Tab" && !topikMenu.hidden) {
+      setTimeout(function () {
+        if (!filterTopik.contains(document.activeElement)) bukaTopik(false);
+      }, 0);
+    }
+    if (e.key === "Escape" && !topikMenu.hidden) {
+      e.preventDefault();
+      e.stopPropagation();
+      bukaTopik(false, true);
+    }
+    if (e.key === "ArrowDown" && (e.target === topikToggle || e.target === topikCari)) {
+      e.preventDefault();
+      if (topikMenu.hidden) bukaTopik(true);
+      else {
+        var pertama = topikOpsi.querySelector('label:not([hidden]) input');
+        if (pertama) pertama.focus();
+      }
+    }
+  });
+  document.addEventListener("click", function (e) {
+    if (!filterTopik.contains(e.target)) bukaTopik(false);
+  });
+
   document.getElementById("filterClear").addEventListener("click", function () {
-    pilihan = { jenis: "semua", status: "semua" };
+    pilihan = { jenis: "semua", status: "semua", topik: [] };
+    topikCari.value = "";
+    cariTopik();
+    bukaTopik(false);
     [].forEach.call(document.querySelectorAll(".filtercard [data-filter], .filtercard [data-status]"),
       function (b) {
         b.classList.toggle("is-active", b.getAttribute("data-filter") === "semua" || b.getAttribute("data-status") === "semua");
       });
-    gambarKalender();
-    gambarPanel();
-    perbaruiRingkasan();
+    perbaruiTopik();
   });
 
   /* ------------------------------------------------- tooltip mengambang
@@ -474,9 +611,8 @@
   window.addEventListener("scroll", cekKeAtas, { passive: true });
   cekKeAtas();
 
-  gambarKalender();
-  gambarPanel();
-  perbaruiRingkasan();
+  cariTopik();
+  perbaruiTopik();
   samakanTinggi();
 })();
 </script>

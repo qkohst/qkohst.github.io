@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Minggu, 27 Desember 2026
+     Tema: Database / SQL · Tingkat: Pemula–Menengah · Non-promosi
+     Rencana: plan/2026-12-23-sd-2026-12-31-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "index-database-query-lambat",
+  topic: "DATABASE",
+  accent: "#00618A",
+  logo: { brand: "mysql" },
+  level: "Pemula–Menengah",
+  day: "Minggu",
+  date: "27 Desember 2026",
+  headline: "Query Lambat Padahal Datanya Sedikit",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Halaman pencarian siswa terasa berat, padahal datanya cuma belasan ribu baris. 🐢\n" +
+    "Saya sempat curiga ke server, ke framework, ke koneksi — ternyata cuma kurang satu index.\n\n" +
+    "Index itu seperti daftar isi buku. Tanpa daftar isi, database membaca seluruh halaman " +
+    "cuma untuk menemukan satu nama.\n\n" +
+    "Di carousel ini: cara membaca EXPLAIN, kolom mana yang layak di-index, dan kenapa " +
+    "meng-index semua kolom justru bikin masalah baru.\n\n" +
+    "Tabel mana di proyekmu yang paling sering dicari? Komen di bawah 👇",
+
+  hashtags: ["#database", "#mysql", "#sql", "#optimasi"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "10.000 BARIS SAJA\nSUDAH ==LEMOT==?\nCEK ==INDEX==-NYA",
+      blocks: [
+        {
+          type: "lead",
+          text: "Query lambat sering dikira masalah server. Padahal database-nya memang sedang membaca *semua* baris, satu per satu."
+        }
+      ]
+    },
+
+    /* -------------------------------------------------- 02 — ANALOGI -- */
+    {
+      type: "content",
+      step: "01",
+      title: "Index = ==daftar isi== buku",
+      blocks: [
+        {
+          type: "text",
+          text: "Mencari satu bab tanpa daftar isi? Buka halaman satu per satu sampai ketemu. Begitulah database tanpa index."
+        },
+        {
+          type: "list",
+          variant: "num",
+          items: [
+            "**Tanpa index** — periksa seluruh baris (*full table scan*)",
+            "**Dengan index** — lompat langsung ke lokasi datanya",
+            "Bedanya makin terasa seiring data bertambah"
+          ]
+        }
+      ]
+    },
+
+    /* -------------------------------------------------- 03 — EXPLAIN -- */
+    {
+      type: "content",
+      step: "02",
+      title: "Cek dulu pakai ==EXPLAIN==",
+      blocks: [
+        {
+          type: "code",
+          lang: "sql",
+          file: "mysql",
+          code: `
+EXPLAIN SELECT * FROM siswa
+WHERE nis = '2026001';
+`
+        },
+        {
+          type: "card",
+          text: "Lihat kolom `type`. Kalau isinya **ALL**, berarti seluruh tabel dibaca. Kalau `ref` atau `const`, index-nya terpakai."
+        }
+      ]
+    },
+
+    /* --------------------------------------------- 04 — KOLOM MANA ---- */
+    {
+      type: "content",
+      step: "03",
+      title: "Kolom yang ==layak== di-index",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Dipakai di `WHERE` — misalnya `nis`, `email`, `status`",
+            "Dipakai sebagai penghubung di `JOIN` — `kelas_id`, `guru_id`",
+            "Dipakai untuk mengurutkan di `ORDER BY`"
+          ]
+        },
+        {
+          type: "code",
+          lang: "sql",
+          file: "mysql",
+          tone: "good",
+          code: `
+CREATE INDEX idx_siswa_nis ON siswa (nis);
+`
+        }
+      ]
+    },
+
+    /* --------------------------------------------- 05 — JANGAN ASAL --- */
+    {
+      type: "content",
+      step: "04",
+      title: "Tapi jangan ==asal pasang==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Tiap index memperlambat `INSERT`, `UPDATE`, dan `DELETE`",
+            "Index memakan ruang penyimpanan tambahan",
+            "Kolom dengan isi serba sama (misal `jenis_kelamin`) hampir tidak membantu",
+            "`WHERE YEAR(tanggal) = 2026` membuat index tanggal tidak terpakai"
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------- 06 — HASIL NYATANYA -- */
+    {
+      type: "content",
+      step: "05",
+      title: "Pencarian siswa, ==sebelum & sesudah==",
+      blocks: [
+        {
+          type: "stats",
+          before: { num: "1,8 s", cap: "tanpa index" },
+          after: { num: "40 ms", cap: "dengan index" }
+        },
+        {
+          type: "card",
+          text: "Tabel yang sama, query yang sama, data yang sama. Yang berubah hanya **satu baris** `CREATE INDEX`."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Ukur dulu, ==baru tambahkan==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Jalankan `EXPLAIN` sebelum menebak penyebabnya",
+            "Index kolom yang sering dicari dan dihubungkan",
+            "Tambahkan seperlunya — index bukan hiasan"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Tabel mana yang paling sering dicari di proyekmu?" },
+        { type: "cta", items: ["Simpan buat sesi optimasi", "Bagikan ke teman backend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

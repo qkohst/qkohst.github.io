@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Senin, 28 Desember 2026
+     Tema: Keamanan web · Tingkat: Menengah · Non-promosi
+     Rencana: plan/2026-12-23-sd-2026-12-31-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "waspada-xss",
+  topic: "KEAMANAN WEB",
+  accent: "#D64545",
+  logo: { icon: "security" },
+  level: "Menengah",
+  day: "Senin",
+  date: "28 Desember 2026",
+  headline: "XSS — Saat Input Pengguna Ikut Dieksekusi",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Kalau SQL Injection menyerang database, XSS menyerang pengunjungmu. 😨\n\n" +
+    "Masalahnya sama persis: input pengguna diperlakukan sebagai perintah, bukan sebagai teks. " +
+    "Bedanya, yang mengeksekusi di sini adalah browser korban.\n\n" +
+    "Satu komentar berisi script yang tersimpan di database bisa jalan di layar semua orang " +
+    "yang membuka halaman itu — termasuk admin.\n\n" +
+    "Catatan: contoh di sini untuk dipahami supaya bisa ditambal, bukan untuk dicoba ke punya orang.\n\n" +
+    "Sudah pernah cek bagaimana komentar ditampilkan di proyekmu? Komen di bawah 👇",
+
+  hashtags: ["#cybersecurity", "#websecurity", "#xss", "#owasp"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "KOMENTAR BERISI\n==SCRIPT==.\nWEBSITEMU TAHAN?",
+      blocks: [
+        {
+          type: "lead",
+          text: "XSS terjadi saat tulisan pengunjung ditampilkan mentah, lalu *dijalankan* oleh browser pengunjung lain."
+        }
+      ]
+    },
+
+    /* ------------------------------------------ 02 — APA MASALAHNYA --- */
+    {
+      type: "content",
+      step: "01",
+      title: "Teks yang ==berubah jadi program==",
+      blocks: [
+        {
+          type: "list",
+          variant: "num",
+          items: [
+            "Pengunjung menulis komentar seperti biasa",
+            "Isinya disimpan, lalu ditampilkan apa adanya di halaman",
+            "Browser membacanya sebagai **HTML**, bukan sebagai teks"
+          ]
+        },
+        {
+          type: "card",
+          text: "Korbannya bukan servermu, tapi **pengunjung lain** — termasuk admin yang membuka halaman itu."
+        }
+      ]
+    },
+
+    /* ---------------------------------------- 03 — CONTOH KOMENTAR ---- */
+    {
+      type: "content",
+      step: "02",
+      title: "Komentar yang ==tidak biasa==",
+      blocks: [
+        {
+          type: "code",
+          lang: "text",
+          file: "kolom komentar",
+          tone: "bad",
+          /* Tag penutup script sengaja ditulis dengan garis miring di-escape
+             supaya tidak mengakhiri blok script halaman ini lebih awal.
+             Di slide tetap tampil sebagai tag penutup biasa. */
+          code: `
+Artikelnya bagus!
+<script>kirim(document.cookie)<\/script>
+`
+        },
+        {
+          type: "text",
+          text: "Tersimpan rapi di database. Baru berbahaya saat **ditampilkan** — dan jalan di layar setiap pembaca."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------ 04 — AKIBATNYA -- */
+    {
+      type: "content",
+      step: "03",
+      title: "Yang bisa ==terjadi==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Sesi login pengunjung dicuri, akun diambil alih",
+            "Halaman dialihkan ke situs palsu",
+            "Form palsu disisipkan untuk memancing password",
+            "Tampilan halaman diubah tanpa menyentuh servermu"
+          ]
+        }
+      ]
+    },
+
+    /* ----------------------------------------------- 05 — SOLUSINYA --- */
+    {
+      type: "content",
+      step: "04",
+      title: "Blade sudah ==menjaga==, asal tidak dilangkahi",
+      blocks: [
+        {
+          type: "compare",
+          cols: [
+            { head: "Aman", tone: "good", text: "`{{ $komentar }}`\n\nOtomatis di-*escape*, tampil sebagai teks." },
+            { head: "Bahaya", tone: "bad", text: "`{!! $komentar !!}`\n\nDitampilkan mentah — HTML-nya dijalankan." }
+          ]
+        },
+        {
+          type: "text",
+          text: "Di PHP biasa, padanannya `htmlspecialchars()`. Di React, hindari `dangerouslySetInnerHTML`."
+        }
+      ]
+    },
+
+    /* --------------------------------------- 06 — KALAU HARUS HTML ---- */
+    {
+      type: "content",
+      step: "05",
+      title: "Kalau memang ==harus terima HTML==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Bersihkan dulu dengan *sanitizer* seperti **HTML Purifier**",
+            "Izinkan hanya tag yang perlu: `b`, `i`, `a`, `ul`, `li`",
+            "Bersihkan **saat menampilkan**, bukan hanya saat menyimpan",
+            "Tambahkan `Content-Security-Policy` sebagai lapis kedua"
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Perlakukan input sebagai ==teks==",
+      blocks: [
+        {
+          type: "card",
+          text: "**Semua tulisan dari pengguna adalah teks sampai terbukti sebaliknya.** Kalau harus jadi HTML, bersihkan dulu — jangan percaya begitu saja."
+        },
+        { type: "ask", label: "Giliran kamu", text: "Sudah cek cara komentar ditampilkan di proyekmu?" },
+        { type: "cta", items: ["Simpan buat audit kode", "Bagikan ke tim kamu"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Kamis, 24 Desember 2026
+     Tema: Git / tooling · Tingkat: Pemula · Non-promosi
+     Rencana: plan/2026-12-23-sd-2026-12-31-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "pesan-commit-yang-baik",
+  topic: "GIT",
+  accent: "#F05133",
+  logo: { brand: "git" },
+  level: "Pemula",
+  day: "Kamis",
+  date: "24 Desember 2026",
+  headline: "Pesan Commit yang Dipahami Orang Lain",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Pernah melacak bug sambil buka git log, lalu menemukan sepuluh commit berturut-turut " +
+    "yang isinya cuma \"update\"? 🙃 Saya pernah — dan itu commit saya sendiri setahun sebelumnya.\n\n" +
+    "Pesan commit itu bukan formalitas. Dia catatan untuk kamu yang tiga bulan lagi sudah lupa " +
+    "kenapa baris itu diubah.\n\n" +
+    "Isinya: anatomi pesan yang baik, format conventional commits, dan contoh sebelum–sesudah " +
+    "dari perubahan yang sama.\n\n" +
+    "Pesan commit terakhir kamu bunyinya apa? Jujur saja di komentar 👇",
+
+  hashtags: ["#git", "#github", "#devtips", "#tipsprogramming"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "UPDATE, FIX,\nFIX LAGI.\n==COMMIT-MU==\nBERCERITA APA?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Riwayat commit itu dibaca saat panik — bukan saat santai. Dan yang membacanya biasanya kamu sendiri, beberapa bulan kemudian."
+        }
+      ]
+    },
+
+    /* ----------------------------------------- 02 — KENAPA PENTING ----- */
+    {
+      type: "content",
+      step: "01",
+      title: "Dibaca ==saat panik==",
+      blocks: [
+        {
+          type: "text",
+          text: "Saat ada bug di produksi, yang pertama dibuka adalah riwayat perubahan. Di situlah pesan commit menentukan cepat atau lamanya ketemu."
+        },
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "`update` — update apa, kenapa?",
+            "`fix bug` — bug yang mana?",
+            "`asdf` — sudah jelas tidak membantu siapa pun"
+          ]
+        }
+      ]
+    },
+
+    /* --------------------------------------------- 03 — ANATOMINYA ----- */
+    {
+      type: "content",
+      step: "02",
+      title: "Anatomi pesan yang ==baik==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "git commit",
+          tone: "good",
+          code: `
+feat(absensi): tambah rekap bulanan
+
+Wali kelas sebelumnya merekap manual
+di Excel tiap akhir bulan.
+`
+        },
+        {
+          type: "list",
+          variant: "num",
+          items: [
+            "Baris pertama: ringkas, di bawah 50 karakter",
+            "Baris kedua: **dikosongkan**",
+            "Badan pesan: **alasan** perubahannya, bukan ulangan kodenya"
+          ]
+        }
+      ]
+    },
+
+    /* ----------------------------------------------- 04 — TIPE PESAN -- */
+    {
+      type: "content",
+      step: "03",
+      title: "Tipe yang ==sering dipakai==",
+      blocks: [
+        {
+          type: "table",
+          head: ["Tipe", "Dipakai untuk"],
+          rows: [
+            ["feat", "Fitur baru untuk pengguna"],
+            ["fix", "Perbaikan bug"],
+            ["refactor", "Rapikan kode, perilaku tetap"],
+            ["docs", "Dokumentasi atau komentar"],
+            ["chore", "Dependensi, konfigurasi, tooling"]
+          ]
+        },
+        { type: "text", text: "Formatnya dikenal sebagai *conventional commits* — dipakai banyak tim karena mudah dibaca mesin maupun manusia." }
+      ]
+    },
+
+    /* ------------------------------------------ 05 — SEBELUM–SESUDAH -- */
+    {
+      type: "content",
+      step: "04",
+      title: "Perubahan sama, ==pesan beda==",
+      blocks: [
+        {
+          type: "compare",
+          cols: [
+            { head: "Sebelum", tone: "bad", text: "`update login`\n\nTidak jelas yang diubah apa dan kenapa." },
+            { head: "Sesudah", tone: "good", text: "`fix(login): tolak email yang belum diverifikasi`" }
+          ]
+        },
+        {
+          type: "card",
+          text: "Pesan kedua bisa dipahami **tanpa membuka kodenya** — itu ukuran paling sederhana pesan commit yang baik."
+        }
+      ]
+    },
+
+    /* ------------------------------------------ 06 — SATU PERUBAHAN --- */
+    {
+      type: "content",
+      step: "05",
+      title: "Satu commit = ==satu perubahan==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Jangan campur perbaikan bug dengan rapikan spasi",
+            "Commit kecil lebih mudah di-*revert* kalau bermasalah",
+            "Pakai `git add -p` untuk memilah perubahan yang mau dikirim",
+            "Kerjaan seharian bukan berarti harus jadi satu commit"
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Tulis untuk ==dirimu nanti==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Ringkas di baris pertama, alasan di badan pesan",
+            "Pakai tipe: `feat`, `fix`, `refactor`, `docs`, `chore`",
+            "Satu commit untuk satu perubahan utuh"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Pesan commit terakhir kamu bunyinya apa?" },
+        { type: "cta", items: ["Simpan buat standar tim", "Bagikan ke teman satu repo"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

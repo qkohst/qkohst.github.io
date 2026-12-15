@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Rabu, 16 Desember 2026
+     Tema: fundamental web · Tingkat: Pemula · Non-promosi
+     Rencana: plan/2026-12-15-sd-2026-12-22-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "frontend-backend-fullstack",
+  topic: "FRONTEND & BACKEND",
+  accent: "#00A99D",
+  logo: { icon: "api" },
+  level: "Pemula",
+  day: "Rabu",
+  date: "16 Desember 2026",
+  headline: "Frontend, Backend, Fullstack — Bedanya Apa?",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Tiga istilah yang paling sering bikin bingung waktu baru mulai: frontend, backend, fullstack. 🤔\n\n" +
+    "Padahal pembagiannya sederhana — yang dilihat pengunjung, dan yang bekerja di belakangnya.\n\n" +
+    "Saya jelaskan pakai analogi etalase dan gudang, lengkap dengan contoh siapa mengerjakan apa " +
+    "saat membuat satu fitur login. Ini penjelasan yang biasa saya pakai ke anak magang di hari pertama.\n\n" +
+    "Kamu lebih condong ke sisi yang mana? Komen di bawah 👇\n" +
+    "Simpan buat dibaca lagi nanti.",
+
+  hashtags: ["#webdeveloper", "#belajarcoding", "#frontend", "#backenddeveloper"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "FRONTEND, BACKEND,\n==FULLSTACK==.\nBEDANYA APA?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Tiga istilah yang paling sering bikin bingung waktu baru mulai. Padahal pembagiannya cuma soal *siapa mengerjakan bagian yang mana*."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 02 — ANALOGI ---- */
+    {
+      type: "content",
+      step: "01",
+      title: "Etalase dan ==gudang==",
+      blocks: [
+        {
+          type: "compare",
+          cols: [
+            { head: "Frontend", text: "**Etalase toko.** Yang dilihat dan disentuh pengunjung: tampilan, tombol, formulir." },
+            { head: "Backend", text: "**Gudang & kasir.** Yang bekerja di belakang: data, aturan, hitungan, keamanan." }
+          ]
+        },
+        {
+          type: "card",
+          text: "Pengunjung hanya melihat etalase. Tapi kalau gudangnya kacau, etalase serapi apa pun **tetap tidak menolong**."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------ 03 — FRONTEND ---- */
+    {
+      type: "content",
+      step: "02",
+      title: "Frontend mengurus ==yang terlihat==",
+      blocks: [
+        {
+          type: "list",
+          variant: "num",
+          items: [
+            "**HTML** — kerangka halaman",
+            "**CSS** — tampilan, warna, tata letak",
+            "**JavaScript** — interaksi: klik, validasi, animasi"
+          ]
+        },
+        {
+          type: "chips",
+          items: [
+            { text: "Tailwind" },
+            { text: "Bootstrap" },
+            { text: "Vue" },
+            { text: "React" }
+          ]
+        },
+        { type: "text", text: "Jalan di **browser** pengunjung, bukan di servermu." }
+      ]
+    },
+
+    /* ------------------------------------------------- 04 — BACKEND ---- */
+    {
+      type: "content",
+      step: "03",
+      title: "Backend mengurus ==aturan dan data==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Menyimpan dan mengambil data dari database",
+            "Menentukan siapa boleh mengakses apa",
+            "Menghitung, memvalidasi, membuat laporan",
+            "Menyediakan data untuk aplikasi lain"
+          ]
+        },
+        {
+          type: "chips",
+          items: [
+            { text: "PHP / Laravel" },
+            { text: "Node.js" },
+            { text: "SQL" }
+          ]
+        }
+      ]
+    },
+
+    /* ----------------------------------------------- 05 — FULLSTACK ---- */
+    {
+      type: "content",
+      step: "04",
+      title: "Lalu ==fullstack==?",
+      blocks: [
+        {
+          type: "card",
+          text: "Fullstack bukan berarti **jago di semuanya**. Artinya kamu paham dua sisi dan bisa menyambungkannya."
+        },
+        {
+          type: "text",
+          text: "Kenyataannya hampir semua fullstack punya sisi yang lebih kuat. Saya sendiri lebih condong ke backend, dan itu bukan masalah."
+        }
+      ]
+    },
+
+    /* --------------------------------------- 06 — SIAPA MENGERJAKAN --- */
+    {
+      type: "content",
+      step: "05",
+      title: "Satu fitur login, ==dua sisi==",
+      blocks: [
+        {
+          type: "table",
+          head: ["Bagian", "Frontend", "Backend"],
+          rows: [
+            ["Form", "Bikin & validasi isian", "Cek ke database"],
+            ["Password", "Sembunyikan ketikan", "Cocokkan & amankan"],
+            ["Gagal", "Tampilkan pesannya", "Tentukan alasannya"]
+          ]
+        },
+        { type: "text", text: "Satu fitur, dua pekerjaan berbeda. Karena itu keduanya harus saling mengerti." }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Intinya ==tiga kalimat==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "**Frontend** — yang dilihat dan disentuh pengunjung",
+            "**Backend** — yang mengatur data dan aturannya",
+            "**Fullstack** — paham dua sisi, biasanya kuat di salah satunya"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Kamu lebih condong ke sisi yang mana?" },
+        { type: "cta", items: ["Simpan buat dibaca lagi", "Bagikan ke yang baru mulai"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

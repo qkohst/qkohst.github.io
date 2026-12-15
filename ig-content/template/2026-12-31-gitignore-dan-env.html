@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Kamis, 31 Desember 2026
+     Tema: Git / tooling · Tingkat: Pemula–Menengah · Non-promosi
+     Penutup tahun — nada ucapan secukupnya di slide terakhir.
+     Rencana: plan/2026-12-23-sd-2026-12-31-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "gitignore-dan-env",
+  topic: "GIT",
+  accent: "#F05133",
+  logo: { brand: "git" },
+  level: "Pemula–Menengah",
+  day: "Kamis",
+  date: "31 Desember 2026",
+  headline: "File yang Tidak Boleh Ikut Ter-Commit",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Tutup tahun dengan repo yang bersih. 🧹\n\n" +
+    "File .env itu isinya kunci database, kunci pembayaran, dan token layanan pihak ketiga. " +
+    "Sekali ikut ter-push, dia tersimpan di riwayat — walaupun kamu hapus di commit berikutnya.\n\n" +
+    "Isinya: daftar file yang tidak boleh masuk repo, .gitignore untuk proyek Laravel, " +
+    "cara menanganinya kalau terlanjur, dan kenapa menghapus saja tidak cukup.\n\n" +
+    "Terima kasih sudah mampir, berkomentar, dan menyimpan postingan sepanjang 2026. " +
+    "Sampai jumpa di konten tahun depan 🙏\n\n" +
+    "Pernah hampir ter-push .env? Cerita di komentar 👇",
+
+  hashtags: ["#git", "#github", "#devtips", "#websecurity"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "FILE .ENV KAMU\nIKUT NAIK KE\n==GITHUB==?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Isinya kunci database, kunci pembayaran, dan token layanan lain. Sekali ter-push, dia tercatat di *riwayat* — bukan cuma di file terakhir."
+        }
+      ]
+    },
+
+    /* ------------------------------------------ 02 — YANG DILARANG ---- */
+    {
+      type: "content",
+      step: "01",
+      title: "Yang ==tidak boleh== masuk repo",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "`.env` dan semua turunannya — kunci dan password",
+            "`vendor/`, `node_modules/` — bisa dipasang ulang kapan saja",
+            "File unggahan pengguna di `storage/app/public`",
+            "Backup database `*.sql` dan file log"
+          ]
+        },
+        { type: "text", text: "Pertanyaan penyaringnya sederhana: **bisa dibuat ulang, atau rahasia?** Kalau ya, jangan di-commit." }
+      ]
+    },
+
+    /* -------------------------------------------- 03 — GITIGNORE ----- */
+    {
+      type: "content",
+      step: "02",
+      title: "`.gitignore` untuk ==proyek Laravel==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: ".gitignore",
+          tone: "good",
+          code: `
+/vendor
+/node_modules
+/public/storage
+/storage/*.key
+.env
+.env.backup
+*.log
+`
+        },
+        { type: "text", text: "Taruh di akar proyek, dan **commit file ini** — biar seluruh tim memakai aturan yang sama." }
+      ]
+    },
+
+    /* ----------------------------------------- 04 — TERLANJUR MASUK -- */
+    {
+      type: "content",
+      step: "03",
+      title: "Kalau ==terlanjur== ter-commit",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+# Keluarkan dari repo, simpan di komputer
+git rm --cached .env
+git commit -m "chore: keluarkan .env dari repo"
+`
+        },
+        {
+          type: "card",
+          text: "Ini menghentikan perubahan berikutnya. Tapi **isi yang lama tetap ada di riwayat** dan masih bisa dibuka siapa pun."
+        }
+      ]
+    },
+
+    /* ----------------------------------------- 05 — GANTI RAHASIANYA - */
+    {
+      type: "content",
+      step: "04",
+      title: "Rahasia yang pernah ter-push ==harus diganti==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Ganti password database, bukan cuma dihapus dari file",
+            "Terbitkan ulang API key layanan pihak ketiga",
+            "Jalankan `php artisan key:generate` untuk `APP_KEY` baru",
+            "Bersihkan riwayatnya dengan `git filter-repo` bila repo-nya publik"
+          ]
+        },
+        { type: "text", text: "Anggap saja rahasia itu **sudah bocor** sejak detik ia ter-push. Itu asumsi yang paling aman." }
+      ]
+    },
+
+    /* ------------------------------------------- 06 — ENV EXAMPLE ---- */
+    {
+      type: "content",
+      step: "05",
+      title: "Tim tetap butuh ==contohnya==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: ".env.example",
+          tone: "good",
+          code: `
+APP_KEY=
+DB_DATABASE=nama_database
+DB_USERNAME=
+DB_PASSWORD=
+`
+        },
+        {
+          type: "card",
+          text: "Nama kuncinya dibagikan, **isinya dikosongkan**. Anggota baru tinggal menyalin jadi `.env` lalu mengisi sendiri."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Tutup tahun",
+      dots: ["tr", "bl"],
+      title: "Mulai 2027 dengan ==repo bersih==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Cek `.gitignore` di tiap proyek yang kamu pegang",
+            "Pastikan `.env` tidak pernah ikut, sekarang maupun di riwayat",
+            "Bagikan `.env.example`, bukan file aslinya"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Pernah hampir ter-push file .env?" },
+        { type: "cta", items: ["Simpan buat cek repo lama", "Terima kasih sudah mampir tahun ini"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

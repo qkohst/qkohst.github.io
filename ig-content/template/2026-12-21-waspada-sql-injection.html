@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     HARI 6 — Senin, 21 Desember 2026
+     Tema: Keamanan web · Tingkat: Menengah · Non-promosi
+     Skema lengkap: lihat komentar di 2026-12-16-apa-itu-rest-api.html
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "waspada-sql-injection",
+  topic: "KEAMANAN WEB",
+  accent: "#D64545",
+  logo: { icon: "security" },
+  level: "Menengah",
+  day: "Senin",
+  date: "21 Desember 2026",
+  headline: "Waspada SQL Injection!",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Form login yang kelihatan baik-baik saja bisa dibobol cuma dengan satu tanda kutip. 😱\n\n" +
+    "SQL Injection masih masuk daftar OWASP Top 10 sampai hari ini — bukan karena susah dicegah, " +
+    "tapi karena masih banyak kode yang menyambung query pakai string.\n\n" +
+    "Di carousel ini saya tunjukkan versi rentannya, kenapa bisa tembus, dan perbaikannya " +
+    "yang sebenarnya cuma beda beberapa baris.\n\n" +
+    "Catatan: contoh di sini untuk dipahami supaya bisa ditambal, bukan untuk dicoba ke punya orang.\n\n" +
+    "Query di proyekmu sudah pakai binding semua? Komen di bawah 👇",
+
+  hashtags: ["#cybersecurity", "#websecurity", "#sqlinjection", "#owasp"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "SATU TANDA KUTIP\nBISA ==MERETAS==\nWEBSITEMU",
+      blocks: [
+        {
+          type: "lead",
+          text: "SQL Injection terjadi saat input pengguna ikut dibaca sebagai *perintah*, bukan sekadar *data*."
+        }
+      ]
+    },
+
+    /* ----------------------------------------- 02 — APA MASALAHNYA ----- */
+    {
+      type: "content",
+      step: "01",
+      title: "Data yang ==berubah jadi perintah==",
+      blocks: [
+        {
+          type: "card",
+          text: "Database tidak bisa membedakan mana yang kamu tulis sebagai kode dan mana yang diketik pengunjung — **kalau keduanya disambung jadi satu teks**."
+        },
+        {
+          type: "list",
+          variant: "num",
+          items: [
+            "Pengunjung mengisi form seperti biasa",
+            "Isiannya disambung langsung ke dalam query",
+            "Database menjalankannya sebagai perintah utuh"
+          ]
+        }
+      ]
+    },
+
+    /* --------------------------------------- 03 — INPUT BERBAHAYA ------ */
+    {
+      type: "content",
+      step: "02",
+      title: "Isian yang ==tidak biasa==",
+      blocks: [
+        {
+          type: "code",
+          lang: "text",
+          file: "form login",
+          tone: "bad",
+          code: `
+Username : admin' --
+Password : (dikosongkan)
+`
+        },
+        {
+          type: "text",
+          text: "Tanda `'` menutup teks lebih awal, lalu `--` membuat sisa query dianggap **komentar** — termasuk pengecekan password-nya."
+        }
+      ]
+    },
+
+    /* ----------------------------------------- 04 — QUERY RENTAN ------- */
+    {
+      type: "content",
+      step: "03",
+      title: "Query yang ==rentan==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "login.php",
+          tone: "bad",
+          code: `
+$sql = "SELECT * FROM users
+        WHERE user = '$user'
+        AND pass = '$pass'";
+`
+        },
+        {
+          type: "card",
+          text: "Setelah isian tadi masuk, pengecekan password **tidak pernah dijalankan** — dan penyerang masuk sebagai admin."
+        }
+      ]
+    },
+
+    /* --------------------------------------------- 05 — SOLUSINYA ----- */
+    {
+      type: "content",
+      step: "04",
+      title: "Pisahkan ==query== dan ==data==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "login.php",
+          tone: "good",
+          code: `
+$stmt = $pdo->prepare(
+    'SELECT * FROM users WHERE user = ?'
+);
+$stmt->execute([$user]);
+`
+        },
+        {
+          type: "text",
+          text: "Dengan *prepared statement*, isian pengguna selalu diperlakukan sebagai **data** — mau berisi tanda kutip atau tidak."
+        }
+      ]
+    },
+
+    /* -------------------------------------- 06 — CHECKLIST KEAMANAN --- */
+    {
+      type: "content",
+      step: "05",
+      title: "Checklist ==sebelum rilis==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Semua query pakai **binding**, tanpa sambung string",
+            "Validasi input sesuai jenisnya (angka, tanggal, pilihan)",
+            "User database aplikasi **bukan** root — beri hak seperlunya",
+            "Error mentah tidak ditampilkan ke pengunjung, cukup dicatat di log"
+          ]
+        },
+        {
+          type: "card",
+          text: "Satu query yang lolos sudah cukup untuk membuka pintu. Periksa **semua** titik input — pencarian dan filter, bukan cuma form login."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Aturannya ==satu kalimat==",
+      blocks: [
+        {
+          type: "card",
+          text: "**Jangan pernah menyambung input pengguna ke dalam query.** Sisanya hanya pelengkap."
+        },
+        { type: "ask", label: "Giliran kamu", text: "Query di proyekmu sudah pakai binding semua?" },
+        { type: "cta", items: ["Simpan buat audit kode", "Bagikan ke tim kamu"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

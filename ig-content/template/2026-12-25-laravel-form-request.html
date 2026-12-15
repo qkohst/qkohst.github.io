@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Jumat, 25 Desember 2026
+     Tema: Laravel / backend · Tingkat: Menengah · Non-promosi
+     Rencana: plan/2026-12-23-sd-2026-12-31-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "laravel-form-request",
+  topic: "LARAVEL",
+  accent: "#FF2D20",
+  logo: { brand: "laravel" },
+  level: "Menengah",
+  day: "Jumat",
+  date: "25 Desember 2026",
+  headline: "Validasi Jangan Ditumpuk di Controller",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Form pendaftaran siswa di sistem sekolah punya 18 field. 😵‍💫\n" +
+    "Dulu semua aturannya saya tumpuk di controller — 40 baris validasi sebelum satu baris simpan.\n\n" +
+    "Begitu dipindah ke Form Request, controller-nya tinggal 3 baris dan aturannya bisa dipakai ulang " +
+    "di endpoint API yang lain.\n\n" +
+    "Bonus: pesan error-nya jadi Bahasa Indonesia yang dimengerti operator sekolah, " +
+    "bukan \"The nis field is required\".\n\n" +
+    "Validasi di proyekmu masih numpuk di controller? Komen di bawah 👇",
+
+  hashtags: ["#laravel", "#php", "#backenddeveloper", "#belajarcoding"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "CONTROLLER KAMU\nISINYA\n==80% VALIDASI==?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Laravel sudah menyiapkan tempat khusus untuk aturan validasi. Sayangnya sering dilewati karena menulis di controller terasa lebih cepat."
+        }
+      ]
+    },
+
+    /* ----------------------------------------- 02 — CONTROLLER GEMUK -- */
+    {
+      type: "content",
+      step: "01",
+      title: "Awalnya cuma ==dua aturan==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "SiswaController.php",
+          tone: "bad",
+          code: `
+public function store(Request $request)
+{
+    $data = $request->validate([
+        'nis'   => 'required|unique:siswa',
+        'nama'  => 'required|max:100',
+        // ... 16 aturan lainnya
+    ]);
+
+    Siswa::create($data);
+}
+`
+        },
+        { type: "text", text: "Setahun kemudian: 40 baris aturan, dan satu baris simpan yang tenggelam di bawahnya." }
+      ]
+    },
+
+    /* --------------------------------------------- 03 — FORM REQUEST -- */
+    {
+      type: "content",
+      step: "02",
+      title: "Pindahkan ke ==Form Request==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+php artisan make:request StoreSiswaRequest
+`
+        },
+        {
+          type: "code",
+          lang: "php",
+          file: "StoreSiswaRequest.php",
+          tone: "good",
+          code: `
+public function rules(): array
+{
+    return [
+        'nis'  => 'required|unique:siswa',
+        'nama' => 'required|max:100',
+    ];
+}
+`
+        }
+      ]
+    },
+
+    /* --------------------------------------- 04 — CONTROLLER RAMPING -- */
+    {
+      type: "content",
+      step: "03",
+      title: "Controller kembali ==ramping==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "SiswaController.php",
+          tone: "good",
+          code: `
+public function store(StoreSiswaRequest $request)
+{
+    Siswa::create($request->validated());
+
+    return back()->with('ok', 'Siswa tersimpan');
+}
+`
+        },
+        {
+          type: "card",
+          text: "Validasi sudah berjalan **sebelum** baris pertama controller dieksekusi. Kalau gagal, Laravel otomatis mengembalikan pesannya."
+        }
+      ]
+    },
+
+    /* -------------------------------------------- 05 — PESAN SENDIRI -- */
+    {
+      type: "content",
+      step: "04",
+      title: "Pesan error ==Bahasa Indonesia==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "StoreSiswaRequest.php",
+          code: `
+public function messages(): array
+{
+    return [
+        'nis.required' => 'NIS wajib diisi.',
+        'nis.unique'   => 'NIS ini sudah terdaftar.',
+    ];
+}
+`
+        },
+        { type: "text", text: "Operator sekolah tidak perlu membaca *\"The nis field is required\"* lagi." }
+      ]
+    },
+
+    /* ------------------------------------------ 06 — SERING TERLUPA --- */
+    {
+      type: "content",
+      step: "05",
+      title: "Aturan yang ==sering kelupaan==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "`unique:siswa,nis,` + id saat **update**, biar data sendiri tidak dianggap duplikat",
+            "`confirmed` untuk password — otomatis mencari `password_confirmation`",
+            "`nullable` = boleh kosong · `sometimes` = divalidasi hanya bila dikirim",
+            "`authorize()` untuk mengecek hak akses, bukan cuma format datanya"
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Aturan punya ==rumahnya sendiri==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Controller mengurus alur, bukan daftar aturan",
+            "Satu Form Request bisa dipakai ulang di web dan API",
+            "Pesan error ditulis untuk pengguna, bukan untuk developer"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Validasi di proyekmu masih di controller?" },
+        { type: "cta", items: ["Simpan buat rapikan kode", "Bagikan ke teman backend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

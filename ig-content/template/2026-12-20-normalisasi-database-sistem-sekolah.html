@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     HARI 5 — Minggu, 20 Desember 2026
+     Tema: Database / SQL · Tingkat: Pemula–Menengah · Non-promosi
+     Skema lengkap: lihat komentar di 2026-12-16-apa-itu-rest-api.html
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "normalisasi-database-sistem-sekolah",
+  topic: "DATABASE",
+  accent: "#00618A",
+  logo: { brand: "mysql" },
+  level: "Pemula–Menengah",
+  day: "Minggu",
+  date: "20 Desember 2026",
+  headline: "Normalisasi Database dengan Contoh Sistem Sekolah",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Waktu pertama bikin sistem sekolah, saya pernah menaruh nama siswa, kelas, dan wali kelas " +
+    "dalam satu tabel. Rapi di awal, kacau pas wali kelas X-2 diganti — harus update 32 baris, " +
+    "dan satu baris kelewat. 😅\n\n" +
+    "Normalisasi itu bukan teori kuliah yang mengada-ada. Dia yang bikin data kamu tidak " +
+    "bertengkar sendiri waktu ada perubahan.\n\n" +
+    "Tiga tahap, 1NF sampai 3NF, dengan contoh tabel yang benar-benar saya pakai.\n\n" +
+    "Database kamu sekarang sudah 3NF belum? Komen di bawah 👇",
+
+  hashtags: ["#database", "#sql", "#mysql", "#databasedesign"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "TABEL DATABASE\n==BERANTAKAN==?\n==NORMALISASI== SOLUSINYA",
+      blocks: [
+        {
+          type: "lead",
+          text: "Contohnya diambil dari sistem informasi sekolah: satu tabel yang menampung siswa, kelas, dan wali kelas sekaligus."
+        }
+      ]
+    },
+
+    /* --------------------------------------- 02 — TABEL BERMASALAH ----- */
+    {
+      type: "content",
+      step: "01",
+      title: "Semuanya ==ditumpuk== jadi satu",
+      blocks: [
+        {
+          type: "table",
+          head: ["nama", "kelas", "wali_kelas"],
+          rows: [
+            ["Rani", "X-2", "Bu Sari"],
+            ["Dimas", "X-2", "Bu Sari"],
+            ["Tio", "X-3", "Pak Budi"]
+          ]
+        },
+        {
+          type: "card",
+          text: "Nama wali kelas **ditulis ulang di tiap baris**. Satu kelas berisi 32 siswa = 32 salinan data yang sama."
+        }
+      ]
+    },
+
+    /* ---------------------------------------- 03 — AKIBATNYA APA ------- */
+    {
+      type: "content",
+      step: "02",
+      title: "Akibatnya ==baru terasa nanti==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Wali kelas diganti → harus update puluhan baris sekaligus",
+            "Satu baris kelewat → data jadi tidak konsisten",
+            "Kelas baru belum punya siswa → tidak bisa disimpan sama sekali"
+          ]
+        },
+        { type: "text", text: "Tiga masalah klasik: anomali **update**, **insert**, dan **delete**." }
+      ]
+    },
+
+    /* ------------------------------------------------- 04 — 1NF ------- */
+    {
+      type: "content",
+      step: "03",
+      title: "==1NF== — satu kolom, satu nilai",
+      blocks: [
+        {
+          type: "compare",
+          cols: [
+            { head: "Sebelum", tone: "bad", text: "`ekskul` berisi \"Basket, Pramuka\" dalam satu sel." },
+            { head: "Sesudah", tone: "good", text: "Dipecah jadi baris terpisah di tabel `siswa_ekskul`." }
+          ]
+        },
+        {
+          type: "text",
+          text: "Aturannya sederhana: **tidak ada sel yang menampung daftar**. Kalau isinya dipisah koma, berarti belum 1NF."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 05 — 2NF ------- */
+    {
+      type: "content",
+      step: "04",
+      title: "==2NF== — pisahkan yang berdiri sendiri",
+      blocks: [
+        {
+          type: "code",
+          lang: "sql",
+          file: "struktur baru",
+          code: `
+siswa  (id, nama, kelas_id)
+kelas  (id, nama_kelas, wali_kelas)
+`
+        },
+        {
+          type: "text",
+          text: "Data kelas pindah ke tabelnya sendiri. Tabel `siswa` cukup menyimpan **`kelas_id`** sebagai penunjuk."
+        },
+        {
+          type: "card",
+          text: "Ganti wali kelas sekarang cukup **satu baris** di tabel `kelas` — bukan 32 baris di tabel siswa."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 06 — 3NF ------- */
+    {
+      type: "content",
+      step: "05",
+      title: "==3NF== — hilangkan ketergantungan nebeng",
+      blocks: [
+        {
+          type: "code",
+          lang: "sql",
+          file: "struktur akhir",
+          code: `
+siswa (id, nama, kelas_id)
+kelas (id, nama_kelas, guru_id)
+guru  (id, nama_guru, nip)
+`
+        },
+        {
+          type: "text",
+          text: "Nama dan NIP guru bergantung pada **guru**, bukan pada kelas. Jadi guru pun layak punya tabel sendiri."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Normalisasi = ==data rapi, update aman==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "**1NF** — satu sel hanya menyimpan satu nilai",
+            "**2NF** — data yang berdiri sendiri pindah ke tabel sendiri",
+            "**3NF** — kolom harus bergantung pada kunci tabelnya saja"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Database kamu sudah sampai 3NF belum?" },
+        { type: "cta", items: ["Simpan buat rancang tabel", "Bagikan ke teman sekelas"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

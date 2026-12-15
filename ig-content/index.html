@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalender Konten @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="template/css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Kalender konten @qkoh_st</h1>
+    <p id="ringkasan">Memuat…</p>
+  </header>
+
+  <!-- Bilah bulan -->
+  <div class="calbar">
+    <div class="calbar__nav">
+      <button class="calbar__arrow" type="button" id="prev" aria-label="Bulan sebelumnya">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <span class="calbar__month" id="labelBulan">—</span>
+      <button class="calbar__arrow" type="button" id="next" aria-label="Bulan berikutnya">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+    <button class="btn" type="button" id="hariIni">Hari ini</button>
+    <span class="calbar__spacer"></span>
+    <span class="toolbar__label" id="jumlah"></span>
+  </div>
+
+  <!-- Filter dalam kartu accordion -->
+  <section class="filtercard" id="filtercard">
+    <div class="filtercard__bar">
+      <button class="filtercard__head" type="button" id="filterToggle" aria-expanded="false">
+        <span class="filtercard__chev" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+        <span class="filtercard__title">Filter</span>
+        <span class="filtercard__sum" id="filterSum"></span>
+      </button>
+      <button class="btn filtercard__clear" type="button" id="filterClear" hidden>Bersihkan</button>
+    </div>
+    <div class="filtercard__body">
+      <div class="filtercard__inner">
+        <div class="filtergrup">
+          <span class="filtergrup__label">Jenis</span>
+          <button class="btn is-active" type="button" data-filter="semua">Semua</button>
+          <button class="btn" type="button" data-filter="edukasi">Edukasi</button>
+          <button class="btn" type="button" data-filter="promosi">Promosi</button>
+          <button class="btn" type="button" data-filter="event">Event</button>
+        </div>
+        <div class="filtergrup">
+          <span class="filtergrup__label">Status</span>
+          <button class="btn is-active" type="button" data-status="semua">Semua</button>
+          <button class="btn" type="button" data-status="tayang">Sudah tayang</button>
+          <button class="btn" type="button" data-status="dijadwalkan">Dijadwalkan</button>
+          <button class="btn" type="button" data-status="belum">Belum tayang</button>
+          <button class="btn" type="button" data-status="rencana">Belum dibuat</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kalender + panel hari terpilih -->
+  <div class="cal-layout">
+    <section class="cal">
+      <div class="cal__head">
+        <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span>
+        <span>Jum</span><span>Sab</span><span>Min</span>
+      </div>
+      <div class="cal__grid" id="grid"></div>
+    </section>
+
+    <aside class="daypanel">
+      <div class="daypanel__head">
+        <span>
+          <span class="daypanel__date" id="panelTanggal">—</span><br>
+          <span class="daypanel__day" id="panelHari"></span>
+        </span>
+        <span class="daypanel__count" id="panelJumlah">0</span>
+      </div>
+      <div class="daypanel__tabs" role="tablist">
+        <button class="daytab is-active" type="button" data-tab="hari" role="tab" aria-selected="true">
+          Tanggal ini <i class="daytab__n" id="nHari">0</i>
+        </button>
+        <button class="daytab" type="button" data-tab="bulan" role="tab" aria-selected="false">
+          Sebulan <i class="daytab__n" id="nBulan">0</i>
+        </button>
+      </div>
+      <div class="daypanel__list" id="panelList"></div>
+    </aside>
+  </div>
+</div>
+
+<script src="template/js/catalog.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  var BULAN = ["Januari","Februari","Maret","April","Mei","Juni",
+               "Juli","Agustus","September","Oktober","November","Desember"];
+  var HARI = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+
+  /* index.html ada di akar ig-content, sedangkan file kontennya di template/ */
+  var BASIS = "template/";
+
+  var groups = window.QKCatalog || [];
+  var semua = groups.reduce(function (a, g) { return a.concat(g.items || []); }, []);
+  var JADWAL = window.QKJadwal || { time: "19:00 WIB", reason: "" };
+
+  /* Semua perbandingan waktu memakai WIB (+07:00), bukan zona waktu komputer. */
+  var SEKARANG = new Date();
+  var HARI_INI = new Date(SEKARANG.getTime() + 7 * 36e5).toISOString().slice(0, 10);
+
+  function waktuTayang(item) {
+    var jam = (item.time || JADWAL.time || "19:00").match(/(\d{1,2}):(\d{2})/);
+    if (!item.publish || !jam) return null;
+    return new Date(item.publish + "T" + ("0" + jam[1]).slice(-2) + ":" + jam[2] + ":00+07:00");
+  }
+
+  function statusTayang(item) {
+    if (!item.publish) return null;
+    var w = waktuTayang(item);
+    if (w && SEKARANG >= w) return { kelas: "tayang", teks: "Sudah tayang" };
+    if (item.scheduled) return { kelas: "dijadwalkan", teks: "Sudah dijadwalkan" };
+    if (item.publish === HARI_INI) return { kelas: "hari-ini", teks: "Tayang hari ini" };
+    return { kelas: "belum", teks: "Belum tayang" };
+  }
+
+  function jenisItem(item) {
+    if (item.event) return "event";
+    return item.promo ? "promosi" : "edukasi";
+  }
+
+  function stateItem(item) {
+    if (!item.file) return "rencana";
+    var st = statusTayang(item);
+    return st ? st.kelas : "belum";
+  }
+
+  /* ------------------------------------------------------------ filter */
+  var pilihan = { jenis: "semua", status: "semua" };
+
+  function cocok(item) {
+    if (pilihan.jenis !== "semua" && pilihan.jenis !== jenisItem(item)) return false;
+    if (pilihan.status === "semua") return true;
+    var s = stateItem(item);
+    if (pilihan.status === "belum") return s === "belum" || s === "hari-ini";
+    return s === pilihan.status;
+  }
+
+  function terfilter() { return semua.filter(cocok); }
+
+  /* ------------------------------------------------- data per tanggal */
+  function perTanggal() {
+    var peta = {};
+    terfilter().forEach(function (i) {
+      (peta[i.publish] = peta[i.publish] || []).push(i);
+    });
+    Object.keys(peta).forEach(function (k) {
+      peta[k].sort(function (a, b) { return (a.time || "").localeCompare(b.time || ""); });
+    });
+    return peta;
+  }
+
+  var tanggalSemua = semua.map(function (i) { return i.publish; }).sort();
+  var BATAS_AWAL = tanggalSemua[0] || HARI_INI;
+  var BATAS_AKHIR = tanggalSemua[tanggalSemua.length - 1] || HARI_INI;
+
+  function kunci(y, m, d) {
+    return y + "-" + ("0" + (m + 1)).slice(-2) + "-" + ("0" + d).slice(-2);
+  }
+
+  /* Bulan yang sedang ditampilkan + tanggal yang sedang dipilih */
+  var awal = new Date(HARI_INI + "T00:00:00");
+  var bulan = { y: awal.getFullYear(), m: awal.getMonth() };
+  var dipilih = HARI_INI;
+
+  /* ------------------------------------------------------- render kalender */
+  function gambarKalender() {
+    var peta = perTanggal();
+    var grid = document.getElementById("grid");
+    var pertama = new Date(bulan.y, bulan.m, 1);
+    var geser = (pertama.getDay() + 6) % 7;           // Senin = 0
+    var jumlahHari = new Date(bulan.y, bulan.m + 1, 0).getDate();
+    var total = Math.ceil((geser + jumlahHari) / 7) * 7;
+    var html = "";
+
+    for (var i = 0; i < total; i++) {
+      var tgl = i - geser + 1;
+      if (tgl < 1 || tgl > jumlahHari) {
+        html += '<span class="cal__cell cal__cell--out"></span>';
+        continue;
+      }
+      var k = kunci(bulan.y, bulan.m, tgl);
+      var isi = peta[k] || [];
+      var kelas = "cal__cell";
+      if (k === HARI_INI) kelas += " cal__cell--today";
+      if (k === dipilih) kelas += " cal__cell--sel";
+
+      var chips = isi.slice(0, 3).map(function (it) {
+        var m = it.event ? " chip-mini--event" : it.promo ? " chip-mini--promo" : "";
+        if (!it.file) m += " chip-mini--rencana";
+        return '<span class="chip-mini' + m + '" style="--accent:' + esc(it.accent || "#00A99D") + '">' +
+          esc(it.topic) + "</span>";
+      }).join("");
+
+      var dots = isi.slice(0, 4).map(function (it) {
+        return '<i style="--accent:' + esc(it.accent || "#00A99D") + '"></i>';
+      }).join("");
+
+      html +=
+        '<button class="' + kelas + '" type="button" data-tgl="' + k + '">' +
+          '<span class="cal__date">' + tgl + "</span>" +
+          '<span class="cal__chips">' + chips + "</span>" +
+          (isi.length > 3 ? '<span class="cal__more">+' + (isi.length - 3) + " lagi</span>" : "") +
+          '<span class="cal__dots">' + dots + "</span>" +
+        "</button>";
+    }
+
+    grid.innerHTML = html;
+    document.getElementById("labelBulan").textContent = BULAN[bulan.m] + " " + bulan.y;
+    document.getElementById("prev").disabled = kunci(bulan.y, bulan.m, 1) <= BATAS_AWAL.slice(0, 8) + "01";
+    document.getElementById("next").disabled =
+      kunci(bulan.y, bulan.m, jumlahHari) >= BATAS_AKHIR.slice(0, 8) + "28" &&
+      bulan.y + "-" + ("0" + (bulan.m + 1)).slice(-2) >= BATAS_AKHIR.slice(0, 7);
+
+    [].forEach.call(grid.querySelectorAll("[data-tgl]"), function (sel) {
+      sel.addEventListener("click", function () {
+        dipilih = sel.getAttribute("data-tgl");
+        gambarKalender();
+        gambarPanel();
+      });
+    });
+  }
+
+  /* --------------------------------------------------------- render panel */
+  var tabAktif = "hari"; // "hari" = tanggal terpilih · "bulan" = seluruh bulan
+
+  function isiBulan() {
+    var awalBulan = kunci(bulan.y, bulan.m, 1);
+    var akhirBulan = kunci(bulan.y, bulan.m, new Date(bulan.y, bulan.m + 1, 0).getDate());
+    return terfilter()
+      .filter(function (i) { return i.publish >= awalBulan && i.publish <= akhirBulan; })
+      .sort(function (a, b) {
+        return a.publish === b.publish
+          ? (a.time || "").localeCompare(b.time || "")
+          : a.publish.localeCompare(b.publish);
+      });
+  }
+
+  function gambarPanel() {
+    var perHari = perTanggal()[dipilih] || [];
+    var sebulan = isiBulan();
+    var isi = tabAktif === "bulan" ? sebulan : perHari;
+    var d = new Date(dipilih + "T00:00:00");
+
+    document.getElementById("panelTanggal").textContent =
+      tabAktif === "bulan"
+        ? BULAN[bulan.m] + " " + bulan.y
+        : d.getDate() + " " + BULAN[d.getMonth()] + " " + d.getFullYear();
+    document.getElementById("panelHari").textContent =
+      tabAktif === "bulan"
+        ? "seluruh bulan"
+        : HARI[d.getDay()] + (dipilih === HARI_INI ? " · hari ini" : "");
+    document.getElementById("panelJumlah").textContent = isi.length;
+    document.getElementById("nHari").textContent = perHari.length;
+    document.getElementById("nBulan").textContent = sebulan.length;
+
+    var list = document.getElementById("panelList");
+    if (!isi.length) {
+      list.innerHTML = '<p class="daypanel__empty">' +
+        (tabAktif === "bulan" ? "Tidak ada konten di bulan ini." : "Tidak ada konten pada tanggal ini.") +
+        "</p>";
+      return;
+    }
+
+    list.innerHTML = isi.map(function (it) {
+      var siap = !!it.file;
+      var tag = siap ? "a" : "span";
+      var st = statusTayang(it);
+      var jam = it.time || JADWAL.time;
+      var tip = (st ? st.teks + " · " + it.day + ", " + it.date + " pukul " + jam + "\n\n" : "") +
+                (it.reason || JADWAL.reason || "");
+
+      return "<" + tag + ' class="ev-item' + (siap ? "" : " ev-item--rencana") + '"' +
+        (siap ? ' href="' + BASIS + esc(it.file) + '"' : "") +
+        ' style="--accent:' + esc(it.accent || "#00A99D") + '">' +
+          '<span class="ev-item__top">' +
+            '<span class="ev-item__topic">' + esc(it.topic) + "</span>" +
+            (it.promo ? '<span class="ev-item__tag">promosi</span>' : "") +
+            (it.event ? '<span class="ev-item__tag ev-item__tag--event">event</span>' : "") +
+          "</span>" +
+          '<span class="ev-item__title">' + esc(it.title) + "</span>" +
+          '<span class="ev-item__meta">' +
+            /* di tab sebulan, tanggalnya perlu ikut tampil */
+            (tabAktif === "bulan" ? "<b>" + esc(it.date.replace(/ \d{4}$/, "")) + "</b> · " : "") +
+            '<b class="jam" data-tip="' + esc(tip) + '">' + esc(jam) + "</b>" +
+            (st ? ' · <b class="tayang tayang--' + st.kelas + '">' + st.teks + "</b>" : "") +
+            "<br>" + esc(it.level) + " · " + (siap ? it.slides + " slide" : "belum dibuat") +
+          "</span>" +
+          (siap ? '<span class="ev-item__go">Buka →</span>' : "") +
+        "</" + tag + ">";
+    }).join("");
+  }
+
+  /* ------------------------------------------------------------ ringkasan */
+  function perbaruiRingkasan() {
+    var siap = semua.filter(function (i) { return i.file; });
+    var slide = siap.reduce(function (a, i) { return a + (i.slides || 0); }, 0);
+    var tayang = semua.filter(function (i) { return stateItem(i) === "tayang"; }).length;
+
+    document.getElementById("ringkasan").textContent =
+      semua.length + " postingan · " + siap.length + " siap (" + slide + " slide) · " +
+      (semua.length - siap.length) + " belum dibuat · " +
+      semua.filter(function (i) { return i.promo; }).length + " promosi · " +
+      semua.filter(function (i) { return i.event; }).length + " ucapan event · " +
+      tayang + " sudah tayang";
+
+    var n = terfilter().length;
+    document.getElementById("jumlah").textContent = n + " dari " + semua.length + " konten";
+
+    /* Keterangan filter aktif ditampilkan sebagai chip, bukan teks mentah. */
+    var chip = [];
+    [["data-filter", pilihan.jenis], ["data-status", pilihan.status]].forEach(function (pasang) {
+      if (pasang[1] === "semua") return;
+      var btn = document.querySelector('.filtercard [' + pasang[0] + '="' + pasang[1] + '"]');
+      if (btn) chip.push('<span class="filterchip">' + esc(btn.textContent.trim()) + "</span>");
+    });
+
+    document.getElementById("filterSum").innerHTML = chip.length
+      ? chip.join("") + '<span class="filtersum__n">' + n + " konten</span>"
+      : '<span class="filtersum__none">Menampilkan semua konten</span>';
+    document.getElementById("filterClear").hidden = !chip.length;
+  }
+
+  /* --------------------------------------------------------------- aksi */
+  function pasangTombol(atribut, kunciPilihan) {
+    var tombol = document.querySelectorAll(".filtercard [" + atribut + "]");
+    [].forEach.call(tombol, function (btn) {
+      btn.addEventListener("click", function () {
+        [].forEach.call(tombol, function (b) { b.classList.toggle("is-active", b === btn); });
+        pilihan[kunciPilihan] = btn.getAttribute(atribut);
+        gambarKalender();
+        gambarPanel();
+        perbaruiRingkasan();
+      });
+    });
+  }
+
+  function geserBulan(arah) {
+    var d = new Date(bulan.y, bulan.m + arah, 1);
+    bulan = { y: d.getFullYear(), m: d.getMonth() };
+    gambarKalender();
+    gambarPanel(); // tab "sebulan" ikut berpindah bulan
+  }
+
+  [].forEach.call(document.querySelectorAll("[data-tab]"), function (btn) {
+    btn.addEventListener("click", function () {
+      tabAktif = btn.getAttribute("data-tab");
+      [].forEach.call(document.querySelectorAll("[data-tab]"), function (b) {
+        var aktif = b === btn;
+        b.classList.toggle("is-active", aktif);
+        b.setAttribute("aria-selected", String(aktif));
+      });
+      gambarPanel();
+      samakanTinggi();
+    });
+  });
+
+  document.getElementById("prev").addEventListener("click", function () { geserBulan(-1); });
+  document.getElementById("next").addEventListener("click", function () { geserBulan(1); });
+  document.getElementById("hariIni").addEventListener("click", function () {
+    var d = new Date(HARI_INI + "T00:00:00");
+    bulan = { y: d.getFullYear(), m: d.getMonth() };
+    dipilih = HARI_INI;
+    gambarKalender();
+    gambarPanel();
+  });
+
+  var kartuFilter = document.getElementById("filtercard");
+  var tombolFilter = document.getElementById("filterToggle");
+  tombolFilter.addEventListener("click", function () {
+    var buka = kartuFilter.classList.toggle("is-open");
+    tombolFilter.setAttribute("aria-expanded", String(buka));
+  });
+
+  pasangTombol("data-filter", "jenis");
+  pasangTombol("data-status", "status");
+
+  document.getElementById("filterClear").addEventListener("click", function () {
+    pilihan = { jenis: "semua", status: "semua" };
+    [].forEach.call(document.querySelectorAll(".filtercard [data-filter], .filtercard [data-status]"),
+      function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-filter") === "semua" || b.getAttribute("data-status") === "semua");
+      });
+    gambarKalender();
+    gambarPanel();
+    perbaruiRingkasan();
+  });
+
+  /* ------------------------------------------------- tooltip mengambang
+     Ditempel ke <body>, bukan ke dalam kartu — tooltip berbasis ::after ikut
+     terpotong begitu kartunya berada di dalam area scroll panel. */
+  var tipbox = document.createElement("div");
+  tipbox.className = "tipbox";
+  document.body.appendChild(tipbox);
+
+  function tampilkanTip(el) {
+    tipbox.textContent = el.getAttribute("data-tip");
+    tipbox.classList.add("is-on");
+    var r = el.getBoundingClientRect();
+    var t = tipbox.getBoundingClientRect();
+    var kiri = Math.min(Math.max(8, r.left - 8), window.innerWidth - t.width - 8);
+    var atas = r.top - t.height - 10;
+    if (atas < 8) atas = r.bottom + 10;          // tidak muat di atas → taruh di bawah
+    tipbox.style.left = kiri + "px";
+    tipbox.style.top = atas + "px";
+  }
+
+  document.addEventListener("mouseover", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-tip]") : null;
+    if (el) tampilkanTip(el);
+  });
+  document.addEventListener("mouseout", function (e) {
+    if (e.target.closest && e.target.closest("[data-tip]")) tipbox.classList.remove("is-on");
+  });
+  document.addEventListener("scroll", function () { tipbox.classList.remove("is-on"); }, true);
+
+  /* --------------------------------------------- tinggi panel = kalender */
+  function samakanTinggi() {
+    var cal = document.querySelector(".cal");
+    var list = document.getElementById("panelList");
+    if (!cal || !list) return;
+    if (window.innerWidth < 1100) { list.style.maxHeight = ""; return; }
+    var kepala = document.querySelector(".daypanel__head").offsetHeight;
+    var tab = document.querySelector(".daypanel__tabs").offsetHeight;
+    list.style.maxHeight = Math.max(240, cal.offsetHeight - kepala - tab - 12) + "px";
+  }
+
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(samakanTinggi).observe(document.querySelector(".cal"));
+  }
+  var tunda;
+  window.addEventListener("resize", function () {
+    clearTimeout(tunda);
+    tunda = setTimeout(samakanTinggi, 120);
+  });
+
+  /* ----------------------------------------- tombol kembali ke atas */
+  var keAtas = document.createElement("button");
+  keAtas.className = "totop";
+  keAtas.type = "button";
+  keAtas.setAttribute("aria-label", "Kembali ke atas");
+  keAtas.innerHTML =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>';
+  document.body.appendChild(keAtas);
+  keAtas.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  function cekKeAtas() { keAtas.classList.toggle("is-on", window.scrollY > 320); }
+  window.addEventListener("scroll", cekKeAtas, { passive: true });
+  cekKeAtas();
+
+  gambarKalender();
+  gambarPanel();
+  perbaruiRingkasan();
+  samakanTinggi();
+})();
+</script>
+</body>
+</html>

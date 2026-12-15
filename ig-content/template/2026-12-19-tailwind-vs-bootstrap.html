@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     HARI 4 — Sabtu, 19 Desember 2026
+     Tema: diskusi ringan akhir pekan · Tingkat: Pemula · Non-promosi
+     Skema lengkap: lihat komentar di 2026-12-16-apa-itu-rest-api.html
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "tailwind-vs-bootstrap",
+  topic: "TAILWIND CSS",
+  accent: "#0891B2",
+  logo: { brand: "tailwindcss" },
+  level: "Pemula",
+  day: "Sabtu",
+  date: "19 Desember 2026",
+  headline: "Tailwind vs Bootstrap, Pilih Mana?",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Pertanyaan yang hampir selalu muncul tiap ada anak magang baru: \"Mas, enakan Tailwind apa Bootstrap?\" 😄\n\n" +
+    "Jawaban jujurnya: tergantung yang kamu kerjakan.\n" +
+    "Saya pakai dua-duanya di proyek berbeda — Bootstrap untuk admin panel yang harus jadi minggu ini, " +
+    "Tailwind untuk produk yang desainnya sudah dibuat khusus oleh desainer.\n\n" +
+    "Yang salah itu bukan pilih salah satu, tapi maksa pakai satu untuk semua kasus.\n\n" +
+    "Tim mana kamu? Komen di bawah 👇",
+
+  hashtags: ["#tailwindcss", "#bootstrap", "#frontend", "#webdesign"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "TAILWIND CSS\n==VS== BOOTSTRAP\nPILIH YANG ==MANA==?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Dua-duanya bikin halaman jadi rapi. Bedanya ada di *cara* kamu menulis tampilannya — dan itu menentukan cocok untuk proyek yang mana."
+        }
+      ]
+    },
+
+    /* ------------------------------------------ 02 — BEDA MENDASAR ----- */
+    {
+      type: "content",
+      step: "01",
+      title: "Bedanya ==cuma satu hal==",
+      blocks: [
+        {
+          type: "card",
+          title: "Bootstrap",
+          text: "Memberi **komponen jadi**. Tombol, card, dan navbar sudah punya bentuk sejak awal."
+        },
+        {
+          type: "card",
+          title: "Tailwind CSS",
+          text: "Memberi **potongan kecil** (*utility*). Bentuknya kamu susun sendiri dari nol."
+        },
+        {
+          type: "text",
+          text: "Sisanya — ukuran file, kecepatan belajar, fleksibilitas — hanyalah akibat dari perbedaan ini."
+        }
+      ]
+    },
+
+    /* --------------------------------------- 03 — CONTOH KODE SAMA ----- */
+    {
+      type: "content",
+      step: "02",
+      title: "Tombol yang ==sama persis==",
+      blocks: [
+        {
+          type: "code",
+          lang: "html",
+          file: "Bootstrap",
+          code: `
+<button class="btn btn-primary">
+  Simpan
+</button>
+`
+        },
+        {
+          type: "code",
+          lang: "html",
+          file: "Tailwind CSS",
+          code: `
+<button class="px-5 py-2 bg-sky-600 text-white">
+  Simpan
+</button>
+`
+        },
+        { type: "text", text: "Bootstrap menyembunyikan detailnya. Tailwind menampakkan semuanya." }
+      ]
+    },
+
+    /* ------------------------------------------- 04 — EMPAT ASPEK ------ */
+    {
+      type: "content",
+      step: "03",
+      title: "Empat aspek yang ==sering ditanya==",
+      blocks: [
+        {
+          type: "table",
+          head: ["Aspek", "Bootstrap", "Tailwind"],
+          rows: [
+            ["Belajar", "Cepat dipakai", "Perlu hafal utility"],
+            ["Desain", "Seragam", "Bebas"],
+            ["Ukuran", "Besar", "Kecil setelah build"],
+            ["Cocok", "Admin, MVP", "Produk custom"]
+          ]
+        },
+        { type: "text", text: "Tidak ada yang menang di semua kolom — dan memang tidak perlu." }
+      ]
+    },
+
+    /* ------------------------------------------ 05 — KAPAN BOOTSTRAP -- */
+    {
+      type: "content",
+      step: "04",
+      title: "Pakai ==Bootstrap== kalau…",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Kejar tayang, desain tidak harus unik",
+            "Bikin admin panel atau dashboard internal",
+            "Tim masih campur dan belum terbiasa utility class",
+            "Butuh komponen siap pakai: modal, tab, dropdown"
+          ]
+        },
+        {
+          type: "card",
+          text: "Admin panel sistem sekolah yang saya bangun memakai Bootstrap — lebih cepat selesai, dan tampilannya memang tidak perlu istimewa."
+        }
+      ]
+    },
+
+    /* ------------------------------------------- 06 — KAPAN TAILWIND --- */
+    {
+      type: "content",
+      step: "05",
+      title: "Pakai ==Tailwind== kalau…",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Sudah ada desain khusus dari desainer",
+            "Tidak mau tampilannya \"kelihatan Bootstrap\"",
+            "Butuh CSS seringan mungkin saat produksi",
+            "Proyek jangka panjang yang terus berubah tampilannya"
+          ]
+        },
+        {
+          type: "card",
+          text: "Halaman publik dan produk yang desainnya sudah dibuat khusus saya kerjakan dengan Tailwind — supaya tidak perlu melawan gaya bawaan framework."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Kesimpulan",
+      dots: ["tr", "bl"],
+      title: "Bukan ==mana yang lebih baik==",
+      blocks: [
+        {
+          type: "text",
+          text: "Tapi **mana yang pas** untuk proyek yang sedang kamu kerjakan. Saya memakai keduanya di proyek berbeda, dan itu wajar."
+        },
+        { type: "ask", label: "Giliran kamu", text: "Tim mana kamu? Komen alasannya 👇" },
+        { type: "cta", items: ["Simpan buat bahan diskusi", "Bagikan ke teman frontend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

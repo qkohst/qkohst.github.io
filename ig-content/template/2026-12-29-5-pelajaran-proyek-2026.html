@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Selasa, 29 Desember 2026
+     Tema: rekap tahun + studi kasus · Tingkat: Umum
+     SATU-SATUNYA HARI PROMOSI dalam rentang ini (CLAUDE.md §2.1).
+     Rencana: plan/2026-12-23-sd-2026-12-31-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "5-pelajaran-proyek-2026",
+  topic: "REKAP 2026",
+  accent: "#00A99D",
+  logo: { icon: "roadmap" },
+  level: "Umum",
+  day: "Selasa",
+  date: "29 Desember 2026",
+  headline: "5 Pelajaran dari Proyek Sepanjang 2026",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Tahun ini isinya sistem sekolah, POS, ERP, dan beberapa API. 🙏\n" +
+    "Yang paling banyak mengajari saya justru bukan bagian kodingnya.\n\n" +
+    "Lima pelajaran di carousel ini saya tulis apa adanya — termasuk yang datang dari kesalahan " +
+    "sendiri, seperti mengerjakan fitur yang diminta tanpa menanyakan masalah di baliknya.\n\n" +
+    "Terima kasih untuk yang mampir, komentar, dan menyimpan postingan sepanjang tahun ini.\n\n" +
+    "Rencana bikin sistem di 2027? DM saja atau cek link di bio 🚀\n" +
+    "Kalau kamu sendiri, pelajaran apa yang paling nempel tahun ini? Komen di bawah 👇",
+
+  hashtags: ["#webdeveloper", "#karirIT", "#jasapembuatanwebsite", "#programmerindonesia"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "5 PELAJARAN\nDARI PROYEK\n==SEPANJANG 2026==",
+      blocks: [
+        {
+          type: "lead",
+          text: "Dari sistem sekolah, POS, sampai ERP. Yang paling berkesan justru pelajaran yang tidak ada di dokumentasi."
+        }
+      ]
+    },
+
+    /* --------------------------------------------- 02 — PELAJARAN 1 --- */
+    {
+      type: "content",
+      step: "01",
+      title: "Fitur yang diminta ==bukan masalahnya==",
+      blocks: [
+        {
+          type: "card",
+          text: "Permintaannya: \"tambah tombol export Excel\". Masalah sebenarnya: laporan bulanan dikerjakan ulang dari nol tiap akhir bulan."
+        },
+        {
+          type: "text",
+          text: "Setelah ditanya alurnya, yang dibutuhkan ternyata **rekap otomatis** — tombol export cuma gejalanya."
+        }
+      ]
+    },
+
+    /* --------------------------------------------- 03 — PELAJARAN 2 --- */
+    {
+      type: "content",
+      step: "02",
+      title: "Data lama selalu ==lebih berantakan==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Satu orang punya tiga baris dengan ejaan nama berbeda",
+            "Kolom tanggal berisi teks \"-\" dan \"belum ada\"",
+            "Nomor telepon bercampur dengan catatan di sel yang sama"
+          ]
+        },
+        {
+          type: "text",
+          text: "Sediakan waktu khusus untuk **migrasi data**. Hampir selalu lebih lama dari yang diperkirakan."
+        }
+      ]
+    },
+
+    /* --------------------------------------------- 04 — PELAJARAN 3 --- */
+    {
+      type: "content",
+      step: "03",
+      title: "Yang bikin molor itu ==keputusan==",
+      blocks: [
+        {
+          type: "card",
+          text: "Fitur yang dikoding dua hari bisa tertahan dua minggu — menunggu jawaban: siapa yang boleh menyetujui, dan apa aturannya."
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Kumpulkan pertanyaan, tanyakan sekaligus",
+            "Catat keputusan beserta tanggalnya",
+            "Jalan dulu di bagian yang tidak bergantung pada jawaban itu"
+          ]
+        }
+      ]
+    },
+
+    /* --------------------------------------------- 05 — PELAJARAN 4 --- */
+    {
+      type: "content",
+      step: "04",
+      title: "Catatan singkat ==mengalahkan ingatan==",
+      blocks: [
+        {
+          type: "text",
+          text: "Tiga bulan kemudian, kamu tidak akan ingat kenapa potongan kode itu ditulis aneh. Yang ingat cuma catatanmu."
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "README berisi cara menjalankan proyek dari nol",
+            "Satu paragraf alasan di pesan commit",
+            "Catatan keputusan yang tidak biasa, beserta sebabnya"
+          ]
+        }
+      ]
+    },
+
+    /* --------------------------------------------- 06 — PELAJARAN 5 --- */
+    {
+      type: "content",
+      step: "05",
+      title: "Serah terima ==bukan garis akhir==",
+      blocks: [
+        {
+          type: "card",
+          text: "Sistem yang dipakai harian akan terus bergerak: aturan berubah, data membengkak, pengguna baru bergabung."
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Siapkan backup otomatis sejak hari pertama rilis",
+            "Pantau error, jangan menunggu dilaporkan pengguna",
+            "Sepakati siapa yang merawat setelah proyek selesai"
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------- 07 — REKAP PROYEK ---- */
+    {
+      type: "content",
+      step: "06",
+      title: "Yang dikerjakan ==tahun ini==",
+      blocks: [
+        {
+          type: "table",
+          head: ["Proyek", "Intinya"],
+          rows: [
+            ["Sekolah", "Absensi, nilai, rapor — 6 role pengguna"],
+            ["POS", "Kasir, stok, dan laporan harian"],
+            ["ERP", "Alur persetujuan antar divisi"],
+            ["API", "Penghubung untuk aplikasi pendamping"]
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 08 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Terima kasih",
+      dots: ["tr", "bl"],
+      title: "Rencana bikin sistem di ==2027==?",
+      blocks: [
+        {
+          type: "card",
+          text: "Saya bantu dari perencanaan sampai perawatan setelah rilis — **website, sistem internal, dan REST API** untuk sekolah maupun bisnis."
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: ["DM lewat Instagram, atau cek portofolio di link bio"]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Pelajaran apa yang paling nempel buat kamu tahun ini?" },
+        { type: "cta", items: ["Simpan buat refleksi", "Bagikan ke rekan kerjamu"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

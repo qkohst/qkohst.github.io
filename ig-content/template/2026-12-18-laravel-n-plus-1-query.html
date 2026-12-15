@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     HARI 3 — Jumat, 18 Desember 2026
+     Tema: Laravel / backend · Tingkat: Menengah · Non-promosi
+     Skema lengkap: lihat komentar di 2026-12-16-apa-itu-rest-api.html
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "laravel-n-plus-1-query",
+  topic: "LARAVEL",
+  accent: "#FF2D20",          // warna khas Laravel
+  logo: { brand: "laravel" },
+  level: "Menengah",
+  day: "Jumat",
+  date: "18 Desember 2026",
+  headline: "Laravel Lemot? Mungkin Kena N+1 Query",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Halaman daftar siswa di sistem sekolah yang saya bangun pernah butuh 2 detik lebih untuk tampil. 😮‍💨\n" +
+    "Server bukan masalahnya. Query-nya yang 101 kali jalan untuk satu halaman.\n\n" +
+    "Namanya N+1 query — jebakan paling sering di Eloquent, dan paling sering tidak terasa " +
+    "waktu data masih sedikit di laptop sendiri. Begitu data produksi masuk, baru kelihatan.\n\n" +
+    "Perbaikannya cuma satu baris: with().\n\n" +
+    "Pernah ketemu halaman yang lemot gara-gara ini? Cerita di komentar 👇\n" +
+    "Simpan dulu buat jaga-jaga pas optimasi.",
+
+  hashtags: ["#laravel", "#php", "#optimasi", "#backenddeveloper"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "KENAPA LARAVEL\nKAMU ==LAMBAT==?\nCEK ==INI== DULU",
+      blocks: [
+        {
+          type: "lead",
+          text: "Server sudah dinaikkan tapi halaman tetap berat? Biasanya bukan servernya — tapi *query* yang jalan berkali-kali tanpa kamu sadari."
+        }
+      ]
+    },
+
+    /* ------------------------------------------- 02 — APA ITU N+1 ------ */
+    {
+      type: "content",
+      step: "01",
+      title: "Satu halaman, ==101 query==",
+      blocks: [
+        {
+          type: "text",
+          text: "Bayangkan halaman daftar artikel: ambil **100 postingan**, lalu tampilkan nama penulis tiap postingan."
+        },
+        {
+          type: "list",
+          variant: "num",
+          items: [
+            "**1 query** untuk mengambil semua postingan",
+            "**100 query** untuk mengambil penulisnya satu per satu",
+            "Totalnya **101 query** hanya untuk satu halaman"
+          ]
+        },
+        {
+          type: "card",
+          text: "Inilah **N+1 query**: 1 query utama + N query tambahan yang muncul diam-diam di dalam perulangan."
+        }
+      ]
+    },
+
+    /* ---------------------------------------- 03 — KODE YANG SALAH ----- */
+    {
+      type: "content",
+      step: "02",
+      title: "Kode yang ==memicu== masalah",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "PostController.php",
+          tone: "bad",
+          code: `
+$posts = Post::all();          // 1 query
+
+foreach ($posts as $post) {
+    // +1 query untuk SETIAP baris
+    echo $post->user->name;
+}
+`
+        },
+        {
+          type: "text",
+          text: "Kodenya terlihat wajar dan tetap jalan. Masalahnya baru terasa saat datanya ratusan."
+        }
+      ]
+    },
+
+    /* ---------------------------------------- 04 — KODE YANG BENAR ----- */
+    {
+      type: "content",
+      step: "03",
+      title: "Perbaikannya ==satu baris==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "PostController.php",
+          tone: "good",
+          code: `
+// Muat relasi sekaligus di awal
+$posts = Post::with('user')->get();
+
+foreach ($posts as $post) {
+    echo $post->user->name;    // 0 query
+}
+`
+        },
+        {
+          type: "text",
+          text: "`with()` mengambil semua penulis dalam **satu query tambahan**. Dari 101 query jadi **2 query**."
+        }
+      ]
+    },
+
+    /* --------------------------------------- 05 — CARA MENDETEKSI ------ */
+    {
+      type: "content",
+      step: "04",
+      title: "Cara ==mendeteksinya==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "**Laravel Debugbar** — lihat jumlah query tiap halaman",
+            "**Telescope** — pantau query lambat di staging"
+          ]
+        },
+        {
+          type: "code",
+          lang: "php",
+          file: "AppServiceProvider.php",
+          code: `
+// Error-kan lazy loading saat development
+Model::preventLazyLoading(
+    ! app()->isProduction()
+);
+`
+        },
+        {
+          type: "text",
+          text: "Dengan ini, relasi yang lupa di-`with()` langsung ketahuan di lokal, bukan di produksi."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 06 — SEBELUM & SESUDAH ------ */
+    {
+      type: "content",
+      step: "05",
+      title: "Hasil di ==proyek nyata==",
+      blocks: [
+        {
+          type: "stats",
+          before: { num: "101", cap: "query" },
+          after: { num: "2", cap: "query" }
+        },
+        {
+          type: "card",
+          title: "Halaman daftar siswa",
+          text: "Di sistem informasi sekolah: **2,1 detik → 240 ms**, tanpa menambah spesifikasi server sama sekali."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Sebelum ==upgrade server==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Hitung dulu jumlah query per halaman",
+            "Pakai `with()` untuk relasi yang dipakai di tampilan",
+            "Nyalakan `preventLazyLoading` saat development"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Pernah ketemu halaman lemot gara-gara ini?" },
+        { type: "cta", items: ["Simpan buat sesi optimasi", "Bagikan ke teman backend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

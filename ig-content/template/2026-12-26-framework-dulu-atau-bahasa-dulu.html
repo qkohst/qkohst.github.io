@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Sabtu, 26 Desember 2026
+     Tema: diskusi ringan akhir pekan · Tingkat: Pemula · Non-promosi
+     Rencana: plan/2026-12-23-sd-2026-12-31-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "framework-dulu-atau-bahasa-dulu",
+  topic: "PHP",
+  accent: "#777BB4",
+  logo: { brand: "php" },
+  level: "Pemula",
+  day: "Sabtu",
+  date: "26 Desember 2026",
+  headline: "Framework Dulu atau Bahasanya Dulu?",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Pertanyaan akhir pekan: kalau mau jadi web developer, langsung Laravel saja atau PHP dulu dari nol? 🤔\n\n" +
+    "Jujur, saya dulu lompat ke framework. Bisa bikin fitur dengan cepat, tapi tiap kali error " +
+    "yang muncul di luar tutorial, saya buntu — karena tidak paham yang terjadi di baliknya.\n\n" +
+    "Akhirnya mundur, pelajari dasarnya, lalu maju lagi. Tidak ada yang sia-sia, tapi urutannya " +
+    "bisa lebih enak kalau tahu dari awal.\n\n" +
+    "Kamu dulu mulai dari mana? Komen di bawah 👇",
+
+  hashtags: ["#belajarcoding", "#php", "#programmerindonesia", "#webdeveloper"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "LANGSUNG\n==LARAVEL==,\nATAU ==PHP== DULU?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Dua-duanya punya pendukung yang keras kepala. Saya pernah di kedua posisi, dan hasilnya memang terasa berbeda."
+        }
+      ]
+    },
+
+    /* ------------------------------------------ 02 — TIM FRAMEWORK ---- */
+    {
+      type: "content",
+      step: "01",
+      title: "Tim ==framework dulu==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Hasilnya cepat kelihatan — semangat belajar terjaga",
+            "Langsung terbiasa dengan cara kerja proyek sungguhan",
+            "Lowongan kerja memang menyebut nama framework-nya"
+          ]
+        },
+        {
+          type: "card",
+          text: "Alasan paling jujur: **belajar jadi menyenangkan** kalau minggu pertama sudah ada yang bisa dibuka di browser."
+        }
+      ]
+    },
+
+    /* --------------------------------------------- 03 — TIM BAHASA ---- */
+    {
+      type: "content",
+      step: "02",
+      title: "Tim ==bahasa dulu==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Tidak panik waktu framework-nya naik versi",
+            "Bisa membaca error yang tidak ada di tutorial",
+            "Pindah ke framework lain jadi urusan menyesuaikan, bukan belajar ulang"
+          ]
+        },
+        {
+          type: "card",
+          text: "Framework datang dan pergi. **Logika, array, dan alur program tetap sama** di mana pun kamu bekerja."
+        }
+      ]
+    },
+
+    /* --------------------------------------- 04 — KALAU LOMPAT JAUH --- */
+    {
+      type: "content",
+      step: "03",
+      title: "Yang terjadi kalau ==lompat terlalu jauh==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Bisa membuat fitur, tapi buntu begitu errornya di luar tutorial",
+            "Menyalin kode tanpa tahu kenapa harus begitu",
+            "Mengira semua masalah bisa diselesaikan dengan paket tambahan"
+          ]
+        },
+        { type: "text", text: "Ini bukan soal pintar atau tidak. Cuma soal ada bagian yang dilewati dan harus dibayar belakangan." }
+      ]
+    },
+
+    /* ------------------------------------------- 05 — JALAN TENGAH ---- */
+    {
+      type: "content",
+      step: "04",
+      title: "Jalan tengah yang ==saya pakai==",
+      blocks: [
+        {
+          type: "steps",
+          items: [
+            "**Bahasa secukupnya** — variabel, kondisi, perulangan, array, fungsi",
+            "**Masuk framework** — bikin satu proyek kecil sampai selesai",
+            "**Balik perdalam bahasa** — saat ketemu hal yang terasa seperti sihir"
+          ]
+        },
+        {
+          type: "card",
+          text: "Tahap tiga ini yang sering dilewati. Padahal di situ pemahamanmu naik paling cepat, karena sudah punya konteksnya."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 06 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Kesimpulan",
+      dots: ["tr", "bl"],
+      title: "Bukan ==mana duluan==, tapi jangan berhenti",
+      blocks: [
+        {
+          type: "text",
+          text: "Mulai dari mana pun boleh. Yang bermasalah itu **berhenti di tengah** — merasa cukup karena fiturnya sudah jalan."
+        },
+        { type: "ask", label: "Giliran kamu", text: "Kamu dulu mulai dari mana? Komen alasannya" },
+        { type: "cta", items: ["Simpan buat bahan diskusi", "Bagikan ke yang baru mulai"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

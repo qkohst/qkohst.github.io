@@ -1,0 +1,1382 @@
+/* ==========================================================================
+   @qkoh_st — Instagram Carousel Template (4:5 / 1080×1350)
+   Tema TERANG. Jangan tambahkan dark mode.
+
+   Tata letak mengikuti postingan existing @qkoh_st:
+   - tanpa strip aksen kiri; dekorasi berupa klaster titik di tepi kiri & kanan
+   - label topik + logo teknologi di tengah atas (berwarna khas teknologinya)
+   - judul uppercase dua warna (hitam + teal) dengan balok teal bleed ke kanan
+   - footer: bar teal kiri + tiga akun sosial + ikon tangan swipe di kanan
+
+   Semua ukuran di dalam .slide memakai px absolut karena kanvas selalu
+   1080×1350 px — preview diperkecil lewat transform: scale(var(--scale)).
+   ========================================================================== */
+
+/* ------------------------------------------------- 1. Design tokens ----- */
+:root {
+  /* Palet resmi (sumber: CLAUDE.md §3.1) */
+  --teal: #00a99d;        /* aksen utama, blok judul, balok footer */
+  --teal-soft: #8fd9d3;   /* dot matrix dekoratif */
+  --ink: #111111;         /* teks utama, judul */
+  --ink-soft: #222222;    /* teks deskripsi */
+  --code-bg: #f4f7f7;     /* latar blok kode */
+  --navy: #1e3a5f;        /* elemen ilustrasi SVG */
+  --circle-bg: #e6f6f5;   /* lingkaran latar ilustrasi */
+  --card-bg: #f6fbfa;     /* latar kartu penjelasan */
+
+  /* Turunan */
+  --white: #ffffff;
+  --muted: #5b6b6a;
+  --line: #e2eceb;
+  --teal-dark: #00766e;
+  --danger: #c0392b;
+  --danger-bg: #fdf1ef;
+  --success: #1e8f62;
+  --success-bg: #eef9f3;
+
+  /* Warna khas topik (JS oranye, Laravel merah, dst). Di-set per postingan
+     lewat `accent` pada CONTENT; hanya dipakai label topik + logo + "part". */
+  --gold: #E0A528;        /* aksen postingan ucapan */
+  --accent: var(--teal);
+
+  /* Tipografi — menyerupai postingan lama (Arial/grotesk tebal) */
+  --font-sans: "Archivo", Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-script: "Dancing Script", "Segoe Script", cursive;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
+
+  /* Preview scale (diatur ulang oleh carousel.js) */
+  --scale: 0.42;
+}
+
+/* ------------------------------------------------- 2. Halaman kerja ---- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 0 80px;
+  background: #eef2f2;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.workbench { max-width: 1760px; margin: 0 auto; padding: 32px 24px; }
+
+.workbench__head { margin-bottom: 24px; }
+.workbench__head h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; }
+.workbench__head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* Toolbar (TIDAK ikut ter-export) — melayang, berlatar kaca saat menempel.
+   Kelas .is-stuck dipasang carousel.js lewat IntersectionObserver. */
+.toolbar {
+  position: sticky;
+  top: 12px;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(226, 236, 235, 0.9);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(17, 17, 17, 0.04);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease,
+    padding 0.25s ease;
+}
+.toolbar.is-stuck {
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(0, 169, 157, 0.3);
+  box-shadow: 0 12px 32px rgba(17, 17, 17, 0.14);
+}
+.toolbar__label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.toolbar__spacer { flex: 1; }
+.toolbar__sep { width: 1px; height: 22px; margin: 0 4px; background: var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+  .toolbar, .btn, .cat-item, .backlink { transition: none; }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease,
+    box-shadow 0.16s ease, transform 0.16s ease;
+}
+.btn:hover { border-color: var(--teal); color: var(--teal-dark); }
+.btn:active { transform: scale(0.97); }
+.btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.btn--primary {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--white);
+  box-shadow: 0 2px 10px rgba(0, 169, 157, 0.28);
+}
+.btn--primary:hover {
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+  color: var(--white);
+  box-shadow: 0 4px 16px rgba(0, 169, 157, 0.36);
+}
+.btn[disabled] { opacity: 0.5; cursor: progress; }
+
+/* Tombol saringan yang aktif */
+.btn.is-active {
+  color: var(--white);
+  background: var(--teal);
+  border-color: var(--teal);
+  box-shadow: 0 2px 10px rgba(0, 169, 157, 0.26);
+}
+.btn.is-active:hover { color: var(--white); background: var(--teal-dark); border-color: var(--teal-dark); }
+
+/* Angka jumlah di dalam tombol status */
+.btn__n {
+  min-width: 18px;
+  padding: 2px 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 700;
+  text-align: center;
+  color: var(--muted);
+  background: var(--code-bg);
+  border-radius: 999px;
+}
+.btn:hover .btn__n { color: var(--teal-dark); }
+.btn.is-active .btn__n { color: var(--white); background: rgba(255, 255, 255, 0.22); }
+.btn.is-empty { opacity: 0.45; }
+.btn.is-empty:hover { opacity: 0.7; }
+
+.kosong {
+  margin: 0;
+  padding: 36px 0 48px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.warnings {
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--danger);
+  background: var(--danger-bg);
+  border: 1px solid #f3cfc9;
+  border-radius: 12px;
+}
+.warnings:empty { display: none; }
+
+/* ------------------------------------------------- 3. Deck & stage -----
+   Tiga kartu per baris: carousel.js menghitung --scale dari lebar deck,
+   grid-nya menyesuaikan sendiri kalau zoom diubah manual. */
+.deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(1080px * var(--scale)), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+/* Mode "Pas kolom": jumlah kolom dipaksa, bukan hasil hitungan auto-fill.
+   Breakpoint-nya sama persis dengan perRow() di carousel.js. */
+.deck--fit { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1099px) {
+  .deck--fit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 699px) {
+  .deck--fit { grid-template-columns: minmax(0, 1fr); }
+}
+
+.stage { width: calc(1080px * var(--scale)); }
+
+.stage__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.stage__dl {
+  padding: 5px 10px;
+  font: inherit;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--teal-dark);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  cursor: pointer;
+}
+.stage__dl:hover { border-color: var(--teal); }
+
+.stage__frame {
+  width: calc(1080px * var(--scale));
+  height: calc(var(--slide-h, 1350px) * var(--scale));
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(17, 17, 17, 0.12);
+}
+.stage__frame > .slide {
+  transform: scale(var(--scale));
+  transform-origin: top left;
+}
+
+/* Saat capture: kembalikan ke 1080×1350 asli, sembunyikan dari layar */
+.stage.is-capturing { position: relative; }
+.stage.is-capturing .stage__frame {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1080px;
+  height: var(--slide-h, 1350px);
+  border-radius: 0;
+  box-shadow: none;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+}
+.stage.is-capturing .stage__frame > .slide { transform: none; }
+
+.stage.is-overflow .stage__frame { box-shadow: 0 0 0 4px var(--danger); }
+
+/* ==========================================================================
+   4. KANVAS SLIDE — semua di bawah ini ikut ter-export jadi PNG
+   ========================================================================== */
+.slide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 1080px;
+  height: var(--slide-h, 1350px);
+  padding: 64px 72px 52px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+/* ----- 4a. Dekorasi klaster titik (menempel tepi kiri/kanan) -----
+   Titiknya digambar sebagai <svg><circle> oleh carousel.js, BUKAN
+   radial-gradient: html2canvas tidak merender gradient ber-tile, sehingga
+   dekorasi ini hilang di PNG hasil export. Ukuran klaster diatur di JS. */
+.dots {
+  position: absolute;
+  line-height: 0;
+  pointer-events: none;
+}
+.dots--tl { top: 28px; left: 0; }
+.dots--tr { top: 28px; right: 0; }
+/* Klaster samping sengaja sempit (< padding 72px) supaya tidak menimpa teks. */
+.dots--ml { top: 330px; left: 0; }
+.dots--mr { top: 356px; right: 0; }
+.dots--bl { bottom: 300px; left: 0; }
+.dots--br { bottom: 268px; right: 0; }
+
+/* ----- 4b. Header slide (tidak dipakai di cover) ----- */
+.slide__top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+  flex: none;
+}
+.slide__top:empty { display: none; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal-dark);
+}
+.eyebrow::before {
+  content: "";
+  width: 48px;
+  height: 6px;
+  background: var(--teal);
+}
+
+.step {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--teal-soft);
+  letter-spacing: 0.08em;
+}
+
+/* ----- 4c. Badan slide ----- */
+.slide__body {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  min-height: 0;
+}
+.slide__body--center { justify-content: center; }
+/* Blok tidak boleh dipadatkan diam-diam — biar kelebihan konten ketahuan QC. */
+.slide__body > * { flex: 0 0 auto; }
+
+/* ----- 4d. Footer — HANYA DI SINI ikon swipe berada ----- */
+.slide__foot {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: 40px;
+}
+
+/* Bar teal yang bleed ke tepi kiri kanvas */
+.foot__bar {
+  flex: none;
+  width: 212px;
+  height: 30px;
+  margin-left: -72px;
+  background: var(--teal);
+}
+
+.socials { display: flex; align-items: center; gap: 30px; }
+.social {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 27px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.social svg { width: 38px; height: 38px; flex: none; }
+
+.swipe { margin-left: auto; display: inline-flex; align-items: center; color: var(--ink); }
+.swipe svg { width: 62px; height: 62px; }
+
+/* Slide terakhir: ikon swipe diganti logo @qkoh_st — ukuran sama persis */
+.swipe--logo img { width: 62px; height: 62px; object-fit: contain; }
+
+/* ==========================================================================
+   5. Tipografi slide
+   ========================================================================== */
+
+/* ----- 5a. Cover ----- */
+.cover__topic {
+  margin: 0;
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cover__logo { display: grid; place-items: center; }
+.cover__logo > svg,
+.cover__logo > img { width: 290px; height: 290px; object-fit: contain; }
+.cover__logo .illu__circle { width: 320px; height: 320px; }
+.cover__logo .illu__circle svg { width: 200px; height: 200px; }
+
+/* Badge teknologi: kotak warna khas topik + inisial putih (JS, PHP, SQL, …) */
+.logo-badge {
+  display: grid;
+  place-items: center;
+  width: 300px;
+  height: 300px;
+  font-size: 128px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--white);
+  background: var(--accent);
+  border-radius: 36px;
+}
+.logo-badge--wide { font-size: 92px; letter-spacing: -0.02em; }
+
+.cover__part {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ----- 5b. Judul + balok teal bleed ke kanan ----- */
+.titleband {
+  display: flex;
+  align-items: stretch;
+  gap: 26px;
+  margin-right: -72px; /* bleed sampai tepi kanan kanvas */
+}
+.titleband__bar { flex: 1 1 auto; min-width: 120px; background: var(--teal); }
+
+.title {
+  margin: 0;
+  padding: 10px 0 14px;
+  font-size: 76px;
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+.title--sm { font-size: 62px; }
+
+.headline {
+  margin: 0;
+  padding: 8px 0 12px;
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* ==kata== → kata berwarna teal (bukan blok). */
+.title mark,
+.headline mark {
+  color: var(--teal);
+  background: none;
+}
+
+/* ----- 5c. Teks ----- */
+.lead {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.62;
+  color: var(--ink);
+}
+.text {
+  margin: 0;
+  font-size: 33px;
+  font-weight: 400;
+  line-height: 1.56;
+  color: var(--ink-soft);
+}
+.lead em, .text em, .card__text em, .list__item em { font-style: italic; }
+.text strong, .lead strong { font-weight: 800; color: var(--ink); }
+.text code,
+.inline-code {
+  padding: 2px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--code-bg);
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   6. Komponen blok konten
+   ========================================================================== */
+
+/* ----- 6a. Kartu penjelasan ----- */
+.card {
+  padding: 34px 38px;
+  background: var(--card-bg);
+  border-left: 10px solid var(--teal);
+}
+.card__title { margin: 0 0 12px; font-size: 33px; font-weight: 800; }
+.card__text { margin: 0; font-size: 31px; line-height: 1.52; color: var(--ink-soft); }
+
+/* ----- 6b. Daftar poin ----- */
+.list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 24px; }
+.list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  font-size: 33px;
+  line-height: 1.46;
+  color: var(--ink-soft);
+}
+.list__item b { font-weight: 800; color: var(--ink); }
+.list__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-top: 2px;
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--white);
+  background: var(--teal);
+  border-radius: 50%;
+}
+.list--check .list__mark { background: var(--success); }
+.list--cross .list__mark { background: var(--danger); }
+.list--num .list__mark { font-family: var(--font-mono); font-size: 21px; }
+
+/* ----- 6c. Langkah beralur ----- */
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.steps__row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 30px;
+  background: var(--card-bg);
+  border-left: 8px solid var(--teal);
+}
+.steps__no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  font-family: var(--font-mono);
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--teal);
+  border-radius: 50%;
+}
+.steps__txt { font-size: 31px; line-height: 1.44; color: var(--ink-soft); }
+.steps__txt b { color: var(--ink); font-weight: 800; }
+
+/* ----- 6d. Blok kode ----- */
+.code { overflow: hidden; background: var(--code-bg); border: 2px solid var(--line); }
+.code__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  background: #e9f0ef;
+  border-bottom: 2px solid var(--line);
+}
+.code__file { font-family: var(--font-mono); font-size: 23px; font-weight: 700; color: var(--muted); }
+.code__lang {
+  padding: 4px 14px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  background: var(--teal);
+}
+.code pre {
+  margin: 0;
+  padding: 28px 30px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+  tab-size: 2;
+}
+.code--bad { border-color: #f0cfc9; }
+.code--bad .code__bar { background: var(--danger-bg); border-bottom-color: #f0cfc9; }
+.code--bad .code__lang { background: var(--danger); }
+.code--good { border-color: #cce9db; }
+.code--good .code__bar { background: var(--success-bg); border-bottom-color: #cce9db; }
+.code--good .code__lang { background: var(--success); }
+
+/* Syntax highlight sederhana (tema terang) */
+.tk-com { color: #7a8a89; font-style: italic; }
+.tk-str { color: #0f7f6c; }
+.tk-num { color: #b2601a; }
+.tk-var { color: #1e3a5f; }
+.tk-kw  { color: #9b2d8f; font-weight: 700; }
+.tk-fn  { color: #1e3a5f; font-weight: 700; }
+.tk-key { color: #9b2d8f; }
+.tk-op  { color: var(--teal-dark); }
+
+/* ----- 6e. Perbandingan 2 kolom ----- */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.compare__col { padding: 28px 30px; background: var(--card-bg); border-top: 8px solid var(--teal); }
+.compare__head { margin: 0 0 16px; font-size: 31px; font-weight: 800; text-transform: uppercase; }
+.compare__body { margin: 0; font-size: 29px; line-height: 1.48; color: var(--ink-soft); }
+.compare__col--bad { background: var(--danger-bg); border-top-color: var(--danger); }
+.compare__col--bad .compare__head { color: var(--danger); }
+.compare__col--good { background: var(--success-bg); border-top-color: var(--success); }
+.compare__col--good .compare__head { color: var(--success); }
+
+/* ----- 6f. Tabel ----- */
+.table { width: 100%; border-collapse: collapse; font-size: 29px; }
+.table th, .table td { padding: 20px 24px; text-align: left; border-bottom: 2px solid var(--line); }
+.table th {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--teal);
+  border-bottom: none;
+}
+.table tbody tr:nth-child(even) { background: var(--card-bg); }
+.table td:first-child { font-family: var(--font-mono); font-weight: 700; color: var(--teal-dark); }
+.table tbody tr:last-child td { border-bottom: none; }
+
+/* ----- 6g. Chips ----- */
+.chips { display: flex; flex-wrap: wrap; gap: 16px; }
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 16px 26px;
+  font-size: 29px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: var(--circle-bg);
+}
+.chip b { font-family: var(--font-mono); font-size: 31px; font-weight: 700; color: var(--teal-dark); }
+
+/* ----- 6h. Statistik sebelum/sesudah ----- */
+.stats { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+.stat { padding: 32px 26px; text-align: center; background: var(--card-bg); border-top: 8px solid var(--line); }
+.stat__num { display: block; font-family: var(--font-mono); font-size: 72px; font-weight: 700; line-height: 1.1; }
+.stat__cap { display: block; margin-top: 10px; font-size: 25px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.stat--bad { border-top-color: var(--danger); }
+.stat--bad .stat__num { color: var(--danger); }
+.stat--good { border-top-color: var(--success); }
+.stat--good .stat__num { color: var(--success); }
+.stats__arrow { font-size: 52px; color: var(--teal); }
+
+/* ----- 6i. Ilustrasi ----- */
+.illu { display: grid; place-items: center; }
+.illu__circle {
+  display: grid;
+  place-items: center;
+  width: 400px;
+  height: 400px;
+  background: var(--circle-bg);
+  border-radius: 50%;
+}
+.illu__circle svg { width: 250px; height: 250px; }
+.illu--sm .illu__circle { width: 290px; height: 290px; }
+.illu--sm .illu__circle svg { width: 175px; height: 175px; }
+
+/* ----- 6j. Pertanyaan interaksi ----- */
+.ask { padding: 38px 42px; background: var(--teal); color: var(--white); }
+.ask__label {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.ask__text { margin: 0; font-size: 40px; font-weight: 900; line-height: 1.3; text-transform: uppercase; }
+.ask__text mark { color: #bdf0ec; background: none; }
+
+/* ----- 6k. CTA simpan & share ----- */
+.cta { display: flex; gap: 18px; }
+.cta__item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 28px;
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--card-bg);
+  border-left: 8px solid var(--teal);
+}
+.cta__item svg { width: 32px; height: 32px; color: var(--teal); flex: none; }
+
+/* ==========================================================================
+   7. Bilah caption (bantu posting, TIDAK ter-export)
+   Menempel di bawah layar dan bisa dibuka-tutup, supaya caption bisa disalin
+   tanpa menggulir sampai dasar halaman. Markup-nya dibangun carousel.js.
+   ========================================================================== */
+.capbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 28px rgba(17, 17, 17, 0.1);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.capbar.is-open {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 -14px 40px rgba(17, 17, 17, 0.16);
+}
+
+/* Ruang di bawah halaman supaya konten terakhir tidak tertutup bilah */
+body.has-capbar { padding-bottom: 86px; }
+
+.capbar__inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 16px;
+  max-width: 1760px;
+  margin: 0 auto;
+  padding: 12px 24px 14px;
+}
+
+.capbar__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 4px 0;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.capbar__title { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+.capbar__meta {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.capbar__chev {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  color: var(--teal-dark);
+  background: var(--circle-bg);
+  border-radius: 8px;
+  transform: rotate(180deg);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+.capbar__chev svg { width: 15px; height: 15px; }
+.capbar__toggle:hover .capbar__chev { background: #d7efed; }
+.capbar.is-open .capbar__chev { transform: rotate(0deg); }
+
+.capbar__body {
+  grid-column: 1 / -1;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.capbar.is-open .capbar__body { max-height: 44vh; overflow: auto; }
+
+.capbar__body pre {
+  margin: 8px 0 2px;
+  padding: 16px 18px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  background: var(--code-bg);
+  border-radius: 12px;
+}
+
+@media (max-width: 720px) {
+  .capbar__meta { display: none; }
+  .capbar__inner { padding: 10px 16px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .capbar__body, .capbar__chev { transition: none; }
+}
+
+/* ==========================================================================
+   8. Halaman index — kalender konten (tidak pernah ter-export)
+   Tata letak: bilah bulan → kartu filter (accordion) → kalender + panel hari.
+   Breakpoint: ≥1100px dua kolom · 700–1099px satu kolom · <700px ringkas.
+   ========================================================================== */
+
+/* Tombol kembali, disisipkan carousel.js ke dalam toolbar halaman konten */
+.backlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--teal-dark);
+  background: var(--circle-bg);
+  border: 1px solid transparent;
+  border-radius: 9px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.backlink:hover { color: var(--ink); background: var(--white); border-color: var(--teal); }
+
+/* ----- 8a. Bilah bulan ----- */
+.calbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.calbar__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.calbar__arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.calbar__arrow:hover { background: var(--circle-bg); color: var(--teal-dark); }
+.calbar__arrow[disabled] { opacity: 0.3; cursor: default; }
+.calbar__arrow svg { width: 16px; height: 16px; }
+.calbar__month {
+  min-width: 190px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.calbar__spacer { flex: 1; }
+
+/* ----- 8b. Kartu filter (accordion) ----- */
+.filtercard {
+  margin-bottom: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(17, 17, 17, 0.04);
+  transition: box-shadow 0.25s ease;
+}
+.filtercard.is-open { box-shadow: 0 10px 28px rgba(17, 17, 17, 0.1); }
+
+.filtercard__bar { display: flex; align-items: center; gap: 10px; padding-right: 14px; }
+.filtercard__clear { flex: none; }
+
+.filtercard__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  padding: 13px 18px;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.filtercard__title { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+/* Keterangan filter aktif: chip, bukan teks mentah */
+.filtercard__sum {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.filterchip {
+  flex: none;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--circle-bg);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.filtersum__n { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.filtersum__none {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.filtercard__chev {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  color: var(--teal-dark);
+  background: var(--circle-bg);
+  border-radius: 8px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.filtercard__chev svg { width: 15px; height: 15px; }
+.filtercard.is-open .filtercard__chev { transform: rotate(180deg); }
+
+.filtercard__body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.filtercard.is-open .filtercard__body { max-height: 420px; }
+.filtercard__inner { padding: 4px 18px 18px; border-top: 1px solid var(--line); }
+
+.filtergrup { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.filtergrup__label {
+  min-width: 56px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ----- 8c. Tata letak kalender + panel ----- */
+.cal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 18px;
+  align-items: start;
+}
+
+.cal, .daypanel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* ----- 8d. Kalender ----- */
+.cal__head {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid var(--line);
+  background: var(--card-bg);
+}
+.cal__head span {
+  padding: 11px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cal__head span:nth-child(n + 6) { color: var(--teal-dark); }
+
+.cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+
+.cal__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 112px;
+  padding: 8px 8px 10px;
+  font: inherit;
+  text-align: left;
+  background: var(--white);
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+.cal__cell:nth-child(7n) { border-right: 0; }
+.cal__cell:hover { background: var(--card-bg); }
+.cal__cell:focus-visible { outline: 2px solid var(--teal); outline-offset: -2px; }
+
+.cal__cell--out { background: #fafcfc; cursor: default; }
+.cal__cell--out .cal__date { color: #b9c6c5; }
+.cal__cell--out:hover { background: #fafcfc; }
+
+.cal__date {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  border-radius: 50%;
+}
+.cal__cell--today .cal__date { color: var(--white); background: var(--ink); }
+.cal__cell--sel { background: var(--circle-bg); box-shadow: inset 0 0 0 2px var(--teal); }
+.cal__cell--sel:hover { background: var(--circle-bg); }
+.cal__cell--sel .cal__date { color: var(--white); background: var(--teal); }
+.cal__cell--today.cal__cell--sel .cal__date { background: var(--teal); }
+
+.cal__chips { display: flex; flex-direction: column; gap: 4px; }
+.chip-mini {
+  display: block;
+  padding: 3px 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  background: var(--card-bg);
+  border-left: 3px solid var(--accent, var(--teal));
+  border-radius: 0 5px 5px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chip-mini--event { background: #fdf6e6; }
+.chip-mini--promo { background: #eef7f6; }
+.chip-mini--rencana { background: #f7f9f9; color: var(--muted); border-left-style: dashed; }
+
+.cal__more { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.cal__dots { display: none; gap: 3px; }
+.cal__dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent, var(--teal)); }
+
+/* ----- 8e. Panel hari terpilih ----- */
+.daypanel { position: sticky; top: 12px; }
+.daypanel__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--card-bg);
+}
+.daypanel__date { font-size: 15px; font-weight: 800; }
+.daypanel__day { font-size: 12px; color: var(--muted); }
+.daypanel__count {
+  margin-left: auto;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--white);
+  background: var(--teal);
+  border-radius: 999px;
+}
+
+/* Dua tab: konten tanggal terpilih vs seluruh bulan */
+.daypanel__tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 10px 12px 0;
+}
+.daytab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.daytab:hover { color: var(--teal-dark); border-color: var(--teal); }
+.daytab.is-active { color: var(--white); background: var(--teal); border-color: var(--teal); }
+.daytab__n {
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  background: var(--white);
+  border-radius: 999px;
+}
+.daytab.is-active .daytab__n { color: var(--white); background: rgba(255, 255, 255, 0.24); }
+
+/* max-height diatur index.html agar sama dengan tinggi kartu kalender */
+.daypanel__list { overflow-y: auto; overflow-x: hidden; padding: 10px; }
+.daypanel__empty { padding: 34px 18px; text-align: center; font-size: 13px; color: var(--muted); }
+
+.ev-item {
+  display: block;
+  padding: 9px 12px;
+  margin-bottom: 7px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent, var(--teal));
+  border-radius: 12px;
+  transition: box-shadow 0.16s ease, transform 0.16s ease, border-color 0.16s ease;
+}
+.ev-item:last-child { margin-bottom: 0; }
+a.ev-item:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(17, 17, 17, 0.1); }
+.ev-item--rencana {
+  background: repeating-linear-gradient(-45deg, #fbfdfd, #fbfdfd 8px, #f3f7f7 8px, #f3f7f7 16px);
+  border-style: dashed;
+  cursor: default;
+}
+
+.ev-item__top { display: flex; align-items: center; gap: 7px; margin-bottom: 2px; min-width: 0; }
+.ev-item__topic {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent, var(--teal));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ev-item__tag {
+  flex: none;
+  padding: 1px 7px;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--ink);
+  border-radius: 999px;
+}
+.ev-item__tag--event { color: #3a2a06; background: var(--gold); }
+
+.ev-item__title {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+.ev-item__meta {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.ev-item__go { display: block; margin-top: 4px; font-size: 11px; font-weight: 700; color: var(--teal-dark); }
+
+/* Jam tayang + status (dipakai di panel hari) */
+.jam {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--teal-dark);
+  cursor: help;
+  border-bottom: 1px dotted rgba(0, 118, 110, 0.45);
+}
+.tayang { font-weight: 700; }
+.tayang--tayang { color: var(--success); }
+.tayang--hari-ini { color: var(--accent); }
+.tayang--belum { color: var(--muted); font-weight: 600; }
+.tayang--dijadwalkan { color: var(--teal-dark); }
+.tayang--dijadwalkan::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 5px;
+  vertical-align: 1px;
+  background: var(--teal);
+  border-radius: 50%;
+}
+
+/* ----- 8f. Tooltip ----- 
+   Di halaman kalender tooltip dibuat sebagai elemen mengambang yang
+   ditempel ke <body> oleh index.html — versi CSS murni ikut terpotong
+   saat kartunya berada di dalam area scroll. */
+.tipbox {
+  position: fixed;
+  z-index: 90;
+  max-width: 280px;
+  padding: 10px 13px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  white-space: pre-line;
+  color: #f4fbfa;
+  background: rgba(17, 17, 17, 0.95);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  box-shadow: 0 14px 34px rgba(17, 17, 17, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(5px);
+  transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.16s;
+  pointer-events: none;
+}
+.tipbox.is-on { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.kosong { margin: 0; padding: 36px 0 48px; text-align: center; font-size: 13px; color: var(--muted); }
+
+/* ----- 8g. Tablet ----- */
+@media (max-width: 1099px) {
+  .cal-layout { grid-template-columns: minmax(0, 1fr); }
+  .daypanel { position: static; }
+  .daypanel__list { max-height: none !important; }
+  .cal__cell { min-height: 96px; }
+}
+
+/* ----- 8h. Mobile ----- */
+@media (max-width: 699px) {
+  .workbench { padding: 16px 12px; }
+  .calbar__month { min-width: 140px; font-size: 14px; }
+  .cal__cell { min-height: 60px; padding: 6px 4px; align-items: center; gap: 4px; }
+  .cal__chips, .cal__more { display: none; }
+  .cal__dots { display: flex; }
+  .cal__head span { padding: 8px 2px; font-size: 10px; }
+  .daypanel__list { padding: 10px; }
+  .filtergrup__label { min-width: 100%; }
+  .capbar [data-tip]::after { max-width: 220px; }
+}
+
+/* ==========================================================================
+   9. Slide ucapan (postingan event) — SATU slide, rasio tetap 4:5 seperti
+   carousel biasa supaya seragam di feed. Dipakai lewat slide bertipe "event".
+   ========================================================================== */
+.slide--event { padding: 80px 80px 56px; }
+.slide--event .slide__body { gap: 22px; text-align: center; align-items: center; }
+
+.event__art { display: grid; place-items: center; margin-bottom: 18px; }
+.event__art svg { width: 470px; height: 470px; }
+
+.event__eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+.event__title {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: 164px;
+  font-weight: 700;
+  line-height: 1.02;
+  color: var(--teal);
+}
+
+.event__sub {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+
+.event__note {
+  margin: 16px 0 0;
+  max-width: 780px;
+  font-size: 32px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   10. Responsif halaman konten (mobile & tablet)
+   Kanvas slide tetap 1080 px — yang menyesuaikan hanya halaman kerjanya.
+   ========================================================================== */
+@media (max-width: 1099px) {
+  .workbench { padding: 24px 16px; }
+  .workbench__head h1 { font-size: 20px; }
+
+  /* Zoom preview disembunyikan di tablet & mobile: jumlah kolom sudah
+     menyesuaikan sendiri, dan tombolnya cuma memakan tempat di toolbar. */
+  .toolbar [data-scale],
+  .toolbar__label { display: none; }
+}
+
+@media (max-width: 699px) {
+  .workbench { padding: 16px 12px; }
+  .workbench__head { margin-bottom: 16px; }
+  .workbench__head h1 { font-size: 17px; line-height: 1.3; }
+  .workbench__head p { font-size: 12px; }
+
+  /* Toolbar: gulir mendatar daripada membungkus jadi tiga baris */
+  .toolbar {
+    top: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 10px 12px;
+    scrollbar-width: none;
+  }
+  .toolbar::-webkit-scrollbar { display: none; }
+  .toolbar > * { flex: none; }
+  .toolbar__spacer { display: none; }
+  .btn { padding: 7px 12px; font-size: 12px; }
+
+  .deck { gap: 16px; }
+  .stage__head { font-size: 11px; }
+
+  .capbar__inner { grid-template-columns: 1fr auto; padding: 10px 12px 12px; }
+  .capbar__title { font-size: 12.5px; }
+  .capbar.is-open .capbar__body { max-height: 52vh; }
+  body.has-capbar { padding-bottom: 78px; }
+}
+
+@media (max-width: 420px) {
+  .capbar__copy { padding: 7px 10px; font-size: 11.5px; }
+}
+
+/* ==========================================================================
+   11. Tombol kembali ke atas (halaman index & semua halaman konten)
+   Disisipkan lewat JS, muncul setelah halaman di-scroll.
+   ========================================================================== */
+.totop {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--white);
+  background: var(--teal);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 8px 22px rgba(0, 169, 157, 0.38);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(0.92);
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.2s, background-color 0.18s ease;
+}
+.totop.is-on { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+.totop:hover { background: var(--teal-dark); }
+.totop:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.totop svg { width: 20px; height: 20px; }
+
+/* Di halaman konten, bilah caption menempel di bawah — tombol digeser naik */
+body.has-capbar .totop { bottom: 88px; }
+
+@media (max-width: 699px) {
+  .totop { right: 14px; bottom: 14px; width: 40px; height: 40px; }
+  body.has-capbar .totop { bottom: 80px; }
+}
+@media (prefers-reduced-motion: reduce) { .totop { transition: none; } }

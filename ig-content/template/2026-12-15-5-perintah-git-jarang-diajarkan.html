@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Selasa, 15 Desember 2026 — postingan pembuka
+     Tema: Git / tooling · Tingkat: Pemula–Menengah · NON-PROMOSI
+     Catatan: Selasa adalah satu-satunya hari yang BOLEH promosi, bukan yang
+     harus. Jatah promosi pekan ini dipakai 22 Des, jadi hari ini edukatif.
+     Skema lengkap: lihat komentar di index.html
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "5-perintah-git-jarang-diajarkan",
+  topic: "GIT",
+  accent: "#F05133",          // warna khas Git
+  logo: { brand: "git" },     // logo resmi Git dari js/logos.js
+  level: "Pemula–Menengah",
+  day: "Selasa",
+  date: "15 Desember 2026",
+  headline: "5 Perintah Git yang Jarang Diajarkan",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "add, commit, push — tiga itu saja biasanya sudah cukup.\n" +
+    "Sampai suatu malam kamu salah reset branch, dan commit sehari penuh raib 😅\n\n" +
+    "Lima perintah di carousel ini jarang masuk materi kuliah, tapi hampir tiap minggu saya pakai " +
+    "di proyek nyata — sistem informasi sekolah, POS, sampai ERP.\n\n" +
+    "Yang paling sering menyelamatkan saya: git reflog. Commit yang kamu kira hilang, sebenarnya masih ada.\n\n" +
+    "Perintah mana yang baru kamu tahu hari ini? Komen di bawah 👇\n" +
+    "Simpan dulu, nanti kepakai pas panik.",
+
+  hashtags: ["#git", "#github", "#tipsprogramming", "#devtips"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "5 PERINTAH ==GIT==\nYANG BIKIN KAMU\n==KELIHATAN SENIOR==",
+      blocks: [
+        {
+          type: "lead",
+          text: "Bukan cuma *add*, *commit*, *push*. Lima perintah ini yang bikin riwayat kerjamu rapi — dan menyelamatkanmu saat panik."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------ 02 — GIT STASH --- */
+    {
+      type: "content",
+      step: "01",
+      title: "Simpan kerjaan ==setengah jadi==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "git stash",
+          code: `
+# Simpan perubahan tanpa harus commit
+git stash
+
+# Pindah branch, kerjakan yang mendesak
+git checkout hotfix/login
+
+# Balik lagi, ambil kerjaan tadi
+git stash pop
+`
+        },
+        {
+          type: "card",
+          text: "Dipakai saat ada bug mendadak, padahal fitur yang kamu kerjakan **belum layak di-commit**."
+        }
+      ]
+    },
+
+    /* ------------------------------------------ 03 — GIT CHERRY-PICK --- */
+    {
+      type: "content",
+      step: "02",
+      title: "Ambil ==satu commit== saja",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "git cherry-pick",
+          code: `
+# Cari hash commit yang mau diambil
+git log --oneline
+
+# Pindahkan satu commit itu ke branch ini
+git cherry-pick 3f9a21c
+`
+        },
+        {
+          type: "text",
+          text: "Berguna saat **satu perbaikan** di branch `dev` harus naik ke `main` duluan, tanpa ikut membawa commit lain yang belum siap."
+        }
+      ]
+    },
+
+    /* ---------------------------------------- 04 — RESET VS REVERT ----- */
+    {
+      type: "content",
+      step: "03",
+      title: "==Reset== atau ==revert==?",
+      blocks: [
+        {
+          type: "compare",
+          cols: [
+            {
+              head: "git reset",
+              tone: "bad",
+              text: "Menghapus commit dari riwayat. Aman **hanya** kalau commit-nya belum pernah di-push."
+            },
+            {
+              head: "git revert",
+              tone: "good",
+              text: "Membuat commit baru yang membatalkan. Riwayat tetap utuh, aman untuk branch bersama."
+            }
+          ]
+        },
+        {
+          type: "code",
+          lang: "bash",
+          code: `
+git reset --hard HEAD~1   # commit ikut hilang
+git revert 3f9a21c        # riwayat tetap utuh
+`
+        }
+      ]
+    },
+
+    /* ----------------------------------------------- 05 — GIT REFLOG --- */
+    {
+      type: "content",
+      step: "04",
+      title: "Penyelamat ==commit hilang==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "git reflog",
+          code: `
+# Semua pergerakan HEAD tercatat di sini
+git reflog
+
+# Balik ke kondisi sebelum kacau
+git reset --hard HEAD@{3}
+`
+        },
+        {
+          type: "card",
+          text: "Commit yang kamu kira lenyap setelah reset **masih tersimpan ±90 hari**. Reflog tahu jalan pulangnya."
+        }
+      ]
+    },
+
+    /* --------------------------------------------- 06 — REBASE -i ------ */
+    {
+      type: "content",
+      step: "05",
+      title: "Rapikan ==commit berantakan==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "git rebase -i",
+          code: `
+# Rapikan 3 commit terakhir
+git rebase -i HEAD~3
+
+pick   3f9a21c  tambah fitur login
+squash a7c0d41  perbaiki typo
+squash 9b11e02  typo lagi
+`
+        },
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Jangan rebase commit yang **sudah di-push** ke branch bersama"
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Yang perlu ==diingat==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "`stash` — parkir kerjaan sementara",
+            "`cherry-pick` — ambil satu commit saja",
+            "`revert` — membatalkan dengan aman",
+            "`reflog` — penyelamat saat panik",
+            "`rebase -i` — rapikan sebelum PR"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Perintah mana yang baru kamu tahu hari ini?" },
+        { type: "cta", items: ["Simpan buat jaga-jaga", "Bagikan ke teman satu tim"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

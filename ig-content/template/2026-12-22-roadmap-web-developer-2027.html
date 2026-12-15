@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     HARI 7 — Selasa, 22 Desember 2026
+     Tema: Roadmap + studi kasus · Tingkat: Umum
+     SATU-SATUNYA HARI PROMOSI dalam minggu ini (CLAUDE.md §2.1).
+     Skema lengkap: lihat komentar di 2026-12-16-apa-itu-rest-api.html
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "roadmap-web-developer-2027",
+  topic: "ROADMAP",
+  accent: "#00A99D",
+  logo: { icon: "roadmap" },
+  level: "Umum",
+  day: "Selasa",
+  date: "22 Desember 2026",
+  headline: "Roadmap Jadi Web Developer 2027 + Studi Kasus",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Kalau saya harus mulai dari nol lagi di 2027, urutannya tetap seperti ini. 🚀\n\n" +
+    "Lima tahap, tanpa lompat-lompat framework, dan berhenti mengoleksi tutorial setelah tahap tiga.\n" +
+    "Yang membuat beda bukan jumlah materi yang ditonton, tapi satu proyek yang benar-benar dipakai orang.\n\n" +
+    "Contohnya ada di slide 5: sistem informasi sekolah dengan 6 role pengguna — " +
+    "dari absensi, nilai, sampai laporan wali kelas.\n\n" +
+    "Butuh website, sistem internal, atau API untuk sekolah dan bisnismu? " +
+    "DM saja, atau cek portofolio di link bio.\n\n" +
+    "Kamu sekarang ada di tahap berapa? Komen di bawah 👇",
+
+  hashtags: ["#roadmap", "#webdeveloper", "#karirIT", "#jasapembuatanwebsite"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "ROADMAP JADI\n==WEB DEVELOPER==\n2027",
+      blocks: [
+        {
+          type: "lead",
+          text: "Urutan yang saya pakai sendiri selama 5+ tahun kerja — dan yang saya sarankan ke setiap anak magang."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------ 02 — 5 TAHAP ---- */
+    {
+      type: "content",
+      step: "01",
+      title: "Lima tahap, ==urut==",
+      blocks: [
+        {
+          type: "steps",
+          items: [
+            "**HTML, CSS, JavaScript** — fondasi yang tidak bisa dilompati",
+            "**Git** — biar kerjaanmu aman dan bisa dikerjakan bareng",
+            "**Satu framework** — pilih satu, selesaikan sampai paham",
+            "**Database & API** — tempat data disimpan dan dipertukarkan",
+            "**Proyek nyata** — yang dipakai orang lain, bukan hanya di laptop"
+          ]
+        }
+      ]
+    },
+
+    /* --------------------------------------- 03 — JANGAN TERJEBAK ----- */
+    {
+      type: "content",
+      step: "02",
+      title: "Yang bikin ==jalan di tempat==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Ganti framework tiap kali ada yang baru viral",
+            "Menonton tutorial tanpa pernah membangun apa pun",
+            "Menunggu merasa \"sudah siap\" untuk mulai proyek pertama",
+            "Melewati Git karena merasa kerja sendirian"
+          ]
+        },
+        { type: "text", text: "Tahap 1–4 bisa diulang kapan saja. Tahap 5 yang paling sering ditunda — padahal itu yang dinilai." }
+      ]
+    },
+
+    /* ------------------------------------- 04 — TAHAP 5 ITU SEPERTI --- */
+    {
+      type: "content",
+      step: "03",
+      title: "Proyek nyata itu ==yang seperti apa==?",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Punya pengguna selain kamu sendiri",
+            "Datanya terus bertambah, bukan data contoh",
+            "Ada aturan yang harus dipatuhi, bukan sekadar tampilan",
+            "Masih kamu rawat setelah selesai dibuat"
+          ]
+        },
+        {
+          type: "card",
+          text: "Tidak harus besar. Sistem absensi untuk **satu sekolah** saja sudah memenuhi semua poin di atas."
+        }
+      ]
+    },
+
+    /* ---------------------------------------------- 05 — STUDI KASUS -- */
+    {
+      type: "content",
+      step: "04",
+      title: "Studi kasus: ==sistem sekolah==",
+      blocks: [
+        {
+          type: "card",
+          title: "Sistem Informasi Manajemen Sekolah",
+          text: "Dipakai harian oleh **6 role pengguna**: admin, kepala sekolah, guru, wali kelas, siswa, dan orang tua."
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Absensi, nilai, dan jadwal dalam satu tempat",
+            "Laporan wali kelas yang tadinya manual di Excel",
+            "REST API untuk aplikasi pendamping"
+          ]
+        }
+      ]
+    },
+
+    /* -------------------------------------------- 06 — YANG DIPELAJARI */
+    {
+      type: "content",
+      step: "05",
+      title: "Semua tahap ==ketemu di sini==",
+      blocks: [
+        {
+          type: "table",
+          head: ["Tahap", "Wujudnya di proyek"],
+          rows: [
+            ["1", "Tampilan yang dipakai guru tiap hari"],
+            ["2", "Git untuk melacak tiap perubahan"],
+            ["3", "Laravel untuk aturan dan hak akses"],
+            ["4", "Database rapi + API untuk aplikasi lain"]
+          ]
+        },
+        { type: "text", text: "Satu proyek nyata mengajarkan lebih banyak daripada sepuluh tutorial terpisah." }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Mulai dari mana",
+      dots: ["tr", "bl"],
+      title: "Butuh ==website atau API==?",
+      blocks: [
+        {
+          type: "card",
+          text: "Saya bantu bangun **website, sistem internal, dan REST API** untuk sekolah maupun bisnis — dari perencanaan sampai dirawat setelah rilis."
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "DM lewat Instagram, atau cek portofolio di link bio"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Kamu sekarang ada di tahap berapa?" },
+        { type: "cta", items: ["Simpan roadmap-nya", "Bagikan ke yang baru mulai"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

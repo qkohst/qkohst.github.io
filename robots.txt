@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Halaman kerja generator konten Instagram — bukan bagian dari situs publik.
+Disallow: /ig-content/
+
 Sitemap: https://qkohst.github.io/sitemap.xml

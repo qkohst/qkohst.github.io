@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Rabu, 27 Januari 2027 — Fundamental web · Pemula · Non-promosi
+     Tayang 19:00. Rencana: plan/2027-01-01-sd-2027-01-31-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "gambar-tidak-bikin-web-berat",
+  topic: "FRONTEND",
+  accent: "#00A99D",          // topik tanpa warna brand → pakai teal
+  logo: { icon: "api" },
+  level: "Pemula",
+  day: "Rabu",
+  date: "27 Januari 2027",
+  headline: "Gambar yang Tidak Bikin Web Berat",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Satu foto 4 MB bisa bikin halamanmu kalah cepat dari semuanya. 🐢\n\n" +
+    "Dan ini masalah yang paling sering saya temukan di web klien: " +
+    "foto diunggah langsung dari kamera HP — 4000 piksel lebar, padahal di halaman " +
+    "cuma ditampilkan selebar 400 piksel. Browser tetap mengunduh yang 4000.\n\n" +
+    "Kabar baiknya, ini juga yang paling cepat diperbaiki. " +
+    "Kecilkan ukurannya, ubah ke WebP, tambahkan loading=\"lazy\", " +
+    "dan jangan lupa width + height supaya tampilan tidak melompat saat gambar muncul.\n\n" +
+    "Berapa ukuran gambar terbesar di webmu? Coba cek 👇",
+
+  hashtags: ["#frontend", "#webperformance", "#webdesign", "#belajarcoding"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "SATU FOTO ==4 MB==\nBIKIN HALAMANMU\n==KALAH CEPAT==",
+      blocks: [
+        {
+          type: "lead",
+          text: "Gambar hampir selalu jadi bagian terberat sebuah halaman — dan sekaligus yang *paling cepat* diperbaiki."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 02 — FORMAT ----------- */
+    {
+      type: "content",
+      step: "01",
+      title: "Kapan pakai ==format== yang mana",
+      blocks: [
+        {
+          type: "table",
+          head: ["Format", "Untuk", "Catatan"],
+          rows: [
+            ["WebP", "Hampir semua foto", "Lebih kecil dari JPG & PNG"],
+            ["JPG", "Foto, cadangan WebP", "Tanpa latar transparan"],
+            ["PNG", "Butuh transparan", "Berat untuk foto"],
+            ["SVG", "Logo, ikon, grafik", "Tajam di ukuran apa pun"]
+          ]
+        },
+        {
+          type: "text",
+          text: "Patokan: **foto → WebP, logo dan ikon → SVG.** PNG hanya kalau benar-benar perlu transparansi."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 03 — UKURAN TAMPIL ---- */
+    {
+      type: "content",
+      step: "02",
+      title: "Ukuran ==tampil== vs ukuran ==asli==",
+      blocks: [
+        {
+          type: "code",
+          lang: "text",
+          file: "kesalahan paling sering",
+          code: `
+File asli   : 4032 × 3024 px · 4,1 MB
+Di halaman  :  400 ×  300 px
+
+Browser tetap mengunduh yang 4032 px.
+`
+        },
+        {
+          type: "card",
+          text: "Mengecilkan lewat CSS **tidak mengurangi** ukuran unduhan sama sekali. Yang harus dikecilkan adalah berkasnya."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 04 — LAZY ------------- */
+    {
+      type: "content",
+      step: "03",
+      title: "==loading=\"lazy\"== untuk yang di bawah",
+      blocks: [
+        {
+          type: "code",
+          lang: "html",
+          file: "index.html",
+          tone: "good",
+          code: `
+<img src="produk.webp" alt="Produk" loading="lazy">
+
+<!-- gambar utama di layar pertama: jangan lazy -->
+<img src="hero.webp" alt="" fetchpriority="high">
+`
+        },
+        {
+          type: "text",
+          text: "Gambar yang belum terlihat baru diunduh saat digulir mendekat. Tapi gambar **utama di layar pertama** justru harus dimuat lebih dulu."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 05 — WIDTH & HEIGHT --- */
+    {
+      type: "content",
+      step: "04",
+      title: "==width== & ==height== agar tidak melompat",
+      blocks: [
+        {
+          type: "code",
+          lang: "html",
+          file: "index.html",
+          tone: "good",
+          code: `
+<img src="produk.webp" alt="Produk"
+     width="400" height="300" loading="lazy">
+`
+        },
+        {
+          type: "card",
+          text: "Browser jadi tahu berapa ruang yang harus disiapkan. Tanpa itu, teks di bawahnya **melompat** saat gambar selesai dimuat — dan itu pengalaman yang paling mengganggu."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 06 — KOMPRES ---------- */
+    {
+      type: "content",
+      step: "05",
+      title: "Kompres ==sebelum unggah==",
+      blocks: [
+        {
+          type: "stats",
+          before: { num: "4,1", cap: "MB" },
+          after: { num: "85", cap: "KB" }
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Kecilkan dimensinya dulu, baru kompres",
+            "Kualitas 75–80 umumnya **tidak terlihat bedanya**",
+            "Untuk fitur upload: ubah ukurannya otomatis di server"
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Lima langkah ==cepat==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Foto → WebP, logo & ikon → SVG",
+            "Kecilkan dimensinya sesuai ukuran tampil",
+            "`loading=\"lazy\"` kecuali gambar utama",
+            "Selalu isi `width` dan `height`"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Berapa ukuran gambar terbesar di webmu?" },
+        { type: "cta", items: ["Simpan buat benahi web", "Bagikan ke teman frontend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

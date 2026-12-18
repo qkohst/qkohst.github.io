@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Sabtu, 9 Januari 2027 — Diskusi ringan · Pemula · Non-promosi
+     Tayang 10:30 (akhir pekan). Rencana: plan/2027-01-01-sd-2027-01-31-…
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "kuliah-it-vs-otodidak",
+  topic: "DISKUSI",
+  accent: "#777BB4",          // warna khas PHP
+  logo: { brand: "php" },
+  level: "Pemula",
+  day: "Sabtu",
+  date: "9 Januari 2027",
+  headline: "Kuliah IT vs Otodidak",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "\"Harus kuliah IT dulu nggak sih biar bisa jadi web developer?\" — pertanyaan yang masuk ke DM hampir tiap bulan. 🎓\n\n" +
+    "Jawaban jujurnya: tidak harus, tapi kuliah memberi sesuatu yang susah didapat sendirian — " +
+    "fondasi yang tidak kelihatan gunanya sampai kamu butuh, dan lingkungan yang memaksa kamu selesai.\n\n" +
+    "Sebaliknya, otodidak lebih cepat sampai ke pekerjaan nyata, tapi gampang bolong di bagian dasar.\n\n" +
+    "Yang dinilai saat melamar kerja? Dua-duanya kalah sama satu hal: ada yang bisa kamu tunjukkan.\n\n" +
+    "Kamu dari jalur mana? Komen di bawah 👇",
+
+  hashtags: ["#karirIT", "#belajarcoding", "#programmerindonesia", "#webdeveloper"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "HARUS ==KULIAH IT==\nDULU BUAT JADI\n==WEB DEVELOPER==?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Jawaban jujurnya: tidak harus. Tapi keduanya memberi hal berbeda — dan *bolongnya* juga berbeda."
+        }
+      ]
+    },
+
+    /* --------------------------------------------- 02 — DARI KULIAH --- */
+    {
+      type: "content",
+      step: "01",
+      title: "Yang didapat dari ==kuliah==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "**Fondasi** — struktur data, algoritma, jaringan, basis data",
+            "**Relasi** — teman seangkatan, dosen, jalur magang",
+            "**Kedisiplinan** — ada tenggat dan nilai yang memaksa selesai"
+          ]
+        },
+        {
+          type: "card",
+          text: "Materi yang terasa tidak berguna saat kuliah biasanya baru kepakai bertahun-tahun kemudian — waktu query mendadak lambat atau data mulai jutaan baris."
+        }
+      ]
+    },
+
+    /* -------------------------------------------- 03 — DARI OTODIDAK -- */
+    {
+      type: "content",
+      step: "02",
+      title: "Yang didapat dari ==otodidak==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "**Kecepatan** — langsung ke yang dipakai industri hari ini",
+            "**Kebebasan arah** — berhenti dan berbelok kapan saja",
+            "**Terbiasa cari sendiri** — dokumentasi jadi teman harian"
+          ]
+        },
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Rawan bolong di dasar: paham cara pakai, tidak paham sebabnya",
+            "Tidak ada yang mengoreksi kebiasaan buruk sejak awal"
+          ]
+        }
+      ]
+    },
+
+    /* --------------------------------------- 04 — YANG DINILAI KERJA -- */
+    {
+      type: "content",
+      step: "03",
+      title: "Yang dinilai saat ==melamar kerja==",
+      blocks: [
+        {
+          type: "table",
+          head: ["Dilihat", "Bobot"],
+          rows: [
+            ["Proyek yang bisa ditunjukkan", "Paling besar"],
+            ["Cara menjelaskan keputusan teknis", "Besar"],
+            ["Pengalaman kerja tim / magang", "Sedang"],
+            ["Asal kampus & IPK", "Kecil, kecuali di awal seleksi"]
+          ]
+        },
+        {
+          type: "text",
+          text: "Ijazah kadang membantu **lolos tahap pertama**. Setelah itu yang bicara kodemu."
+        }
+      ]
+    },
+
+    /* ------------------------------------------- 05 — JALAN TENGAH ---- */
+    {
+      type: "content",
+      step: "04",
+      title: "Jalan tengah yang ==paling kuat==",
+      blocks: [
+        {
+          type: "card",
+          title: "Kuliah sambil bangun portofolio nyata",
+          text: "Tugas kuliah dikerjakan serius, **plus** satu proyek di luar kampus yang benar-benar dipakai orang lain."
+        },
+        {
+          type: "list",
+          variant: "num",
+          items: [
+            "Ambil fondasinya dari kuliah, jangan cuma kejar nilai",
+            "Ambil kecepatannya dari belajar mandiri",
+            "Tunjukkan hasilnya — repo publik, bukan sertifikat tumpuk"
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 06 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Bukan ==jalurnya==, tapi…",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Kuliah kuat di fondasi dan lingkungan",
+            "Otodidak kuat di kecepatan dan kemandirian",
+            "Yang dinilai perusahaan: **apa yang bisa kamu tunjukkan**",
+            "Jalur apa pun, bolongnya harus kamu tambal sendiri"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Kamu dari jalur mana? Komen di bawah 👇" },
+        { type: "cta", items: ["Simpan buat bahan pertimbangan", "Bagikan ke teman yang bimbang"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

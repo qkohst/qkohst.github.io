@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Senin, 18 Januari 2027 — Keamanan web · Menengah · Non-promosi
+     Tayang 19:30 (Senin). Rencana: plan/2027-01-01-sd-2027-01-31-…
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "keamanan-folder-upload",
+  topic: "KEAMANAN WEB",
+  accent: "#D64545",          // warna khas topik keamanan
+  logo: { icon: "security" },
+  level: "Menengah",
+  day: "Senin",
+  date: "18 Januari 2027",
+  headline: "Folder Upload yang Tidak Jadi Pintu Masuk",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Fitur upload foto profil kelihatannya paling sepele di sebuah aplikasi. " +
+    "Padahal di situlah pengguna diizinkan menaruh file ke server kamu. 📂\n\n" +
+    "Yang paling sering saya temui: validasi cuma mengecek ekstensi. " +
+    "Ganti nama file jadi .jpg, dan file apa pun lolos — termasuk yang bisa dieksekusi.\n\n" +
+    "Isi carousel ini checklist yang saya pakai tiap kali membuat fitur upload: " +
+    "periksa tipe aslinya, ganti nama saat disimpan, simpan di luar folder publik, batasi ukuran dan jenis.\n\n" +
+    "Fitur upload di proyekmu sudah diperiksa? 👇\n" +
+    "Simpan dulu buat dicek nanti.",
+
+  hashtags: ["#websecurity", "#cybersecurity", "#laravel", "#owasp"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "FITUR ==UPLOAD==\nBISA JADI ==CELAH==\nPALING LEBAR",
+      blocks: [
+        {
+          type: "lead",
+          text: "Upload berarti mengizinkan orang luar menaruh file di servermu. Lima pemeriksaan ini yang menahannya tetap aman."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 02 — JANGAN PERCAYA EXT -- */
+    {
+      type: "content",
+      step: "01",
+      title: "Jangan percaya ==ekstensi file==",
+      blocks: [
+        {
+          type: "code",
+          lang: "text",
+          file: "yang dikira aman",
+          tone: "bad",
+          code: `
+foto.jpg      ← namanya saja yang .jpg
+              ← isinya bisa skrip apa pun
+`
+        },
+        {
+          type: "text",
+          text: "Ekstensi hanyalah bagian dari **nama**, bukan isi. Siapa pun bisa menggantinya sebelum mengunggah."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 03 — PERIKSA TIPE ASLI --- */
+    {
+      type: "content",
+      step: "02",
+      title: "Periksa ==tipe aslinya==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "FotoRequest.php",
+          tone: "good",
+          code: `
+'foto' => ['required', 'image',
+           'mimes:jpg,jpeg,png,webp',
+           'max:2048'],   // kilobyte
+`
+        },
+        {
+          type: "text",
+          text: "Aturan `image` dan `mimes` membaca **isi berkasnya**, bukan namanya. Untuk gambar, tambahkan `dimensions` kalau ukurannya perlu dibatasi."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 04 — GANTI NAMA ---------- */
+    {
+      type: "content",
+      step: "03",
+      title: "Ganti nama saat ==disimpan==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "FotoController.php",
+          code: `
+// nama acak + ekstensi hasil pemeriksaan
+$path = $request->file('foto')->store('foto', 'private');
+
+// jangan: ->storeAs('foto', $request->file('foto')
+//                              ->getClientOriginalName())
+`
+        },
+        {
+          type: "card",
+          text: "Nama asli bisa berisi karakter yang menembus folder, atau menimpa berkas lain yang namanya sama. **Buang saja**, simpan nama aslinya di kolom database."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 05 — SIMPAN DI LUAR PUBLIC */
+    {
+      type: "content",
+      step: "04",
+      title: "Simpan di ==luar folder publik==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Taruh di `storage/app/private`, bukan di `public/`",
+            "Sajikan lewat route yang **memeriksa hak akses** dulu",
+            "Kalau terpaksa di folder publik, matikan eksekusi skrip di sana"
+          ]
+        },
+        {
+          type: "code",
+          lang: "apache",
+          file: ".htaccess di folder upload",
+          code: `
+php_flag engine off
+`
+        }
+      ]
+    },
+
+    /* ------------------------------------- 06 — BATASI UKURAN ------- */
+    {
+      type: "content",
+      step: "05",
+      title: "Batasi ==ukuran== dan ==jenis==",
+      blocks: [
+        {
+          type: "table",
+          head: ["Batas", "Kenapa"],
+          rows: [
+            ["Ukuran maksimal", "Satu orang bisa memenuhi disk server"],
+            ["Jenis yang diizinkan", "Daftar putih, bukan daftar larangan"],
+            ["Jumlah per pengguna", "Menahan unggahan beruntun"]
+          ]
+        },
+        {
+          type: "text",
+          text: "Selalu pakai **daftar putih** — sebut jenis yang boleh. Daftar larangan selalu ketinggalan satu."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Checklist",
+      dots: ["tr", "bl"],
+      title: "Sebelum rilis fitur ==upload==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Validasi `image` / `mimes`, bukan sekadar ekstensi",
+            "Nama berkas diganti saat disimpan",
+            "Disimpan di luar `public/`, disajikan lewat route berizin",
+            "Ukuran, jenis, dan jumlah dibatasi dengan daftar putih"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Fitur upload di proyekmu sudah diperiksa?" },
+        { type: "cta", items: ["Simpan buat audit proyek", "Bagikan ke tim backend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

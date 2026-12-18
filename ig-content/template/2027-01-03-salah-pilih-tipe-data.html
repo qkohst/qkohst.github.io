@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Minggu, 3 Januari 2027 — Database / SQL · Pemula–Menengah · Non-promosi
+     Tayang 16:00 (Minggu sore). Rencana: plan/2027-01-01-sd-2027-01-31-…
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "salah-pilih-tipe-data",
+  topic: "DATABASE",
+  accent: "#00618A",          // warna khas MySQL
+  logo: { brand: "mysql" },
+  level: "Pemula–Menengah",
+  day: "Minggu",
+  date: "3 Januari 2027",
+  headline: "Salah Pilih Tipe Data Bikin Repot Nanti",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Tipe data kolom itu keputusan yang paling gampang diabaikan di awal, dan paling mahal dibetulkan belakangan. 😮‍💨\n\n" +
+    "Satu yang paling sering saya temui: nominal uang disimpan sebagai FLOAT. " +
+    "Di layar kelihatan normal, tapi begitu dijumlahkan ribuan baris, totalnya meleset beberapa rupiah — " +
+    "dan di laporan keuangan, \"beberapa rupiah\" itu tetap salah.\n\n" +
+    "Isi carousel ini: VARCHAR vs TEXT, INT vs BIGINT, kenapa uang wajib DECIMAL, " +
+    "beda DATE/DATETIME/TIMESTAMP, sampai jebakan ENUM.\n\n" +
+    "Pernah kena masalah gara-gara tipe data? Cerita di komentar 👇",
+
+  hashtags: ["#database", "#mysql", "#sql", "#databasedesign"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "==VARCHAR(255)==\nUNTUK ==SEMUA==\nKOLOM?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Berhenti dulu. Tipe data yang asal pilih tidak bikin error hari ini — tapi *menagih* saat datanya sudah ratusan ribu baris."
+        }
+      ]
+    },
+
+    /* ------------------------------------------ 02 — VARCHAR vs TEXT --- */
+    {
+      type: "content",
+      step: "01",
+      title: "==VARCHAR== atau ==TEXT==?",
+      blocks: [
+        {
+          type: "table",
+          head: ["Tipe", "Untuk", "Catatan"],
+          rows: [
+            ["VARCHAR(n)", "Nama, email, judul", "Bisa di-index penuh"],
+            ["TEXT", "Isi artikel, catatan", "Index terbatas, lebih lambat"]
+          ]
+        },
+        {
+          type: "text",
+          text: "Patokan sederhana: kalau isinya **mungkin dicari atau diurutkan**, pakai `VARCHAR`. Kalau cuma dibaca utuh, `TEXT`."
+        }
+      ]
+    },
+
+    /* --------------------------------------------- 03 — INT vs BIGINT -- */
+    {
+      type: "content",
+      step: "02",
+      title: "==INT== vs ==BIGINT== untuk id",
+      blocks: [
+        {
+          type: "code",
+          lang: "sql",
+          file: "batas atas",
+          code: `
+INT UNSIGNED     → 4.294.967.295
+BIGINT UNSIGNED  → 18 kuintiliun
+`
+        },
+        {
+          type: "card",
+          text: "Untuk tabel master (kelas, kategori) `INT` lebih dari cukup. Untuk tabel log atau transaksi yang tumbuh tiap detik, **mulai saja dari `BIGINT`** — mengubahnya nanti berarti mengunci tabel."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 04 — UANG ------- */
+    {
+      type: "content",
+      step: "03",
+      title: "Uang ==wajib DECIMAL==",
+      blocks: [
+        {
+          type: "code",
+          lang: "sql",
+          file: "tabel transaksi",
+          tone: "bad",
+          code: `
+total FLOAT          -- 0.1 + 0.2 = 0.30000000000000004
+`
+        },
+        {
+          type: "code",
+          lang: "sql",
+          file: "tabel transaksi",
+          tone: "good",
+          code: `
+total DECIMAL(15,2)  -- tepat, sampai 2 angka desimal
+`
+        },
+        {
+          type: "text",
+          text: "`FLOAT` menyimpan **angka pendekatan**. Di layar terlihat benar, tapi total ribuan baris bisa meleset."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------ 05 — TANGGAL ----- */
+    {
+      type: "content",
+      step: "04",
+      title: "DATE, DATETIME, atau ==TIMESTAMP==?",
+      blocks: [
+        {
+          type: "table",
+          head: ["Tipe", "Simpan", "Pakai untuk"],
+          rows: [
+            ["DATE", "Tanggal saja", "Tanggal lahir, tanggal libur"],
+            ["DATETIME", "Tanggal + jam, apa adanya", "Jadwal, jam pelajaran"],
+            ["TIMESTAMP", "Ikut zona waktu server", "created_at, log kejadian"]
+          ]
+        },
+        {
+          type: "text",
+          text: "Salah pakai `DATETIME` untuk log lintas zona waktu bikin jam kejadian ikut bergeser saat server pindah."
+        }
+      ]
+    },
+
+    /* -------------------------------------------------- 06 — ENUM ------ */
+    {
+      type: "content",
+      step: "05",
+      title: "==ENUM== dan jebakannya",
+      blocks: [
+        {
+          type: "code",
+          lang: "sql",
+          file: "tabel siswa",
+          code: `
+status ENUM('aktif','lulus','keluar')
+
+-- tambah satu pilihan baru?
+ALTER TABLE siswa MODIFY status ENUM(...);
+`
+        },
+        {
+          type: "card",
+          text: "`ENUM` rapi selama pilihannya **tidak pernah berubah**. Begitu sering bertambah, pindahkan ke tabel referensi — mengubah ENUM berarti mengubah struktur tabel."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Sebelum ==migrate==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "`VARCHAR` kalau dicari, `TEXT` kalau cuma dibaca",
+            "`BIGINT` untuk tabel yang tumbuh cepat",
+            "Uang selalu `DECIMAL`, jangan `FLOAT`",
+            "`TIMESTAMP` untuk jejak waktu, `DATE` untuk tanggal murni"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Pernah kena masalah karena tipe data?" },
+        { type: "cta", items: ["Simpan buat rancang tabel", "Bagikan ke teman backend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

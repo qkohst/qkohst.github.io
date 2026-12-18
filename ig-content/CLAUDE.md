@@ -320,6 +320,10 @@ Untuk hari besar (Natal, Tahun Baru, Isra Mikraj, dan sejenisnya) dibuat **posti
 | Caption | Ucapan singkat, **tanpa jualan dan tanpa istilah teknis** |
 | Penamaan file | `<tanggal>-ucapan-<nama-event>.html` |
 
+> **Batas panjang judul ucapan.** Slide ucapan hanya punya **1112 px** ruang isi, dan tata letaknya pas-pasan: ilustrasi 470 px + eyebrow + judul + tanggal + catatan sudah memakai hampir seluruhnya.
+> `title` ditulis dengan huruf sambung 164 px, jadi **harus muat satu baris** — kira-kira maksimal 11–12 karakter. Begitu turun ke baris kedua, tingginya bertambah 167 px dan slide-nya langsung meluber.
+> Karena itu tahun **tidak ditulis di `title`** kalau namanya sudah panjang: "Tahun Baru" (bukan "Tahun Baru 2027"), sebab `subtitle` di bawahnya sudah memuat tanggal lengkap.
+
 **Hari yang ada eventnya berisi 2 postingan:** ucapan pukul 07:00, lalu konten harian sesuai tema harinya tetap tayang di jam tanggal merah (11:00).
 
 Di katalog, entri ucapan ditandai `event: true` → muncul lencana **event** berwarna emas dan bisa disaring lewat filter jenis **Event**.

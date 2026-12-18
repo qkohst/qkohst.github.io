@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Minggu, 24 Januari 2027 — Database / SQL · Menengah · Non-promosi
+     Tayang 16:00 (Minggu sore). Rencana: plan/2027-01-01-sd-2027-01-31-…
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "transaksi-database",
+  topic: "DATABASE",
+  accent: "#00618A",          // warna khas MySQL
+  logo: { brand: "mysql" },
+  level: "Menengah",
+  day: "Minggu",
+  date: "24 Januari 2027",
+  headline: "Kenapa Transfer Saldo Harus Pakai Transaksi",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Saldo pengirim berkurang, tapi tidak masuk ke tujuan. Kok bisa? 😨\n\n" +
+    "Karena transfer itu dua perintah UPDATE, dan di antara keduanya ada celah. " +
+    "Kalau koneksi putus, server restart, atau terjadi error tepat di celah itu — " +
+    "perintah pertama sudah tersimpan, yang kedua tidak pernah jalan.\n\n" +
+    "Transaksi menutup celah itu dengan aturan sederhana: dua-duanya berhasil, atau dua-duanya batal. " +
+    "Tidak ada keadaan setengah jadi.\n\n" +
+    "Satu hal yang sering terlewat: jangan memanggil API luar di dalam transaksi. " +
+    "Kalau layanannya lambat, tabelmu ikut terkunci selama itu.\n\n" +
+    "Proses apa di proyekmu yang wajib atomic? 👇",
+
+  hashtags: ["#database", "#sql", "#mysql", "#backenddeveloper"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "SALDO ==BERKURANG==\nTAPI TIDAK ==MASUK==.\nKOK BISA?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Karena transfer itu dua perintah, dan di antara keduanya selalu ada celah yang bisa terputus."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 02 — CELAHNYA ----------- */
+    {
+      type: "content",
+      step: "01",
+      title: "Dua ==UPDATE== yang terputus",
+      blocks: [
+        {
+          type: "code",
+          lang: "sql",
+          file: "tanpa transaksi",
+          tone: "bad",
+          code: `
+UPDATE rekening SET saldo = saldo - 500000 WHERE id = 1;
+-- koneksi putus / server restart / error di sini
+UPDATE rekening SET saldo = saldo + 500000 WHERE id = 2;
+`
+        },
+        {
+          type: "card",
+          text: "Perintah pertama sudah tersimpan permanen. Yang kedua tidak pernah jalan. Uangnya **hilang dari pembukuan** — bukan salah hitung, benar-benar hilang."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 03 — BEGIN/COMMIT ------- */
+    {
+      type: "content",
+      step: "02",
+      title: "==BEGIN==, ==COMMIT==, ==ROLLBACK==",
+      blocks: [
+        {
+          type: "code",
+          lang: "sql",
+          file: "dengan transaksi",
+          tone: "good",
+          code: `
+BEGIN;
+  UPDATE rekening SET saldo = saldo - 500000 WHERE id = 1;
+  UPDATE rekening SET saldo = saldo + 500000 WHERE id = 2;
+COMMIT;        -- dua-duanya sah
+
+-- kalau ada yang gagal:
+ROLLBACK;      -- dua-duanya batal
+`
+        },
+        {
+          type: "text",
+          text: "Sebelum `COMMIT`, perubahan belum terlihat oleh siapa pun. Tidak ada keadaan **setengah jadi** yang bisa dibaca orang lain."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 04 — DI LARAVEL --------- */
+    {
+      type: "content",
+      step: "03",
+      title: "==DB::transaction()== di Laravel",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "TransferService.php",
+          tone: "good",
+          code: `
+DB::transaction(function () use ($dari, $ke, $jumlah) {
+    $dari->decrement('saldo', $jumlah);
+    $ke->increment('saldo', $jumlah);
+
+    Mutasi::create([...]);
+});
+`
+        },
+        {
+          type: "text",
+          text: "Kalau ada **exception** di dalamnya, Laravel memanggil `ROLLBACK` sendiri. Tidak perlu `try/catch` hanya untuk membatalkan."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 05 — YANG WAJIB -------- */
+    {
+      type: "content",
+      step: "04",
+      title: "Yang ==wajib== dibungkus transaksi",
+      blocks: [
+        {
+          type: "table",
+          head: ["Proses", "Kenapa"],
+          rows: [
+            ["Transfer / mutasi saldo", "Dua sisi harus cocok"],
+            ["Penjualan + kurangi stok", "Stok tidak boleh meleset"],
+            ["Simpan induk + detailnya", "Faktur tanpa item = data rusak"],
+            ["Impor massal", "Sebagian masuk lebih buruk dari gagal total"]
+          ]
+        },
+        {
+          type: "text",
+          text: "Patokan: kalau **dua tabel harus berubah bersamaan**, itu sudah cukup jadi alasan."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 06 — JANGAN API LUAR ---- */
+    {
+      type: "content",
+      step: "05",
+      title: "Jangan panggil ==API luar== di dalamnya",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "kebiasaan berbahaya",
+          tone: "bad",
+          code: `
+DB::transaction(function () {
+    $order->update([...]);
+    Http::post('https://payment.id/charge', [...]);  // ← jangan
+});
+`
+        },
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Layanan luar lambat → barisnya **terkunci** selama itu",
+            "Rollback tidak bisa membatalkan permintaan yang sudah terkirim"
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Semua atau ==tidak sama sekali==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Dua tabel berubah bersamaan → bungkus transaksi",
+            "`DB::transaction()` rollback sendiri saat exception",
+            "Jaga transaksi tetap pendek — kunci baris itu mahal",
+            "Panggil API luar **setelah** transaksinya selesai"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Proses apa di proyekmu yang wajib atomic?" },
+        { type: "cta", items: ["Simpan buat audit proyek", "Bagikan ke teman backend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

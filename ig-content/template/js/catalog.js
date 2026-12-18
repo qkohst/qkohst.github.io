@@ -342,7 +342,7 @@ window.QKCatalog = [
     "plan": "../plan/2027-01-01-sd-2027-01-31-rencana-konten.md",
     "items": [
       {
-        "file": "",
+        "file": "2027-01-01-perintah-artisan-jarang-dipakai.html",
         "publish": "2027-01-01",
         "time": "11:00 WIB",
         "reason": "Tanggal merah (Tahun Baru): aktivitas pindah ke siang, malam dipakai acara keluarga.",
@@ -354,12 +354,12 @@ window.QKCatalog = [
         "title": "Perintah Artisan yang Jarang Dipakai",
         "level": "Menengah",
         "accent": "#FF2D20",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-01-ucapan-tahun-baru.html",
         "publish": "2027-01-01",
         "time": "07:00 WIB",
         "reason": "Ucapan dipasang pagi, saat orang saling berkirim ucapan — bukan sore seperti konten edukasi.",
@@ -372,11 +372,11 @@ window.QKCatalog = [
         "title": "Selamat Tahun Baru 2027",
         "level": "Umum",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 1,
         "promo": false
       },
       {
-        "file": "",
+        "file": "2027-01-02-resolusi-belajar-coding-realistis.html",
         "publish": "2027-01-02",
         "time": "10:30 WIB",
         "reason": "Sabtu: scroll paling panjang di pagi menjelang siang, bukan malam.",
@@ -388,12 +388,12 @@ window.QKCatalog = [
         "title": "Resolusi Belajar Coding yang Realistis",
         "level": "Pemula",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 6,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-03-salah-pilih-tipe-data.html",
         "publish": "2027-01-03",
         "time": "16:00 WIB",
         "reason": "Minggu sore — jam paling pas untuk konten \"biar besok kepakai\".",
@@ -405,12 +405,12 @@ window.QKCatalog = [
         "title": "Salah Pilih Tipe Data Bikin Repot Nanti",
         "level": "Pemula–Menengah",
         "accent": "#00618A",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-04-password-di-hash-bukan-dienkripsi.html",
         "publish": "2027-01-04",
         "time": "19:30 WIB",
         "reason": "Senin hari tersibuk; audiens baru longgar setelah makan malam.",
@@ -422,12 +422,12 @@ window.QKCatalog = [
         "title": "Password Itu Di-hash, Bukan Dienkripsi",
         "level": "Menengah",
         "accent": "#D64545",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-05-dari-excel-ke-aplikasi.html",
         "publish": "2027-01-05",
         "time": "19:00 WIB",
         "reason": "Hari kerja — jam scroll santai setelah aktivitas selesai.",
@@ -439,12 +439,12 @@ window.QKCatalog = [
         "title": "Dari Excel ke Aplikasi — Tahapannya",
         "level": "Umum",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-06-flexbox-atau-grid.html",
         "publish": "2027-01-06",
         "time": "11:00 WIB",
         "reason": "Tanggal merah (Isra Mikraj): aktivitas pindah ke siang, malam dipakai acara keluarga.",
@@ -456,12 +456,12 @@ window.QKCatalog = [
         "title": "Flexbox atau Grid?",
         "level": "Pemula",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-06-ucapan-isra-mikraj.html",
         "publish": "2027-01-06",
         "time": "07:00 WIB",
         "reason": "Ucapan dipasang pagi, saat orang saling berkirim ucapan — bukan sore seperti konten edukasi.",
@@ -474,11 +474,11 @@ window.QKCatalog = [
         "title": "Selamat Memperingati Isra Mikraj",
         "level": "Umum",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 1,
         "promo": false
       },
       {
-        "file": "",
+        "file": "2027-01-07-branch-rapi-untuk-tim-kecil.html",
         "publish": "2027-01-07",
         "time": "19:00 WIB",
         "reason": "Hari kerja — audiens belum beralih ke rencana akhir pekan.",
@@ -490,12 +490,12 @@ window.QKCatalog = [
         "title": "Branch yang Rapi untuk Tim Kecil",
         "level": "Pemula–Menengah",
         "accent": "#F05133",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-08-migration-dan-seeder.html",
         "publish": "2027-01-08",
         "time": "16:30 WIB",
         "reason": "Jumat: malamnya audiens keluar rumah, jadi ditangkap saat menjelang pulang.",
@@ -507,12 +507,12 @@ window.QKCatalog = [
         "title": "Migration & Seeder — Berhenti Klik phpMyAdmin",
         "level": "Menengah",
         "accent": "#FF2D20",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-09-kuliah-it-vs-otodidak.html",
         "publish": "2027-01-09",
         "time": "10:30 WIB",
         "reason": "Sabtu: scroll paling panjang di pagi menjelang siang, bukan malam.",
@@ -524,12 +524,12 @@ window.QKCatalog = [
         "title": "Kuliah IT vs Otodidak",
         "level": "Pemula",
         "accent": "#777BB4",
-        "slides": 0,
+        "slides": 6,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-10-join-contoh-tabel-sekolah.html",
         "publish": "2027-01-10",
         "time": "16:00 WIB",
         "reason": "Minggu sore — jam paling pas untuk konten \"biar besok kepakai\".",
@@ -541,12 +541,12 @@ window.QKCatalog = [
         "title": "JOIN dengan Contoh Tabel Sekolah",
         "level": "Pemula–Menengah",
         "accent": "#00618A",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-11-kenapa-laravel-minta-csrf.html",
         "publish": "2027-01-11",
         "time": "19:30 WIB",
         "reason": "Senin hari tersibuk; audiens baru longgar setelah makan malam.",
@@ -558,12 +558,12 @@ window.QKCatalog = [
         "title": "Kenapa Laravel Minta @csrf",
         "level": "Menengah",
         "accent": "#D64545",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-12-alur-kerja-membangun-sistem.html",
         "publish": "2027-01-12",
         "time": "19:00 WIB",
         "reason": "Hari kerja — jam scroll santai setelah aktivitas selesai.",
@@ -575,12 +575,12 @@ window.QKCatalog = [
         "title": "Alur Kerja Saya Membangun Sistem",
         "level": "Umum",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 8,
         "promo": true,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-13-px-rem-persen-vh.html",
         "publish": "2027-01-13",
         "time": "19:00 WIB",
         "reason": "Hari kerja — jam scroll paling stabil di pertengahan pekan.",
@@ -592,12 +592,12 @@ window.QKCatalog = [
         "title": "px, rem, %, vh — Pilih yang Mana?",
         "level": "Pemula",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-14-pull-request-yang-enak-direview.html",
         "publish": "2027-01-14",
         "time": "19:00 WIB",
         "reason": "Hari kerja — audiens belum beralih ke rencana akhir pekan.",
@@ -609,12 +609,12 @@ window.QKCatalog = [
         "title": "Pull Request yang Enak Di-review",
         "level": "Pemula–Menengah",
         "accent": "#F05133",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-15-relasi-eloquent.html",
         "publish": "2027-01-15",
         "time": "16:30 WIB",
         "reason": "Jumat: malamnya audiens keluar rumah, jadi ditangkap saat menjelang pulang.",
@@ -626,12 +626,12 @@ window.QKCatalog = [
         "title": "Relasi Eloquent — hasMany, belongsTo, dan Pivot",
         "level": "Menengah",
         "accent": "#FF2D20",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-16-ai-bikin-programmer-nganggur.html",
         "publish": "2027-01-16",
         "time": "10:30 WIB",
         "reason": "Sabtu: scroll paling panjang di pagi menjelang siang, bukan malam.",
@@ -643,12 +643,12 @@ window.QKCatalog = [
         "title": "AI Bikin Programmer Nganggur?",
         "level": "Umum",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 6,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-17-relasi-many-to-many-pivot.html",
         "publish": "2027-01-17",
         "time": "16:00 WIB",
         "reason": "Minggu sore — jam paling pas untuk konten \"biar besok kepakai\".",
@@ -660,12 +660,12 @@ window.QKCatalog = [
         "title": "Relasi Many-to-Many dan Tabel Pivot",
         "level": "Pemula–Menengah",
         "accent": "#00618A",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-18-keamanan-folder-upload.html",
         "publish": "2027-01-18",
         "time": "19:30 WIB",
         "reason": "Senin hari tersibuk; audiens baru longgar setelah makan malam.",
@@ -677,12 +677,12 @@ window.QKCatalog = [
         "title": "Folder Upload yang Tidak Jadi Pintu Masuk",
         "level": "Menengah",
         "accent": "#D64545",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-19-portofolio-tiga-proyek.html",
         "publish": "2027-01-19",
         "time": "19:00 WIB",
         "reason": "Hari kerja — jam scroll santai setelah aktivitas selesai.",
@@ -694,12 +694,12 @@ window.QKCatalog = [
         "title": "Portofolio yang Dilirik — Tiga Proyek Cukup",
         "level": "Umum",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-20-cookie-localstorage-sessionstorage.html",
         "publish": "2027-01-20",
         "time": "19:00 WIB",
         "reason": "Hari kerja — jam scroll paling stabil di pertengahan pekan.",
@@ -711,12 +711,12 @@ window.QKCatalog = [
         "title": "Cookie, localStorage, atau sessionStorage?",
         "level": "Pemula–Menengah",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-21-merge-conflict-tanpa-panik.html",
         "publish": "2027-01-21",
         "time": "19:00 WIB",
         "reason": "Hari kerja — audiens belum beralih ke rencana akhir pekan.",
@@ -728,12 +728,12 @@ window.QKCatalog = [
         "title": "Merge Conflict Tanpa Panik",
         "level": "Pemula–Menengah",
         "accent": "#F05133",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-22-queue-dan-job-laravel.html",
         "publish": "2027-01-22",
         "time": "16:30 WIB",
         "reason": "Jumat: malamnya audiens keluar rumah, jadi ditangkap saat menjelang pulang.",
@@ -745,12 +745,12 @@ window.QKCatalog = [
         "title": "Queue & Job — Jangan Biarkan User Menunggu",
         "level": "Menengah",
         "accent": "#FF2D20",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-23-freelance-atau-kantor.html",
         "publish": "2027-01-23",
         "time": "10:30 WIB",
         "reason": "Sabtu: scroll paling panjang di pagi menjelang siang, bukan malam.",
@@ -762,12 +762,12 @@ window.QKCatalog = [
         "title": "Freelance atau Kantor untuk Pemula?",
         "level": "Pemula",
         "accent": "#777BB4",
-        "slides": 0,
+        "slides": 6,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-24-transaksi-database.html",
         "publish": "2027-01-24",
         "time": "16:00 WIB",
         "reason": "Minggu sore — jam paling pas untuk konten \"biar besok kepakai\".",
@@ -779,12 +779,12 @@ window.QKCatalog = [
         "title": "Kenapa Transfer Saldo Harus Pakai Transaksi",
         "level": "Menengah",
         "accent": "#00618A",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-25-membatasi-percobaan-login.html",
         "publish": "2027-01-25",
         "time": "19:30 WIB",
         "reason": "Senin hari tersibuk; audiens baru longgar setelah makan malam.",
@@ -796,12 +796,12 @@ window.QKCatalog = [
         "title": "Membatasi Percobaan Login",
         "level": "Menengah",
         "accent": "#D64545",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-26-studi-kasus-pos-umkm.html",
         "publish": "2027-01-26",
         "time": "19:00 WIB",
         "reason": "Hari kerja — jam scroll santai setelah aktivitas selesai.",
@@ -813,12 +813,12 @@ window.QKCatalog = [
         "title": "Studi Kasus POS untuk UMKM",
         "level": "Umum",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 8,
         "promo": true,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-27-gambar-tidak-bikin-web-berat.html",
         "publish": "2027-01-27",
         "time": "19:00 WIB",
         "reason": "Hari kerja — jam scroll paling stabil di pertengahan pekan.",
@@ -830,12 +830,12 @@ window.QKCatalog = [
         "title": "Gambar yang Tidak Bikin Web Berat",
         "level": "Pemula",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-28-tooling-harian-yang-dilewati.html",
         "publish": "2027-01-28",
         "time": "19:00 WIB",
         "reason": "Hari kerja — audiens belum beralih ke rencana akhir pekan.",
@@ -847,12 +847,12 @@ window.QKCatalog = [
         "title": "Tooling Harian yang Sering Dilewati",
         "level": "Pemula–Menengah",
         "accent": "#F05133",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-29-cache-di-laravel.html",
         "publish": "2027-01-29",
         "time": "16:30 WIB",
         "reason": "Jumat: malamnya audiens keluar rumah, jadi ditangkap saat menjelang pulang.",
@@ -864,12 +864,12 @@ window.QKCatalog = [
         "title": "Cache di Laravel — Secukupnya Saja",
         "level": "Menengah",
         "accent": "#FF2D20",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-30-laptop-pas-pasan-belajar-coding.html",
         "publish": "2027-01-30",
         "time": "10:30 WIB",
         "reason": "Sabtu: scroll paling panjang di pagi menjelang siang, bukan malam.",
@@ -881,12 +881,12 @@ window.QKCatalog = [
         "title": "Laptop Pas-pasan, Masih Bisa Belajar Coding?",
         "level": "Pemula",
         "accent": "#777BB4",
-        "slides": 0,
+        "slides": 6,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-01-31-backup-database.html",
         "publish": "2027-01-31",
         "time": "16:00 WIB",
         "reason": "Minggu sore — jam paling pas untuk konten \"biar besok kepakai\".",
@@ -898,7 +898,7 @@ window.QKCatalog = [
         "title": "Backup Database Sebelum Menyesal",
         "level": "Pemula–Menengah",
         "accent": "#00618A",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       }

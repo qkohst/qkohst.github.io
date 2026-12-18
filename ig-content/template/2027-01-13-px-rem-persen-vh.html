@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Rabu, 13 Januari 2027 — Fundamental web · Pemula · Non-promosi
+     Tayang 19:00. Rencana: plan/2027-01-01-sd-2027-01-31-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "px-rem-persen-vh",
+  topic: "CSS",
+  accent: "#00A99D",          // topik tanpa warna brand → pakai teal
+  logo: { icon: "api" },
+  level: "Pemula",
+  day: "Rabu",
+  date: "13 Januari 2027",
+  headline: "px, rem, %, vh — Pilih yang Mana?",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Semua ukuran pakai px? Tampilanmu akan terasa kaku di HP — dan lebih penting lagi, " +
+    "ikut mengabaikan pengaturan ukuran huruf yang sudah dipilih penggunanya. 📱\n\n" +
+    "Satuan di CSS bukan soal selera. Masing-masing menjawab pertanyaan berbeda: " +
+    "mau ukuran yang tetap, yang ikut pengguna, yang ikut induknya, atau yang ikut layar?\n\n" +
+    "Satu yang paling jarang dipakai padahal paling berguna: clamp(). " +
+    "Satu baris, dan ukuran judulmu menyesuaikan sendiri dari HP sampai layar lebar — tanpa media query.\n\n" +
+    "Satuan apa yang paling sering kamu pakai? 👇",
+
+  hashtags: ["#css", "#frontend", "#webdesign", "#responsive"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "SEMUA UKURAN\nPAKAI ==PX==? KAKU\nDI ==HP== NANTI",
+      blocks: [
+        {
+          type: "lead",
+          text: "Empat satuan, empat pertanyaan berbeda. Begitu tahu pertanyaannya, memilihnya jadi *otomatis*."
+        }
+      ]
+    },
+
+    /* ---------------------------------------------------- 02 — px ---- */
+    {
+      type: "content",
+      step: "01",
+      title: "==px== untuk yang memang harus tetap",
+      blocks: [
+        {
+          type: "code",
+          lang: "css",
+          file: "style.css",
+          code: `
+.kartu  { border-width: 1px; border-radius: 4px; }
+.ikon   { width: 24px; height: 24px; }
+`
+        },
+        {
+          type: "text",
+          text: "Garis tepi, radius sudut, dan ukuran ikon memang sebaiknya tetap. Yang keliru adalah memakai `px` untuk **ukuran huruf dan jarak**."
+        }
+      ]
+    },
+
+    /* --------------------------------------------------- 03 — rem ---- */
+    {
+      type: "content",
+      step: "02",
+      title: "==rem== mengikuti pengaturan pengguna",
+      blocks: [
+        {
+          type: "code",
+          lang: "css",
+          file: "style.css",
+          code: `
+/* 1rem = ukuran huruf dasar browser, umumnya 16px */
+body   { font-size: 1rem; }
+h1     { font-size: 2rem; }      /* ikut membesar */
+.card  { padding: 1.5rem; }
+`
+        },
+        {
+          type: "card",
+          text: "Pengguna yang memperbesar huruf lewat pengaturan browser **tetap terlayani**. Dengan `px`, pengaturan itu diabaikan begitu saja."
+        }
+      ]
+    },
+
+    /* ----------------------------------------------------- 04 — % ---- */
+    {
+      type: "content",
+      step: "03",
+      title: "==%== relatif terhadap induknya",
+      blocks: [
+        {
+          type: "code",
+          lang: "css",
+          file: "style.css",
+          code: `
+.wrapper { width: 1200px; }
+.sidebar { width: 25%; }   /* = 300px */
+.konten  { width: 75%; }   /* = 900px */
+`
+        },
+        {
+          type: "text",
+          text: "Berguna untuk pembagian lebar. Tapi hati-hati: `height: 100%` baru bekerja kalau **induknya punya tinggi** yang jelas."
+        }
+      ]
+    },
+
+    /* -------------------------------------------------- 05 — vh/vw --- */
+    {
+      type: "content",
+      step: "04",
+      title: "==vh== & ==vw== untuk ukuran layar",
+      blocks: [
+        {
+          type: "code",
+          lang: "css",
+          file: "style.css",
+          code: `
+.hero { min-height: 100vh; }   /* setinggi layar */
+.hero { min-height: 100dvh; }  /* lebih aman di HP */
+`
+        },
+        {
+          type: "card",
+          text: "Di ponsel, `100vh` sering **terpotong bilah alamat browser**. `dvh` mengikuti tinggi yang benar-benar terlihat."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 06 — clamp --- */
+    {
+      type: "content",
+      step: "05",
+      title: "==clamp()== menyesuaikan sendiri",
+      blocks: [
+        {
+          type: "code",
+          lang: "css",
+          file: "style.css",
+          code: `
+h1 { font-size: clamp(1.75rem, 4vw, 3rem); }
+/*              minimum   ideal  maksimum   */
+`
+        },
+        {
+          type: "text",
+          text: "Tidak pernah lebih kecil dari 1.75rem, tidak pernah lebih besar dari 3rem, di antaranya ikut lebar layar. **Satu baris, tanpa media query.**"
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Patokan ==cepatnya==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Harus tetap (garis, ikon) → `px`",
+            "Huruf & jarak → `rem`",
+            "Pembagian lebar → `%`",
+            "Setinggi layar → `dvh`; ukuran menyesuaikan → `clamp()`"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Satuan apa yang paling sering kamu pakai?" },
+        { type: "cta", items: ["Simpan buat belajar CSS", "Bagikan ke teman frontend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

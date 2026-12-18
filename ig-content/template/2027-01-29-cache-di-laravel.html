@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Jumat, 29 Januari 2027 — Laravel / backend · Menengah · Non-promosi
+     Tayang 16:30 (Jumat sore). Rencana: plan/2027-01-01-sd-2027-01-31-…
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "cache-di-laravel",
+  topic: "LARAVEL",
+  accent: "#FF2D20",          // warna khas Laravel
+  logo: { brand: "laravel" },
+  level: "Menengah",
+  day: "Jumat",
+  date: "29 Januari 2027",
+  headline: "Cache di Laravel — Secukupnya Saja",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Halaman lambat, lalu solusi pertamanya: pasang cache. 🩹\n\n" +
+    "Masalahnya, cache tidak membuat query lambat jadi cepat — " +
+    "cache cuma menyembunyikannya. Dan suatu hari cache-nya kosong " +
+    "(habis deploy, habis dibersihkan), lalu lambatnya kembali, " +
+    "kali ini ke semua pengunjung sekaligus.\n\n" +
+    "Urutan yang benar: perbaiki query-nya dulu — index, relasi, kolom yang diambil. " +
+    "Baru setelah itu cache dipakai untuk yang memang berat dan jarang berubah.\n\n" +
+    "Dan yang paling sering bikin repot bukan cache yang lambat, " +
+    "tapi cache yang basi di halaman penting.\n\n" +
+    "Pernah kena data basi gara-gara cache? 👇",
+
+  hashtags: ["#laravel", "#php", "#optimasi", "#backenddeveloper"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "==CACHE== BUKAN\nOBAT UNTUK SEMUA\n==QUERY LAMBAT==",
+      blocks: [
+        {
+          type: "lead",
+          text: "Cache tidak mempercepat query yang lambat. Cache hanya *menyembunyikannya* — sampai suatu hari cache-nya kosong."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 02 — PERBAIKI DULU ---- */
+    {
+      type: "content",
+      step: "01",
+      title: "Perbaiki ==query== dulu, baru cache",
+      blocks: [
+        {
+          type: "list",
+          variant: "num",
+          items: [
+            "Hitung jumlah query per halaman",
+            "Periksa index pada kolom yang dipakai `WHERE` dan `JOIN`",
+            "Ambil kolom seperlunya, jangan selalu semua",
+            "**Baru** pertimbangkan cache"
+          ]
+        },
+        {
+          type: "card",
+          text: "Query 3 detik yang di-cache tetap 3 detik bagi pengunjung pertama setiap kali cache-nya kosong."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 03 — remember --------- */
+    {
+      type: "content",
+      step: "02",
+      title: "==Cache::remember()== dan masa berlakunya",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "LaporanService.php",
+          code: `
+// ambil dari cache; kalau kosong, jalankan lalu simpan 10 menit
+$data = Cache::remember('rekap.bulanan', 600, function () {
+    return Penjualan::rekapBulanan();
+});
+`
+        },
+        {
+          type: "text",
+          text: "Angka masa berlaku itu bukan sembarangan — ia adalah jawabanmu atas: **berapa lama data basi masih bisa diterima di halaman ini?**"
+        }
+      ]
+    },
+
+    /* ------------------------------------- 04 — YANG LAYAK ------- */
+    {
+      type: "content",
+      step: "03",
+      title: "Data apa yang ==layak== di-cache",
+      blocks: [
+        {
+          type: "compare",
+          cols: [
+            { head: "Layak", text: "Berat dihitung, jarang berubah, sama untuk semua: rekap bulanan, daftar wilayah, pengaturan.", tone: "good" },
+            { head: "Tidak layak", text: "Berubah tiap detik atau berbeda per pengguna: stok, saldo, keranjang belanja.", tone: "bad" }
+          ]
+        },
+        {
+          type: "text",
+          text: "Dua syaratnya harus terpenuhi **bersamaan**: berat dihitung, dan boleh sedikit tertinggal."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 05 — BERSIHKAN -------- */
+    {
+      type: "content",
+      step: "04",
+      title: "Bersihkan saat datanya ==berubah==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "PenjualanObserver.php",
+          tone: "good",
+          code: `
+public function saved(Penjualan $p): void
+{
+    Cache::forget('rekap.bulanan');
+}
+`
+        },
+        {
+          type: "card",
+          text: "Menunggu masa berlaku habis itu pilihan paling malas. Kalau datanya sudah berubah, **hapus cache-nya saat itu juga**."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 06 — CACHE BASI ------- */
+    {
+      type: "content",
+      step: "05",
+      title: "Bahaya cache ==basi==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Stok di halaman produk masih 5, padahal sudah habis",
+            "Harga lama masih tampil setelah diperbarui",
+            "Hak akses yang sudah dicabut masih berlaku"
+          ]
+        },
+        {
+          type: "text",
+          text: "Kalau salah tampil di halaman itu bisa merugikan orang, **jangan di-cache** — berapa pun lambatnya."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Cache ==secukupnya==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Benahi query dan index dulu, cache belakangan",
+            "Hanya untuk data berat yang jarang berubah",
+            "Bersihkan saat datanya berubah, jangan tunggu kedaluwarsa",
+            "Halaman yang tidak boleh salah → jangan di-cache"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Pernah kena data basi gara-gara cache?" },
+        { type: "cta", items: ["Simpan buat sesi optimasi", "Bagikan ke teman backend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

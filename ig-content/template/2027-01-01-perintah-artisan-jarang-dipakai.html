@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Jumat, 1 Januari 2027 — Laravel / backend · Menengah · Non-promosi
+     Tanggal merah (Tahun Baru): tayang 11:00, didahului postingan ucapan 07:00.
+     Skema lengkap: lihat komentar di 2026-12-17-apa-itu-rest-api.html
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "perintah-artisan-jarang-dipakai",
+  topic: "LARAVEL",
+  accent: "#FF2D20",          // warna khas Laravel
+  logo: { brand: "laravel" },
+  level: "Menengah",
+  day: "Jumat",
+  date: "1 Januari 2027",
+  headline: "Perintah Artisan yang Jarang Dipakai",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Buka tahun dengan yang ringan dulu: 5 perintah Artisan yang jarang muncul di tutorial, " +
+    "tapi hampir tiap hari saya pakai. 🧰\n\n" +
+    "Bukan perintah canggih. Cuma perintah yang memotong pekerjaan manual — " +
+    "bikin model beserta migration dan controller sekali jalan, menguji logika tanpa membuka browser, " +
+    "sampai membereskan error aneh yang ternyata cuma cache basi.\n\n" +
+    "Perintah Artisan andalan kamu apa? Tulis di komentar 👇\n" +
+    "Simpan dulu, kepakai pas mulai proyek baru.",
+
+  hashtags: ["#laravel", "#php", "#devtips", "#belajarcoding"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "5 PERINTAH\n==ARTISAN== YANG\nBIKIN ==CEPAT==",
+      blocks: [
+        {
+          type: "lead",
+          text: "Buka tahun dengan perintah yang memotong pekerjaan manual. Bukan yang canggih — yang *benar-benar dipakai tiap hari*."
+        }
+      ]
+    },
+
+    /* ------------------------------------------- 02 — make:model -mcr -- */
+    {
+      type: "content",
+      step: "01",
+      title: "Satu perintah, ==empat berkas==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+php artisan make:model Siswa -mcr
+
+# -m  → migration
+# -c  → controller
+# -r  → controller resource (7 method)
+`
+        },
+        {
+          type: "text",
+          text: "Tambahkan `-f` kalau sekalian butuh **factory**, atau `-s` untuk **seeder**. Tidak perlu empat kali perintah."
+        }
+      ]
+    },
+
+    /* ----------------------------------------------- 03 — tinker -------- */
+    {
+      type: "content",
+      step: "02",
+      title: "Uji logika tanpa ==buka browser==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+php artisan tinker
+
+>>> Siswa::count()
+=> 248
+>>> Siswa::first()->kelas->nama
+=> "X-2"
+`
+        },
+        {
+          type: "card",
+          text: "`tinker` membuka aplikasimu di terminal. Mau cek relasi atau hasil query? **Tidak perlu bikin route percobaan** yang ujungnya lupa dihapus."
+        }
+      ]
+    },
+
+    /* --------------------------------------------- 04 — route:list ------ */
+    {
+      type: "content",
+      step: "03",
+      title: "Cari route tanpa ==buka file==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+php artisan route:list --path=api
+
+# saring yang lain:
+php artisan route:list --name=siswa
+php artisan route:list --method=POST
+`
+        },
+        {
+          type: "text",
+          text: "Di proyek yang route-nya sudah ratusan, `--path` jauh lebih cepat daripada menggulir `routes/api.php`."
+        }
+      ]
+    },
+
+    /* ---------------------------------------------- 05 — db:seed -------- */
+    {
+      type: "content",
+      step: "04",
+      title: "Jalankan ==satu seeder== saja",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+# bukan semua seeder, cukup yang ini
+php artisan db:seed --class=KelasSeeder
+`
+        },
+        {
+          type: "text",
+          text: "Berguna saat kamu cuma menambah data master baru dan **tidak mau menimpa** data uji yang lain."
+        }
+      ]
+    },
+
+    /* ------------------------------------------ 06 — optimize:clear ----- */
+    {
+      type: "content",
+      step: "05",
+      title: "Saat ==aneh-aneh== terjadi",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+php artisan optimize:clear
+
+# sekali jalan membersihkan:
+# config, route, view, cache, compiled
+`
+        },
+        {
+          type: "card",
+          text: "Sudah ubah `.env` tapi tidak terasa? Blade sudah diperbaiki tapi tampilan lama? **Mulai dari sini** sebelum curiga ke hal yang lebih rumit."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Lima yang ==layak dihafal==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "`make:model -mcr` — mulai fitur baru sekali jalan",
+            "`tinker` — uji cepat tanpa route percobaan",
+            "`route:list --path` & `db:seed --class`",
+            "`optimize:clear` — langkah pertama saat aneh"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Perintah Artisan andalan kamu apa?" },
+        { type: "cta", items: ["Simpan buat proyek baru", "Bagikan ke teman Laravel"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

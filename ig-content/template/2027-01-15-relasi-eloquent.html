@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Jumat, 15 Januari 2027 — Laravel / backend · Menengah · Non-promosi
+     Tayang 16:30 (Jumat sore). Rencana: plan/2027-01-01-sd-2027-01-31-…
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "relasi-eloquent",
+  topic: "LARAVEL",
+  accent: "#FF2D20",          // warna khas Laravel
+  logo: { brand: "laravel" },
+  level: "Menengah",
+  day: "Jumat",
+  date: "15 Januari 2027",
+  headline: "Relasi Eloquent — hasMany, belongsTo, dan Pivot",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Daftar relasi Eloquent di dokumentasi ada tujuh macam, dan itu bikin pemula langsung menyerah di awal. 😵‍💫\n\n" +
+    "Padahal untuk mulai, tiga saja sudah cukup: hasMany, belongsTo, dan belongsToMany. " +
+    "Sisanya baru kepakai di kasus khusus.\n\n" +
+    "Cara membedakannya juga sederhana — tinggal lihat di tabel mana foreign key-nya duduk. " +
+    "Yang menyimpan kelas_id itu belongsTo, lawannya hasMany.\n\n" +
+    "Relasi apa yang paling bikin bingung? Tanya di komentar 👇\n" +
+    "Simpan dulu, kepakai pas bikin model baru.",
+
+  hashtags: ["#laravel", "#php", "#eloquent", "#backenddeveloper"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "RELASI ==ELOQUENT==\nBIKIN BINGUNG?\n==TIGA== INI CUKUP",
+      blocks: [
+        {
+          type: "lead",
+          text: "Dokumentasinya memang panjang. Tapi untuk mulai, cukup *hasMany*, *belongsTo*, dan *belongsToMany*."
+        }
+      ]
+    },
+
+    /* ----------------------------------- 02 — hasMany & belongsTo ---- */
+    {
+      type: "content",
+      step: "01",
+      title: "==hasMany== dan ==belongsTo==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "app/Models/",
+          code: `
+// Kelas.php — satu kelas punya banyak siswa
+public function siswa() {
+    return $this->hasMany(Siswa::class);
+}
+
+// Siswa.php — satu siswa milik satu kelas
+public function kelas() {
+    return $this->belongsTo(Kelas::class);
+}
+`
+        },
+        {
+          type: "card",
+          text: "Cara membedakannya: **tabel yang menyimpan `kelas_id` adalah yang `belongsTo`**. Lawannya pasti `hasMany`."
+        }
+      ]
+    },
+
+    /* ------------------------------------------ 03 — belongsToMany --- */
+    {
+      type: "content",
+      step: "02",
+      title: "==belongsToMany== untuk ekskul",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "Siswa.php",
+          code: `
+// satu siswa banyak ekskul, satu ekskul banyak siswa
+public function ekskul() {
+    return $this->belongsToMany(Ekskul::class)
+                ->withPivot('tanggal_daftar', 'status')
+                ->withTimestamps();
+}
+`
+        },
+        {
+          type: "text",
+          text: "Laravel mencari tabel penghubung bernama `ekskul_siswa` — dua nama model, **urut abjad**, bentuk tunggal."
+        }
+      ]
+    },
+
+    /* --------------------------------------- 04 — PENAMAAN FK -------- */
+    {
+      type: "content",
+      step: "03",
+      title: "Penamaan yang ==diharapkan== Laravel",
+      blocks: [
+        {
+          type: "table",
+          head: ["Relasi", "Yang dicari Laravel"],
+          rows: [
+            ["belongsTo(Kelas)", "kolom kelas_id"],
+            ["hasMany(Siswa)", "kolom kelas_id di tabel siswa"],
+            ["belongsToMany(Ekskul)", "tabel ekskul_siswa"]
+          ]
+        },
+        {
+          type: "text",
+          text: "Kalau penamaanmu berbeda, sebutkan sendiri: `belongsTo(Kelas::class, 'id_kelas')`. **Ikuti pola bawaannya kalau bisa** — kode jadi jauh lebih pendek."
+        }
+      ]
+    },
+
+    /* --------------------------------------------- 05 — with() ------- */
+    {
+      type: "content",
+      step: "04",
+      title: "Muat relasi dengan ==with()==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "SiswaController.php",
+          tone: "good",
+          code: `
+// relasi ikut diambil sekali jalan
+$siswa = Siswa::with('kelas')->paginate(25);
+
+// relasi bertingkat
+$siswa = Siswa::with('kelas.waliKelas')->get();
+`
+        },
+        {
+          type: "text",
+          text: "Tanpa `with()`, tiap baris memicu query tambahan sendiri — halaman daftar bisa menembus ratusan query tanpa terasa."
+        }
+      ]
+    },
+
+    /* ------------------------------------------- 06 — withCount() ---- */
+    {
+      type: "content",
+      step: "05",
+      title: "==withCount()== untuk menghitung",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "KelasController.php",
+          code: `
+$kelas = Kelas::withCount('siswa')->get();
+
+// di Blade:
+// {{ $k->siswa_count }} siswa
+`
+        },
+        {
+          type: "card",
+          text: "Butuh **jumlahnya saja**? Jangan ambil seluruh relasinya lalu di-`count()`. `withCount()` menghitung langsung di database."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Tiga relasi ==untuk mulai==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Yang menyimpan foreign key → `belongsTo`",
+            "Lawannya → `hasMany`",
+            "Dua arah banyak → `belongsToMany` + tabel pivot",
+            "`with()` untuk memuat, `withCount()` untuk menghitung"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Relasi apa yang paling bikin bingung?" },
+        { type: "cta", items: ["Simpan buat bikin model", "Bagikan ke teman Laravel"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Selasa, 19 Januari 2027 — Roadmap / studi kasus · Umum · NON-PROMOSI
+     Selasa ini sengaja edukatif; promosi bulan ini hanya 12 & 26 Januari.
+     Rencana: plan/2027-01-01-sd-2027-01-31-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "portofolio-tiga-proyek",
+  topic: "PORTOFOLIO",
+  accent: "#00A99D",          // topik tanpa warna brand → pakai teal
+  logo: { icon: "roadmap" },
+  level: "Umum",
+  day: "Selasa",
+  date: "19 Januari 2027",
+  headline: "Portofolio yang Dilirik — Tiga Proyek Cukup",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Portofolio isinya 12 proyek, semuanya hasil ikut tutorial. " +
+    "Dari sisi yang membaca, dua belas itu terbaca sebagai nol. 😅\n\n" +
+    "Karena semua pelamar punya to-do list dan clone Netflix yang sama persis — " +
+    "jadi tidak ada yang bisa dibedakan.\n\n" +
+    "Tiga proyek yang nyata jauh lebih kuat: satu yang dipakai orang lain, " +
+    "satu yang menunjukkan kemampuan teknis spesifik, satu yang kamu rawat terus-menerus.\n\n" +
+    "Dan di tiap proyek harus terjawab tiga hal: masalahnya apa, peranmu apa, hasilnya apa. " +
+    "README yang menjawab itu mengalahkan halaman portofolio berdesain mewah.\n\n" +
+    "Proyek andalan kamu apa? 👇",
+
+  hashtags: ["#portofolio", "#karirIT", "#webdeveloper", "#belajarcoding"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "==12 PROYEK==\nTUTORIAL? ==TIGA==\nYANG NYATA LEBIH KUAT",
+      blocks: [
+        {
+          type: "lead",
+          text: "Yang membaca portofolio bukan mencari jumlah — tapi bukti bahwa kamu pernah *menyelesaikan masalah sungguhan*."
+        }
+      ]
+    },
+
+    /* ------------------------------------ 02 — PROYEK YANG DIPAKAI -- */
+    {
+      type: "content",
+      step: "01",
+      title: "Satu yang ==dipakai orang lain==",
+      blocks: [
+        {
+          type: "text",
+          text: "Tidak harus besar. Aplikasi kas RT, pencatat stok warung tetangga, sistem absensi organisasi kampus — semuanya **terhitung nyata**."
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Ada pengguna selain kamu sendiri",
+            "Pernah menerima keluhan dan kamu perbaiki",
+            "Pernah kena data aneh yang tidak ada di tutorial"
+          ]
+        },
+        {
+          type: "card",
+          text: "Nilai utamanya bukan kodenya — tapi bukti bahwa kamu **menghadapi pengguna sungguhan**."
+        }
+      ]
+    },
+
+    /* ------------------------------------ 03 — KEMAMPUAN SPESIFIK -- */
+    {
+      type: "content",
+      step: "02",
+      title: "Satu yang menunjukkan ==kemampuan teknis==",
+      blocks: [
+        {
+          type: "list",
+          variant: "dot",
+          items: [
+            "Impor ribuan baris Excel yang divalidasi dan bisa dibatalkan",
+            "Laporan berat yang dibuat tetap cepat",
+            "Integrasi ke layanan luar beserta penanganan gagalnya"
+          ]
+        },
+        {
+          type: "text",
+          text: "Satu bagian yang **bisa kamu jelaskan sampai dalam** lebih berkesan daripada sepuluh fitur yang cuma bisa kamu sebut namanya."
+        }
+      ]
+    },
+
+    /* ------------------------------------ 04 — YANG DIRAWAT -------- */
+    {
+      type: "content",
+      step: "03",
+      title: "Satu yang kamu ==rawat terus==",
+      blocks: [
+        {
+          type: "code",
+          lang: "text",
+          file: "riwayat commit",
+          code: `
+2026-03  rilis awal
+2026-07  tambah rekap bulanan
+2026-11  perbaiki bug tanggal + naikkan versi paket
+2027-01  refactor layanan laporan
+`
+        },
+        {
+          type: "card",
+          text: "Riwayat seperti ini menunjukkan sesuatu yang sulit dipalsukan: kamu **tidak berhenti** setelah proyeknya terlihat jadi."
+        }
+      ]
+    },
+
+    /* ------------------------------------ 05 — ISI TIAP PROYEK ----- */
+    {
+      type: "content",
+      step: "04",
+      title: "Tiga hal di ==tiap proyek==",
+      blocks: [
+        {
+          type: "list",
+          variant: "num",
+          items: [
+            "**Masalahnya apa** — kondisi sebelum aplikasi ini ada",
+            "**Peran kamu apa** — sendirian, atau bagian mana dari tim",
+            "**Hasilnya apa** — yang berubah setelah dipakai"
+          ]
+        },
+        {
+          type: "text",
+          text: "Tanpa ketiganya, pembaca hanya melihat tangkapan layar dan daftar teknologi — dan tidak tahu harus menilai apa."
+        }
+      ]
+    },
+
+    /* ------------------------------------ 06 — README -------------- */
+    {
+      type: "content",
+      step: "05",
+      title: "==README== mengalahkan desain mewah",
+      blocks: [
+        {
+          type: "code",
+          lang: "markdown",
+          file: "README.md",
+          code: `
+# Sistem Absensi Sekolah
+Wali kelas sebelumnya merekap manual tiap sore (~40 menit).
+
+## Peran
+Dikerjakan sendiri: database, backend, tampilan.
+
+## Hasil
+Rekap harian otomatis. Waktu rekap: 40 menit → 2 menit.
+
+## Jalankan
+composer install && php artisan migrate --seed
+`
+        },
+        {
+          type: "text",
+          text: "Repo tanpa README seringnya **tidak dibuka sama sekali**. Yang membaca tidak punya waktu menebak isinya."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Tiga proyek, ==itu cukup==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Satu dipakai orang lain, satu teknis dalam, satu dirawat terus",
+            "Tiap proyek menjawab: masalah, peran, hasil",
+            "README yang jelas mengalahkan desain mewah",
+            "Buang proyek tutorial yang semua orang punya"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Proyek andalan kamu apa?" },
+        { type: "cta", items: ["Simpan buat benahi portofolio", "Bagikan ke teman yang lagi melamar"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Selasa, 26 Januari 2027 — Roadmap / studi kasus · Umum · PROMOSI
+     Promosi kedua bulan ini (yang pertama: 12 Januari). Maksimal 1 per pekan.
+     Rencana: plan/2027-01-01-sd-2027-01-31-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "studi-kasus-pos-umkm",
+  topic: "STUDI KASUS",
+  accent: "#00A99D",          // topik tanpa warna brand → pakai teal
+  logo: { icon: "roadmap" },
+  level: "Umum",
+  day: "Selasa",
+  date: "26 Januari 2027",
+  headline: "Studi Kasus POS untuk UMKM",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Kasir masih manual, stok hilang-hilangan. Ini cerita lengkap satu proyek POS yang saya kerjakan. 🧾\n\n" +
+    "Masalah awalnya klasik: catatan penjualan di buku, stok dihitung ulang tiap akhir bulan, " +
+    "dan selisihnya selalu ada tapi tidak pernah ketahuan sebabnya.\n\n" +
+    "Yang saya bangun duluan bukan laporan yang bagus — tapi layar kasirnya, " +
+    "karena itu yang dipakai ratusan kali sehari. Laporan menyusul setelahnya.\n\n" +
+    "Bagian paling menantangnya ternyata bukan kodenya, tapi memastikan stok tetap benar " +
+    "saat dua kasir menjual barang yang sama di detik yang sama.\n\n" +
+    "Butuh sistem serupa untuk usahamu? DM atau cek link di bio 🚀",
+
+  hashtags: ["#studikasus", "#jasapembuatanwebsite", "#umkm", "#webdeveloper"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "KASIR ==MANUAL==,\nSTOK ==HILANG==.\nBEGINI PERBAIKANNYA",
+      blocks: [
+        {
+          type: "lead",
+          text: "Satu proyek POS untuk usaha kecil, diceritakan apa adanya — termasuk bagian yang *paling menantang*."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 02 — MASALAH STOK ------ */
+    {
+      type: "content",
+      step: "01",
+      title: "Masalah awal: ==stok tidak cocok==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Penjualan dicatat di buku, stok dikurangi belakangan",
+            "Barang yang dipakai sendiri atau rusak tidak tercatat",
+            "Selisih baru ketahuan saat hitung ulang akhir bulan"
+          ]
+        },
+        {
+          type: "card",
+          text: "Selisihnya memang selalu ada. Yang tidak pernah terjawab: **selisihnya dari mana**, karena tidak ada jejak per transaksi."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 03 — LAPORAN MANUAL ---- */
+    {
+      type: "content",
+      step: "02",
+      title: "Laporan harian ==dikerjakan tangan==",
+      blocks: [
+        {
+          type: "text",
+          text: "Tiap malam setelah tutup, nota dikumpulkan lalu dijumlahkan ulang satu per satu."
+        },
+        {
+          type: "stats",
+          before: { num: "60", cap: "menit tiap malam" },
+          after: { num: "0", cap: "menit" }
+        },
+        {
+          type: "text",
+          text: "Dan karena dikerjakan saat sudah lelah, angkanya pun **tidak selalu bisa dipercaya**."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 04 — FITUR DULUAN ------ */
+    {
+      type: "content",
+      step: "03",
+      title: "Yang dibangun ==lebih dulu==",
+      blocks: [
+        {
+          type: "list",
+          variant: "num",
+          items: [
+            "**Layar kasir** — dipakai ratusan kali sehari, jadi nomor satu",
+            "Stok otomatis berkurang di transaksi yang sama",
+            "Rekap harian yang bisa dibuka kapan saja",
+            "Laporan bulanan dan analisa — menyusul belakangan"
+          ]
+        },
+        {
+          type: "card",
+          text: "Urutan ini yang menjaga sistemnya **dipakai sejak pekan pertama**, bukan menunggu semua menu selesai."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 05 — PALING MENANTANG -- */
+    {
+      type: "content",
+      step: "04",
+      title: "Bagian paling ==menantang==",
+      blocks: [
+        {
+          type: "text",
+          text: "Dua kasir menjual barang terakhir yang sama, di detik yang sama. Stok tidak boleh jadi minus."
+        },
+        {
+          type: "code",
+          lang: "php",
+          file: "PenjualanService.php",
+          code: `
+DB::transaction(function () use ($items) {
+    foreach ($items as $it) {
+        $barang = Barang::lockForUpdate()->find($it['id']);
+        abort_if($barang->stok < $it['qty'], 422, 'Stok kurang');
+        $barang->decrement('stok', $it['qty']);
+    }
+    // simpan penjualan + detailnya di transaksi yang sama
+});
+`
+        }
+      ]
+    },
+
+    /* ------------------------------------- 06 — HASIL ------------- */
+    {
+      type: "content",
+      step: "05",
+      title: "Hasil setelah ==dipakai==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Rekap harian langsung jadi saat toko tutup",
+            "Selisih stok bisa **ditelusuri per transaksi**",
+            "Pemilik bisa melihat penjualan tanpa datang ke toko",
+            "Barang yang laku dan yang mengendap akhirnya ketahuan"
+          ]
+        },
+        {
+          type: "text",
+          text: "Yang paling terasa justru bukan kecepatannya — tapi angkanya kini **bisa dipercaya**."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 07 — PELAJARAN --------- */
+    {
+      type: "content",
+      step: "06",
+      title: "Yang saya ==pelajari==",
+      blocks: [
+        {
+          type: "list",
+          variant: "dot",
+          items: [
+            "Layar yang dipakai tiap hari harus **cepat dan sedikit klik**",
+            "Kasir butuh satu tombol batal yang jelas, bukan menu bertingkat",
+            "Pelatihan 2 jam menentukan sistemnya dipakai atau ditinggalkan",
+            "Fitur yang diminta di awal sering tidak sama dengan yang dibutuhkan"
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 08 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Butuh yang serupa?",
+      dots: ["tr", "bl"],
+      title: "Ceritakan dulu ==usahamu==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "POS, stok, sistem sekolah, ERP, dan REST API",
+            "Dikerjakan bertahap dengan demo berkala",
+            "Termasuk pelatihan pengguna dan perawatan setelah rilis"
+          ]
+        },
+        { type: "ask", label: "Langkah pertama", text: "DM atau cek link di bio — ngobrol dulu, gratis 🚀" },
+        { type: "cta", items: ["Simpan buat nanti dibutuhkan", "Bagikan ke pemilik usaha"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Jumat, 8 Januari 2027 — Laravel / backend · Menengah · Non-promosi
+     Tayang 16:30 (Jumat sore). Rencana: plan/2027-01-01-sd-2027-01-31-…
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "migration-dan-seeder",
+  topic: "LARAVEL",
+  accent: "#FF2D20",          // warna khas Laravel
+  logo: { brand: "laravel" },
+  level: "Menengah",
+  day: "Jumat",
+  date: "8 Januari 2027",
+  headline: "Migration & Seeder — Berhenti Klik phpMyAdmin",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Pernah dengar kalimat ini di grup tim? \"Di tempatku jalan kok.\" 😐\n\n" +
+    "Sering kali penyebabnya sepele: struktur database dibuat manual lewat phpMyAdmin, " +
+    "jadi tiap orang punya versi tabel yang sedikit berbeda. Satu sudah menambah kolom, yang lain belum.\n\n" +
+    "Migration menyelesaikan itu. Struktur database jadi bagian dari kode — " +
+    "ikut masuk Git, ikut di-review, dan bisa dijalankan ulang siapa saja dengan satu perintah.\n\n" +
+    "Pernah beda struktur database dengan teman satu tim? 👇\n" +
+    "Simpan dulu buat proyek berikutnya.",
+
+  hashtags: ["#laravel", "#php", "#database", "#backenddeveloper"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "STRUKTUR DB\nMASIH ==MANUAL==\nDI ==PHPMYADMIN==?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Selama struktur tabel dibuat lewat klik, tidak ada yang tahu versi mana yang benar. *Migration* memindahkannya ke kode."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 02 — MIGRATION = RIWAYAT --- */
+    {
+      type: "content",
+      step: "01",
+      title: "Migration = ==riwayat struktur==",
+      blocks: [
+        {
+          type: "code",
+          lang: "text",
+          file: "database/migrations/",
+          code: `
+2026_11_02_084500_create_siswa_table.php
+2026_11_20_101200_add_nisn_to_siswa_table.php
+2027_01_04_143000_create_absensi_table.php
+`
+        },
+        {
+          type: "card",
+          text: "Urut berdasarkan waktu, masuk Git, bisa dibaca siapa saja. Pertanyaan \"kolom ini kapan ditambahkan dan kenapa?\" **ada jawabannya**."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 03 — make:migration ------- */
+    {
+      type: "content",
+      step: "02",
+      title: "Isi sebuah ==migration==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "create_siswa_table.php",
+          code: `
+Schema::create('siswa', function (Blueprint $t) {
+    $t->id();
+    $t->string('nama', 120);
+    $t->string('nisn', 10)->unique();
+    $t->foreignId('kelas_id')->constrained('kelas');
+    $t->timestamps();
+});
+`
+        },
+        {
+          type: "text",
+          text: "`php artisan make:migration create_siswa_table --create=siswa` sudah menyiapkan kerangkanya. Kamu tinggal mengisi kolomnya."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 04 — migrate:fresh --------- */
+    {
+      type: "content",
+      step: "03",
+      title: "Mulai ==bersih== saat perlu",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+php artisan migrate              # jalankan yang belum
+php artisan migrate:fresh --seed # hapus semua, bangun ulang, isi contoh
+`
+        },
+        {
+          type: "card",
+          title: "Hati-hati",
+          text: "`migrate:fresh` **menghapus seluruh tabel**. Perintah ini untuk laptop sendiri — jangan pernah di server produksi."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 05 — SEEDER ---------------- */
+    {
+      type: "content",
+      step: "04",
+      title: "Seeder untuk ==data contoh==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "KelasSeeder.php",
+          code: `
+Kelas::insert([
+    ['nama' => 'X-1'], ['nama' => 'X-2'],
+    ['nama' => 'XI-1'], ['nama' => 'XI-2'],
+]);
+`
+        },
+        {
+          type: "text",
+          text: "Data master yang selalu ada — kelas, kategori, hak akses — layak masuk seeder. Anggota tim baru cukup satu perintah untuk siap bekerja."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 06 — FACTORY -------------- */
+    {
+      type: "content",
+      step: "05",
+      title: "Factory untuk ==data uji==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "tinker / test",
+          code: `
+// 200 siswa palsu untuk menguji halaman daftar
+Siswa::factory()->count(200)->create();
+`
+        },
+        {
+          type: "card",
+          text: "Masalah seperti halaman lambat atau pencarian yang meleset **baru kelihatan saat datanya banyak**. Factory membuat kondisi itu dalam hitungan detik."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Struktur DB ==ikut Git==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Migration = riwayat struktur, bisa di-review",
+            "`migrate:fresh --seed` hanya untuk lokal",
+            "Seeder untuk data master, factory untuk data uji",
+            "Tidak ada lagi \"di tempatku jalan kok\""
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Pernah beda struktur database dengan teman satu tim?" },
+        { type: "cta", items: ["Simpan buat proyek baru", "Bagikan ke tim backend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

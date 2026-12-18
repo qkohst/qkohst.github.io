@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Rabu, 6 Januari 2027 — Fundamental web · Pemula · Non-promosi
+     Tanggal merah (Isra Mikraj): tayang 11:00, didahului ucapan 07:00.
+     Rencana: plan/2027-01-01-sd-2027-01-31-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "flexbox-atau-grid",
+  topic: "CSS",
+  accent: "#00A99D",          // topik tanpa warna brand → pakai teal
+  logo: { icon: "api" },
+  level: "Pemula",
+  day: "Rabu",
+  date: "6 Januari 2027",
+  headline: "Flexbox atau Grid?",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Pertanyaan yang hampir selalu muncul waktu belajar CSS: pakai Flexbox atau Grid? 🤔\n\n" +
+    "Jawabannya bukan \"mana yang lebih canggih\", tapi \"berapa arah yang kamu atur\".\n\n" +
+    "Satu arah — deretan tombol, isi navbar, kartu yang berjajar — itu Flexbox. " +
+    "Dua arah sekaligus, baris dan kolom yang harus sejajar rapi — itu Grid.\n\n" +
+    "Dan di hampir semua halaman yang saya kerjakan, keduanya dipakai bersamaan: " +
+    "Grid mengatur kerangka halaman, Flexbox mengatur isi tiap kotaknya.\n\n" +
+    "Kamu lebih sering pakai yang mana? 👇",
+
+  hashtags: ["#css", "#frontend", "#webdesign", "#belajarcoding"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "==FLEXBOX== VS\n==GRID==: BUKAN\nSOAL CANGGIH",
+      blocks: [
+        {
+          type: "lead",
+          text: "Keduanya bukan saingan. Yang membedakan cuma satu hal: *berapa arah* yang sedang kamu atur."
+        }
+      ]
+    },
+
+    /* ----------------------------------------------- 02 — SATU KALIMAT - */
+    {
+      type: "content",
+      step: "01",
+      title: "Satu arah vs ==dua arah==",
+      blocks: [
+        {
+          type: "compare",
+          cols: [
+            { head: "Flexbox", text: "Mengatur **satu arah** — mendatar *atau* menurun. Ukurannya menyesuaikan isi." },
+            { head: "Grid", text: "Mengatur **dua arah** sekaligus — baris *dan* kolom, dalam satu kerangka." }
+          ]
+        },
+        {
+          type: "text",
+          text: "Patokan cepat: kalau kamu menyebut \"deretan\", itu Flexbox. Kalau menyebut \"tata letak halaman\", itu Grid."
+        }
+      ]
+    },
+
+    /* -------------------------------------------- 03 — CONTOH FLEXBOX -- */
+    {
+      type: "content",
+      step: "02",
+      title: "Navbar: tugas ==Flexbox==",
+      blocks: [
+        {
+          type: "code",
+          lang: "css",
+          file: "style.css",
+          code: `
+.navbar {
+  display: flex;
+  align-items: center;      /* sejajar tengah */
+  justify-content: space-between;
+  gap: 24px;
+}
+`
+        },
+        {
+          type: "text",
+          text: "Logo di kiri, menu di kanan, semua sejajar di tengah. Tidak perlu tahu ada berapa menunya — Flexbox membagi sisanya sendiri."
+        }
+      ]
+    },
+
+    /* ---------------------------------------------- 04 — CONTOH GRID --- */
+    {
+      type: "content",
+      step: "03",
+      title: "Layout halaman: tugas ==Grid==",
+      blocks: [
+        {
+          type: "code",
+          lang: "css",
+          file: "style.css",
+          code: `
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap: 24px;
+}
+`
+        },
+        {
+          type: "text",
+          text: "Sidebar 260 px, konten mengambil sisanya, header dan footer menempel di atas-bawah. Baris dan kolom **ditentukan sekaligus**."
+        }
+      ]
+    },
+
+    /* ------------------------------------------ 05 — DIPAKAI BERSAMA -- */
+    {
+      type: "content",
+      step: "04",
+      title: "Biasanya ==dipakai bersamaan==",
+      blocks: [
+        {
+          type: "code",
+          lang: "css",
+          file: "style.css",
+          code: `
+.daftar-kartu { display: grid;            /* kerangka */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+.kartu { display: flex;                   /* isi kartu */
+  flex-direction: column; justify-content: space-between; }
+`
+        },
+        {
+          type: "card",
+          text: "**Grid mengatur kotak-kotaknya, Flexbox mengatur isi tiap kotak.** Pola ini dipakai hampir di semua halaman daftar."
+        }
+      ]
+    },
+
+    /* --------------------------------------- 06 — KESALAHAN UMUM ------ */
+    {
+      type: "content",
+      step: "05",
+      title: "Kesalahan yang ==sering terjadi==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Pakai Grid untuk deretan tombol — cukup Flexbox",
+            "Memaksa Flexbox menyejajarkan kolom antar baris",
+            "Masih mengatur jarak pakai `margin`, padahal ada `gap`"
+          ]
+        },
+        {
+          type: "text",
+          text: "Gejala paling jelas: kalau kamu mulai menghitung `nth-child` supaya sejajar, berarti seharusnya pakai **Grid**."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Pilih dari ==arahnya==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Satu arah, isi menentukan ukuran → **Flexbox**",
+            "Dua arah, kerangka menentukan ukuran → **Grid**",
+            "Grid untuk kerangka, Flexbox untuk isi — bareng"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Kamu lebih sering pakai yang mana?" },
+        { type: "cta", items: ["Simpan buat belajar CSS", "Bagikan ke teman frontend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

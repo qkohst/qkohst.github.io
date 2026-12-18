@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Kamis, 7 Januari 2027 — Git / tooling · Pemula–Menengah · Non-promosi
+     Sudut baru: Desember membahas perintah Git; ini membahas alur kerja tim.
+     Rencana: plan/2027-01-01-sd-2027-01-31-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "branch-rapi-untuk-tim-kecil",
+  topic: "GIT",
+  accent: "#F05133",          // warna khas Git
+  logo: { brand: "git" },
+  level: "Pemula–Menengah",
+  day: "Kamis",
+  date: "7 Januari 2027",
+  headline: "Branch yang Rapi untuk Tim Kecil",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Tim bertiga, semua commit ke branch yang sama. Awalnya terasa paling praktis — " +
+    "sampai ada yang harus rilis perbaikan mendesak, dan ternyata di branch itu sudah menumpuk " +
+    "fitur setengah jadi milik orang lain. 😵\n\n" +
+    "Aturan branch yang saya pakai untuk tim kecil cuma empat baris, dan itu sudah cukup: " +
+    "main selalu siap rilis, develop tempat berkumpul, satu branch per pekerjaan, hotfix punya jalur sendiri.\n\n" +
+    "Yang paling penting justru yang terakhir: jangan ada yang commit langsung ke main.\n\n" +
+    "Tim kamu pakai alur yang mana? 👇",
+
+  hashtags: ["#git", "#github", "#devtips", "#tipsprogramming"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "SATU ==BRANCH==\nUNTUK SEMUA?\n==SIAP-SIAP RIBUT==",
+      blocks: [
+        {
+          type: "lead",
+          text: "Alur branch untuk tim kecil tidak perlu rumit. Empat aturan ini sudah cukup menahan *hampir semua* keributan."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 02 — main ------ */
+    {
+      type: "content",
+      step: "01",
+      title: "`main` selalu ==siap rilis==",
+      blocks: [
+        {
+          type: "card",
+          text: "Isi `main` harus bisa di-deploy **kapan saja tanpa dibaca ulang**. Kalau kamu ragu menjawab \"apakah main aman di-deploy sekarang?\", berarti aturannya sudah bocor."
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Hanya menerima hasil merge yang sudah diuji",
+            "Tiap rilis ditandai: `git tag v1.4.0`",
+            "Isinya harus sama dengan yang berjalan di server"
+          ]
+        }
+      ]
+    },
+
+    /* ----------------------------------------------- 03 — develop ----- */
+    {
+      type: "content",
+      step: "02",
+      title: "`develop` tempat ==berkumpul==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+main      ──●───────────────●──  (rilis)
+             \\             /
+develop   ────●───●───●───●────  (kumpul)
+`
+        },
+        {
+          type: "text",
+          text: "Semua fitur bertemu di `develop` lebih dulu. Di sinilah ketahuan dua pekerjaan saling bentrok — **sebelum** sampai ke pengguna."
+        }
+      ]
+    },
+
+    /* ------------------------------------------- 04 — feature branch -- */
+    {
+      type: "content",
+      step: "03",
+      title: "Satu branch, ==satu pekerjaan==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+git switch develop
+git pull
+git switch -c feature/absensi-qr
+
+# selesai? kembalikan ke develop lewat Pull Request
+`
+        },
+        {
+          type: "list",
+          variant: "dot",
+          items: [
+            "Namanya menjelaskan **pekerjaannya**, bukan nama orangnya",
+            "Umurnya pendek — hitungan hari, bukan bulan",
+            "Sering `pull` dari `develop` supaya tidak jauh tertinggal"
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 05 — hotfix ---- */
+    {
+      type: "content",
+      step: "04",
+      title: "`hotfix/` untuk yang ==mendesak==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+# cabang dari main, bukan develop
+git switch main
+git switch -c hotfix/login-error-419
+
+# setelah rilis, masukkan juga ke develop
+git switch develop && git merge hotfix/login-error-419
+`
+        },
+        {
+          type: "card",
+          text: "Karena bercabang dari `main`, perbaikan bisa dirilis **tanpa ikut membawa** fitur setengah jadi yang masih di `develop`."
+        }
+      ]
+    },
+
+    /* ------------------------------------------ 06 — ATURAN TEGAS ----- */
+    {
+      type: "content",
+      step: "05",
+      title: "Jangan commit langsung ke ==main==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "\"Cuma ubah satu baris kok\" — justru ini yang paling sering jebol",
+            "`git push --force` ke branch bersama"
+          ]
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Nyalakan **branch protection** di GitHub untuk `main`",
+            "Wajibkan minimal satu review sebelum merge"
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Empat aturan ==sudah cukup==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "`main` selalu siap rilis dan diberi tag",
+            "`develop` tempat semua fitur bertemu dulu",
+            "`feature/…` satu branch satu pekerjaan, umur pendek",
+            "`hotfix/…` bercabang dari `main`, lalu balik ke keduanya"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Tim kamu pakai alur yang mana?" },
+        { type: "cta", items: ["Simpan buat aturan tim", "Bagikan ke rekan satu repo"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

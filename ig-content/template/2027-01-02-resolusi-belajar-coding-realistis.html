@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Sabtu, 2 Januari 2027 — Diskusi ringan · Pemula · Non-promosi
+     Tayang 10:30 (akhir pekan). Rencana: plan/2027-01-01-sd-2027-01-31-…
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "resolusi-belajar-coding-realistis",
+  topic: "RESOLUSI",
+  accent: "#00A99D",          // topik tanpa warna brand → pakai teal
+  logo: { icon: "roadmap" },
+  level: "Pemula",
+  day: "Sabtu",
+  date: "2 Januari 2027",
+  headline: "Resolusi Belajar Coding yang Realistis",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "\"Tahun ini mau serius belajar coding.\" Kalimat yang sama saya tulis beberapa tahun berturut-turut dulu. 😅\n\n" +
+    "Yang akhirnya mengubah keadaan bukan niat yang lebih besar, tapi target yang bentuknya berbeda: " +
+    "bukan lagi \"belajar 2 jam sehari\", melainkan \"punya satu aplikasi yang dipakai orang\".\n\n" +
+    "Bedanya kelihatan di bulan ketiga — yang satu gampang bolong, yang satu jelas sudah sampai mana.\n\n" +
+    "Target kamu tahun ini apa? Tulis di komentar biar ada saksinya 😄",
+
+  hashtags: ["#belajarcoding", "#programmerindonesia", "#resolusi2027", "#webdeveloper"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "RESOLUSI\n==BELAJAR CODING==\nGAGAL ==TIAP TAHUN==?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Mungkin bukan niatmu yang kurang — tapi *bentuk targetnya* yang memang susah diukur."
+        }
+      ]
+    },
+
+    /* ---------------------------------------- 02 — TARGET WAKTU/HASIL -- */
+    {
+      type: "content",
+      step: "01",
+      title: "Target ==waktu== vs target ==hasil==",
+      blocks: [
+        {
+          type: "compare",
+          cols: [
+            { head: "Target waktu", text: "\"Belajar 2 jam sehari\" — sekali bolong, hitungannya hangus dan rasanya gagal.", tone: "bad" },
+            { head: "Target hasil", text: "\"Punya 1 aplikasi yang dipakai orang\" — bolong sehari tidak membatalkan apa pun.", tone: "good" }
+          ]
+        },
+        {
+          type: "text",
+          text: "Target hasil juga lebih jujur: kamu tahu persis sudah sampai mana, bukan sekadar sudah berapa jam duduk."
+        }
+      ]
+    },
+
+    /* ------------------------------------------ 03 — PROYEK vs TUTORIAL */
+    {
+      type: "content",
+      step: "02",
+      title: "Satu proyek > ==sepuluh tutorial==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Sepuluh tutorial selesai, tapi tidak ada yang bisa ditunjukkan",
+            "Semua terasa paham saat ditonton, buyar saat halaman kosong"
+          ]
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Satu aplikasi kecil memaksamu mengambil keputusan sendiri",
+            "Error yang kamu selesaikan sendiri jauh lebih lengket di ingatan"
+          ]
+        }
+      ]
+    },
+
+    /* --------------------------------------------- 04 — JADWAL REALISTIS */
+    {
+      type: "content",
+      step: "03",
+      title: "Jadwal yang ==bertahan==",
+      blocks: [
+        {
+          type: "card",
+          title: "4 jam per pekan",
+          text: "Bukan 2 jam sehari. **4 jam seminggu yang jalan setahun penuh** mengalahkan 2 jam sehari yang berhenti di pekan ketiga."
+        },
+        {
+          type: "list",
+          variant: "dot",
+          items: [
+            "Tetapkan **harinya**, bukan sekadar jumlah jamnya",
+            "Mulai dari sesi 45 menit — cukup untuk masuk ke kodenya",
+            "Tutup sesi dengan catatan: *besok lanjut dari sini*"
+          ]
+        }
+      ]
+    },
+
+    /* ---------------------------------------------- 05 — MENGUKUR MAJU - */
+    {
+      type: "content",
+      step: "04",
+      title: "Cara ==mengukur== kemajuan",
+      blocks: [
+        {
+          type: "list",
+          variant: "num",
+          items: [
+            "Hitung **fitur yang jalan**, bukan tutorial yang ditonton",
+            "Lihat riwayat commit — grafiknya tidak bisa berbohong",
+            "Tiap bulan, coba baca ulang kode bulan lalu"
+          ]
+        },
+        {
+          type: "card",
+          text: "Kalau kode bulan lalu terasa **memalukan**, itu tandanya kamu sudah naik. Yang berbahaya justru kalau terasa biasa saja."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 06 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Ganti ==bentuk targetnya==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Target hasil, bukan target jam",
+            "Satu proyek kecil yang benar-benar selesai",
+            "4 jam/pekan yang konsisten setahun penuh",
+            "Ukur dari fitur yang jalan, bukan materi yang lewat"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Target kamu tahun ini apa? Tulis biar ada saksinya 😄" },
+        { type: "cta", items: ["Simpan buat pengingat", "Bagikan ke teman belajarmu"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

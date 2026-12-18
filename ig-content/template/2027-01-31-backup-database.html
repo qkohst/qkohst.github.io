@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Minggu, 31 Januari 2027 — Database / SQL · Pemula–Menengah · Non-promosi
+     Penutup rentang Januari. Rencana: plan/2027-01-01-sd-2027-01-31-…
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "backup-database",
+  topic: "DATABASE",
+  accent: "#00618A",          // warna khas MySQL
+  logo: { brand: "mysql" },
+  level: "Pemula–Menengah",
+  day: "Minggu",
+  date: "31 Januari 2027",
+  headline: "Backup Database Sebelum Menyesal",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Dua pertanyaan untuk menutup bulan ini: kapan backup terakhir kamu? " +
+    "Dan — yang lebih penting — yakin bisa dipulihkan? 💾\n\n" +
+    "Karena backup yang belum pernah diuji pulih itu statusnya belum tentu backup. " +
+    "Saya pernah melihat berkas backup rutin bertahun-tahun yang ternyata ukurannya 0 byte, " +
+    "dan baru ketahuan tepat saat dibutuhkan.\n\n" +
+    "Tiga hal yang biasanya kurang: salinannya disimpan di server yang sama, " +
+    "prosesnya mengandalkan ingatan orang, dan restore-nya tidak pernah dicoba.\n\n" +
+    "Kapan terakhir kamu uji restore? 👇",
+
+  hashtags: ["#database", "#mysql", "#backup", "#devtips"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "==BACKUP== TERAKHIR\nKAPAN? YAKIN BISA\n==DIPULIHKAN==?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Dua pertanyaan, dan yang kedua jauh lebih penting. Banyak backup baru ketahuan rusak *tepat saat dibutuhkan*."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 02 — mysqldump -------- */
+    {
+      type: "content",
+      step: "01",
+      title: "==mysqldump== dan cara menjadwalkannya",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+mysqldump -u user -p --single-transaction \\
+  --routines nama_db | gzip > db-2027-01-31.sql.gz
+`
+        },
+        {
+          type: "code",
+          lang: "bash",
+          file: "crontab -e",
+          code: `
+# tiap hari pukul 02:00
+0 2 * * * /home/deploy/backup-db.sh
+`
+        }
+      ]
+    },
+
+    /* ------------------------------------- 03 — SIMPAN TERPISAH -- */
+    {
+      type: "content",
+      step: "02",
+      title: "Simpan di ==tempat berbeda==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Backup di server yang sama dengan databasenya",
+            "Satu-satunya salinan ada di laptop pribadi"
+          ]
+        },
+        {
+          type: "card",
+          title: "Aturan 3-2-1",
+          text: "**3 salinan**, di **2 jenis media** berbeda, **1 di luar lokasi**. Kalau servernya hilang, salinannya tidak ikut hilang."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 04 — UJI RESTORE ------ */
+    {
+      type: "content",
+      step: "03",
+      title: "Belum diuji pulih = ==belum punya backup==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "uji di database terpisah",
+          code: `
+gunzip < db-2027-01-31.sql.gz | mysql -u user -p db_uji
+
+# lalu periksa:
+SELECT COUNT(*) FROM transaksi;
+SELECT MAX(created_at) FROM transaksi;
+`
+        },
+        {
+          type: "text",
+          text: "Saya pernah menemukan berkas backup rutin bertahun-tahun yang ukurannya **0 byte**. Tidak ada yang tahu, karena tidak pernah dicoba."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 05 — RPO -------------- */
+    {
+      type: "content",
+      step: "04",
+      title: "Berapa lama data ==boleh hilang==?",
+      blocks: [
+        {
+          type: "table",
+          head: ["Jenis sistem", "Boleh hilang", "Jadwal"],
+          rows: [
+            ["Profil / company profile", "1 hari", "Harian"],
+            ["Sistem sekolah", "Beberapa jam", "Harian + binlog"],
+            ["POS / transaksi", "Hampir nol", "Replikasi + harian"]
+          ]
+        },
+        {
+          type: "text",
+          text: "Tentukan angkanya **sebelum** musibah, bukan sesudah. Dari situ jadwal backup-nya ditentukan, bukan sebaliknya."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 06 — OTOMATISKAN ------ */
+    {
+      type: "content",
+      step: "05",
+      title: "Otomatiskan, jangan andalkan ==ingatan==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Dijadwalkan cron atau `spatie/laravel-backup`",
+            "Beri **pemberitahuan saat gagal**, bukan hanya saat berhasil",
+            "Pantau ukuran berkasnya — mendadak mengecil = ada masalah",
+            "Hapus salinan lama otomatis agar disk tidak penuh"
+          ]
+        },
+        {
+          type: "text",
+          text: "Backup yang bergantung pada \"nanti saya ingat\" selalu berhenti di pekan ketiga."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Periksa ==hari ini==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Terjadwal otomatis, bukan manual",
+            "Salinan disimpan di luar server aslinya",
+            "**Pernah diuji restore** — minimal sekali",
+            "Ada pemberitahuan kalau backup-nya gagal"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Kapan terakhir kamu uji restore?" },
+        { type: "cta", items: ["Simpan buat dicek nanti", "Bagikan ke yang pegang server"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

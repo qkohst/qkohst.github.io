@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Rabu, 6 Januari 2027 — POSTINGAN UCAPAN
+     Bedanya dengan konten harian: hanya SATU slide. Rasionya tetap 4:5
+     (1080×1350) supaya seragam dengan carousel lain di feed.
+     Hari ini ada 2 postingan: ucapan ini (07:00) + konten edukasi (11:00).
+     Tanggal mengikuti kalender 2027 — cocokkan lagi dengan SKB 3 Menteri.
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "ucapan-isra-mikraj-2027",
+  topic: "UCAPAN",
+  accent: "#00A99D",
+  level: "Umum",
+  day: "Rabu",
+  date: "6 Januari 2027",
+  headline: "Selamat Memperingati Isra Mikraj",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Selamat memperingati Isra Mikraj Nabi Muhammad SAW 🌙\n\n" +
+    "Semoga hari ini jadi waktu yang tenang untuk berhenti sejenak dan menata niat kembali.\n\n" +
+    "Salam hangat untuk teman-teman yang memperingati.",
+
+  hashtags: ["#isramikraj", "#isramikraj1448h", "#qkohst"],
+
+  slides: [
+    {
+      type: "event",
+      art: "isramikraj",
+      eyebrow: "Selamat Memperingati",
+      title: "Isra Mikraj",
+      subtitle: "6 JANUARI 2027",
+      note: "Semoga menjadi waktu yang tenang untuk menata niat kembali."
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

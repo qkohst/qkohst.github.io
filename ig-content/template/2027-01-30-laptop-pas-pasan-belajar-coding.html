@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Sabtu, 30 Januari 2027 — Diskusi ringan · Pemula · Non-promosi
+     Tayang 10:30 (akhir pekan). Rencana: plan/2027-01-01-sd-2027-01-31-…
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "laptop-pas-pasan-belajar-coding",
+  topic: "DISKUSI",
+  accent: "#777BB4",          // warna khas PHP
+  logo: { brand: "php" },
+  level: "Pemula",
+  day: "Sabtu",
+  date: "30 Januari 2027",
+  headline: "Laptop Pas-pasan, Masih Bisa Belajar Coding?",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "\"RAM 4 GB, masih bisa belajar web development nggak?\" Bisa. 💻\n\n" +
+    "Yang bikin laptop megap-megap itu biasanya bukan ngodingnya, tapi apa yang kamu pasang: " +
+    "emulator Android, Docker dengan banyak container, dan IDE berat yang memuat seluruh proyek ke memori.\n\n" +
+    "Untuk web development, hampir semuanya punya pengganti yang jauh lebih ringan — " +
+    "dan sebagian justru lebih cepat dipakai sehari-hari.\n\n" +
+    "Yang perlu dijaga cuma satu: jangan buka dua puluh tab browser sambil ngoding. " +
+    "Itu penyebab lambat nomor satu, bukan speknya.\n\n" +
+    "Spek laptop kamu apa? Masih kuat? 👇",
+
+  hashtags: ["#belajarcoding", "#programmerindonesia", "#webdeveloper", "#tipsprogramming"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "==RAM 4 GB==,\nMASIH BISA BELAJAR\n==WEB DEV==?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Bisa. Yang memberatkan biasanya bukan ngodingnya — tapi *apa yang kamu pasang* di sekitarnya."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 02 — YANG MEMBERATKAN - */
+    {
+      type: "content",
+      step: "01",
+      title: "Yang benar-benar ==memberatkan==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "**Emulator Android** — sendirian bisa menghabiskan 2 GB",
+            "**Docker** dengan banyak container sekaligus",
+            "**IDE berat** yang memuat seluruh proyek ke memori",
+            "**Dua puluh tab browser** sambil ngoding"
+          ]
+        },
+        {
+          type: "card",
+          text: "Untuk web development, tiga yang pertama **belum tentu kamu butuhkan**. Yang terakhir hanya soal kebiasaan."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 03 — ALTERNATIF ------- */
+    {
+      type: "content",
+      step: "02",
+      title: "Pengganti yang ==lebih ringan==",
+      blocks: [
+        {
+          type: "table",
+          head: ["Berat", "Gantinya"],
+          rows: [
+            ["IDE besar", "VS Code, atau editor ringan lain"],
+            ["Docker penuh", "Laragon / XAMPP di lokal"],
+            ["Emulator Android", "Mode responsive di browser"],
+            ["Banyak tab", "Satu jendela, catatan di berkas teks"]
+          ]
+        },
+        {
+          type: "text",
+          text: "Sebagian bukan cuma lebih ringan — tapi juga **lebih cepat dipakai** untuk pekerjaan sehari-hari."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 04 — HEMAT ------------ */
+    {
+      type: "content",
+      step: "03",
+      title: "Editor & server lokal yang ==hemat==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "VS Code + ekstensi **seperlunya saja** — copot yang tidak dipakai",
+            "Matikan indexing folder `vendor` dan `node_modules`",
+            "Jalankan `php artisan serve`, tidak perlu seluruh tumpukan",
+            "Pakai SSD kalau masih HDD — ini **peningkatan paling terasa**"
+          ]
+        },
+        {
+          type: "text",
+          text: "Mengganti HDD ke SSD sering memberi lompatan lebih besar daripada menambah RAM."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 05 — KAPAN UPGRADE ---- */
+    {
+      type: "content",
+      step: "04",
+      title: "Kapan upgrade ==memang perlu==",
+      blocks: [
+        {
+          type: "list",
+          variant: "num",
+          items: [
+            "Pekerjaanmu menuntut Docker atau emulator, bukan sekadar ingin",
+            "Menunggu build sudah memakan waktu kerja tiap hari",
+            "Sudah ada penghasilan dari ngoding — baru belanja"
+          ]
+        },
+        {
+          type: "card",
+          text: "Jangan menunda belajar sampai punya laptop bagus. Banyak developer memulai dari perangkat seadanya — **termasuk saya**."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 06 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Spek bukan ==penghalang==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Yang berat: emulator, Docker besar, IDE berat, tab menumpuk",
+            "Hampir semua ada pengganti ringannya",
+            "SSD lebih terasa daripada tambah RAM",
+            "Upgrade saat pekerjaannya menuntut, bukan saat ingin"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Spek laptop kamu apa? Masih kuat?" },
+        { type: "cta", items: ["Simpan buat yang baru mulai", "Bagikan ke teman belajarmu"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Jumat, 22 Januari 2027 — Laravel / backend · Menengah · Non-promosi
+     Tayang 16:30 (Jumat sore). Rencana: plan/2027-01-01-sd-2027-01-31-…
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "queue-dan-job-laravel",
+  topic: "LARAVEL",
+  accent: "#FF2D20",          // warna khas Laravel
+  logo: { brand: "laravel" },
+  level: "Menengah",
+  day: "Jumat",
+  date: "22 Januari 2027",
+  headline: "Queue & Job — Jangan Biarkan User Menunggu",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Tombol \"Kirim pengumuman\" diklik, lalu layar memutar loading selama dua menit " +
+    "karena 500 email dikirim satu per satu. Dan kalau koneksinya putus di email ke-300? " +
+    "Tidak ada yang tahu mana yang sudah terkirim. 😵\n\n" +
+    "Queue memisahkan dua hal yang memang beda: permintaan pengguna, dan pekerjaan beratnya. " +
+    "Pengguna dapat jawaban dalam sekejap, pekerjaannya dikerjakan di belakang.\n\n" +
+    "Mulainya tidak perlu Redis. Driver database sudah cukup untuk sebagian besar proyek — " +
+    "yang penting worker-nya dijaga supervisor supaya tidak mati diam-diam.\n\n" +
+    "Proses apa di aplikasimu yang paling lama? 👇",
+
+  hashtags: ["#laravel", "#php", "#backenddeveloper", "#optimasi"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "KIRIM ==500 EMAIL==\nSAAT KLIK? USER\n==NUNGGU 2 MENIT==",
+      blocks: [
+        {
+          type: "lead",
+          text: "Pekerjaan berat tidak harus selesai di detik itu juga. *Queue* memisahkan jawaban untuk pengguna dari pekerjaan di belakangnya."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 02 — IDE DASARNYA ------- */
+    {
+      type: "content",
+      step: "01",
+      title: "Tidak semua harus ==selesai sekarang==",
+      blocks: [
+        {
+          type: "stats",
+          before: { num: "120", cap: "detik menunggu" },
+          after: { num: "0,2", cap: "detik" }
+        },
+        {
+          type: "text",
+          text: "Pengguna cuma butuh satu kepastian: **permintaannya diterima**. Kirim email, buat PDF, olah gambar — semuanya bisa menyusul."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 03 — make:job ----------- */
+    {
+      type: "content",
+      step: "02",
+      title: "==make:job== dan ==dispatch()==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+php artisan make:job KirimPengumuman
+`
+        },
+        {
+          type: "code",
+          lang: "php",
+          file: "PengumumanController.php",
+          tone: "good",
+          code: `
+KirimPengumuman::dispatch($pengumuman);
+
+return back()->with('ok', 'Sedang dikirim ke 500 penerima.');
+`
+        }
+      ]
+    },
+
+    /* ------------------------------------- 04 — ISI JOB ------------ */
+    {
+      type: "content",
+      step: "03",
+      title: "Isi sebuah ==Job==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "KirimPengumuman.php",
+          code: `
+public $tries = 3;
+public $backoff = 60;        // jeda antar percobaan
+
+public function handle(): void
+{
+    foreach ($this->pengumuman->penerima as $p) {
+        Mail::to($p->email)->send(new PengumumanMail(...));
+    }
+}
+`
+        },
+        {
+          type: "text",
+          text: "`tries` dan `backoff` penting: layanan email yang sedang sibuk sering berhasil **di percobaan kedua**."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 05 — DRIVER ------------- */
+    {
+      type: "content",
+      step: "04",
+      title: "Driver: ==database== dulu, Redis nanti",
+      blocks: [
+        {
+          type: "table",
+          head: ["Driver", "Cocok untuk"],
+          rows: [
+            ["sync", "Lokal saat mengembangkan — langsung jalan"],
+            ["database", "Sebagian besar proyek, tanpa layanan tambahan"],
+            ["redis", "Antrean padat, butuh lebih cepat"]
+          ]
+        },
+        {
+          type: "card",
+          text: "Jangan memasang Redis hanya karena terdengar lebih benar. **Mulai dari `database`**, pindah kalau antreannya memang sudah menumpuk."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 06 — WORKER & GAGAL ----- */
+    {
+      type: "content",
+      step: "05",
+      title: "==queue:work== dan pekerjaan ==gagal==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+php artisan queue:work --tries=3
+php artisan queue:failed      # lihat yang gagal
+php artisan queue:retry all   # coba ulang
+`
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Di server, jalankan lewat **supervisor** agar hidup lagi saat mati",
+            "Setelah deploy, wajib `queue:restart` — worker memuat kode lama",
+            "Periksa tabel `failed_jobs` secara berkala, jangan dibiarkan"
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Antrekan yang ==berat==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Email, PDF, olah gambar, panggil API luar → masuk queue",
+            "`dispatch()` di controller, logikanya di `handle()`",
+            "Mulai dari driver `database`, Redis kalau sudah perlu",
+            "Supervisor + `queue:restart` + pantau `failed_jobs`"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Proses apa di aplikasimu yang paling lama?" },
+        { type: "cta", items: ["Simpan buat sesi optimasi", "Bagikan ke teman backend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

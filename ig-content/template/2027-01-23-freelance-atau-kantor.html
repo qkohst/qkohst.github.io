@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Sabtu, 23 Januari 2027 — Diskusi ringan · Pemula · Non-promosi
+     Tayang 10:30 (akhir pekan). Rencana: plan/2027-01-01-sd-2027-01-31-…
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "freelance-atau-kantor",
+  topic: "DISKUSI",
+  accent: "#777BB4",          // warna khas PHP
+  logo: { brand: "php" },
+  level: "Pemula",
+  day: "Sabtu",
+  date: "23 Januari 2027",
+  headline: "Freelance atau Kantor untuk Pemula?",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Baru bisa ngoding, langsung freelance atau cari kantor dulu? 🤔\n\n" +
+    "Saya pernah lihat keduanya berhasil, dan keduanya gagal. Yang membedakan biasanya satu hal: " +
+    "apakah masih ada orang yang mengoreksi kodemu.\n\n" +
+    "Di kantor itu datang gratis — code review, senior yang bisa ditanya, proses yang memaksa rapi. " +
+    "Di freelance kamu belajar hal yang tidak diajarkan di mana pun: " +
+    "bicara dengan klien, menghitung harga, menolak permintaan yang tidak masuk akal.\n\n" +
+    "Risiko freelance terlalu dini: kebiasaan buruk mengeras tanpa ada yang memberi tahu, " +
+    "dan proyek pertama dihargai jauh di bawah waktu yang terpakai.\n\n" +
+    "Kamu pilih yang mana? Kenapa? 👇",
+
+  hashtags: ["#freelance", "#karirIT", "#programmerindonesia", "#webdeveloper"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "BARU BISA NGODING,\nLANGSUNG ==FREELANCE==\nATAU ==KANTOR==?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Keduanya bisa berhasil. Yang membedakan biasanya satu hal: *masih adakah yang mengoreksi kodemu?*"
+        }
+      ]
+    },
+
+    /* ------------------------------------- 02 — DI KANTOR ---------- */
+    {
+      type: "content",
+      step: "01",
+      title: "Yang didapat di ==kantor==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "**Code review** — kebiasaan buruk ketahuan sebelum mengeras",
+            "**Senior yang bisa ditanya** saat mentok berjam-jam",
+            "**Proses** — Git, staging, deploy, dokumentasi",
+            "Pengalaman memelihara sistem yang dipakai bertahun-tahun"
+          ]
+        },
+        {
+          type: "card",
+          text: "Setahun di tim yang sehat sering memberi lebih banyak daripada dua tahun mengerjakan proyek kecil sendirian."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 03 — DARI FREELANCE ----- */
+    {
+      type: "content",
+      step: "02",
+      title: "Yang didapat dari ==freelance==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "**Bicara dengan klien** — menerjemahkan keluhan jadi fitur",
+            "**Mengatur waktu** sendiri, termasuk menanggung akibatnya",
+            "**Menghitung harga** dan berani menolak permintaan tak masuk akal"
+          ]
+        },
+        {
+          type: "text",
+          text: "Kemampuan ini tidak diajarkan di kelas mana pun, dan justru paling menentukan kalau nanti kamu membuka jasa sendiri."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 04 — RISIKONYA ---------- */
+    {
+      type: "content",
+      step: "03",
+      title: "Risiko ==terlalu dini==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Tidak ada yang mengoreksi — kebiasaan buruk mengeras",
+            "Harga ditawar jauh di bawah waktu yang terpakai",
+            "Perawatan tiga proyek lama menumpuk, belajar jadi berhenti",
+            "Satu klien bermasalah bisa menghabiskan berbulan-bulan"
+          ]
+        },
+        {
+          type: "text",
+          text: "Gejalanya: kamu sibuk terus, tapi setahun kemudian kemampuanmu terasa **di tempat yang sama**."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 05 — JALAN TENGAH ------- */
+    {
+      type: "content",
+      step: "04",
+      title: "Jalan tengah yang ==saya lihat berhasil==",
+      blocks: [
+        {
+          type: "list",
+          variant: "num",
+          items: [
+            "Masuk kantor dulu 1–2 tahun — ambil proses dan review-nya",
+            "Sambil itu ambil **satu** proyek kecil di luar, jangan tiga",
+            "Setelah terbiasa menghadapi klien, baru pertimbangkan penuh waktu"
+          ]
+        },
+        {
+          type: "card",
+          text: "Yang penting bukan statusnya, tapi apakah tiap bulan masih ada **sesuatu yang baru kamu pelajari**."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 06 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Patokan ==memilihnya==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Kantor: review, senior, proses — fondasi teknis",
+            "Freelance: klien, harga, waktu — fondasi usaha",
+            "Terlalu dini sendirian = kebiasaan buruk tanpa koreksi",
+            "Jalan tengah: kantor dulu, satu proyek kecil di luar"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Kamu pilih yang mana? Kenapa?" },
+        { type: "cta", items: ["Simpan buat bahan pertimbangan", "Bagikan ke teman yang bimbang"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

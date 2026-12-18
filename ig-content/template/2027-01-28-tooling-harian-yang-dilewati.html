@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Kamis, 28 Januari 2027 — Git / tooling · Pemula–Menengah · Non-promosi
+     Tayang 19:00. Rencana: plan/2027-01-01-sd-2027-01-31-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "tooling-harian-yang-dilewati",
+  topic: "TOOLING",
+  accent: "#F05133",          // warna khas Git
+  logo: { brand: "git" },
+  level: "Pemula–Menengah",
+  day: "Kamis",
+  date: "28 Januari 2027",
+  headline: "Tooling Harian yang Sering Dilewati",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Masih merapikan indentasi kode pakai tangan? Biar komputer saja yang kerjakan. 🛠️\n\n" +
+    "Lima hal di carousel ini semuanya sekali pasang, lalu jalan sendiri selamanya. " +
+    "Tapi justru ini yang paling sering dilewati — karena terasa bukan \"pekerjaan beneran\".\n\n" +
+    "Padahal dampaknya langsung terasa di tim: diff PR jadi bersih (bukan penuh perubahan spasi), " +
+    "perintah panjang tinggal satu kata, dan kode yang belum diformat tidak pernah lolos ke repo.\n\n" +
+    "Tooling andalan kamu apa? Tulis di komentar 👇\n" +
+    "Simpan dulu buat dipasang di proyek berikutnya.",
+
+  hashtags: ["#devtips", "#tooling", "#tipsprogramming", "#webdeveloper"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "RAPIKAN KODE\n==MANUAL==? BIAR\n==KOMPUTER== KERJA",
+      blocks: [
+        {
+          type: "lead",
+          text: "Lima hal yang cukup dipasang *sekali*, lalu jalan sendiri selamanya — dan hampir selalu dilewati."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 02 — editorconfig ----- */
+    {
+      type: "content",
+      step: "01",
+      title: "==.editorconfig== menyamakan tim",
+      blocks: [
+        {
+          type: "code",
+          lang: "text",
+          file: ".editorconfig",
+          code: `
+root = true
+
+[*]
+indent_style = space
+indent_size = 4
+end_of_line = lf
+insert_final_newline = true
+
+[*.{js,css,json,yml}]
+indent_size = 2
+`
+        },
+        {
+          type: "card",
+          text: "Semua editor modern membacanya tanpa pemasangan apa pun. Ini yang menghentikan PR yang isinya **cuma perubahan spasi**."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 03 — PRETTIER / PINT -- */
+    {
+      type: "content",
+      step: "02",
+      title: "Format otomatis: ==Prettier== & ==Pint==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+npx prettier --write resources/js resources/css
+./vendor/bin/pint            # untuk kode PHP/Laravel
+`
+        },
+        {
+          type: "text",
+          text: "Nyalakan **format on save** di editor, dan perdebatan soal letak kurung kurawal selesai hari itu juga."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 04 — NPM SCRIPTS ------ */
+    {
+      type: "content",
+      step: "03",
+      title: "==npm scripts== sebagai pintasan",
+      blocks: [
+        {
+          type: "code",
+          lang: "json",
+          file: "package.json",
+          code: `
+"scripts": {
+  "dev": "vite",
+  "fix": "prettier --write resources && vendor/bin/pint",
+  "fresh": "php artisan migrate:fresh --seed"
+}
+`
+        },
+        {
+          type: "text",
+          text: "Anggota tim baru tidak perlu menghafal perintah panjang — cukup `npm run fresh`. Sekaligus jadi **dokumentasi** perintah yang dipakai."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 05 — EKSTENSI EDITOR -- */
+    {
+      type: "content",
+      step: "04",
+      title: "Ekstensi yang ==benar-benar terpakai==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "**EditorConfig** — supaya berkas tadi benar-benar dibaca",
+            "**GitLens** — lihat siapa mengubah baris ini dan kenapa",
+            "**Error Lens** — error tampil di barisnya, bukan di panel bawah",
+            "Ekstensi resmi bahasa yang kamu pakai"
+          ]
+        },
+        {
+          type: "text",
+          text: "Sisanya? Copot saja. Ekstensi yang tidak dipakai hanya memperlambat editor."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 06 — PRE-COMMIT ------- */
+    {
+      type: "content",
+      step: "05",
+      title: "==pre-commit hook== sederhana",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: ".git/hooks/pre-commit",
+          code: `
+#!/bin/sh
+vendor/bin/pint --test || {
+  echo "Kode belum diformat. Jalankan: npm run fix"
+  exit 1
+}
+`
+        },
+        {
+          type: "card",
+          text: "Mulai dari yang sesederhana ini. Hook yang terlalu lama justru akan dilewati orang dengan `--no-verify`."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Pasang ==sekali==, jalan terus",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "`.editorconfig` menyamakan indentasi seluruh tim",
+            "Prettier / Pint + format on save",
+            "npm scripts sebagai pintasan sekaligus dokumentasi",
+            "pre-commit hook yang ringan, bukan yang bikin kesal"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Tooling andalan kamu apa?" },
+        { type: "cta", items: ["Simpan buat proyek berikutnya", "Bagikan ke tim satu repo"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

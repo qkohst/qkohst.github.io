@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Sabtu, 16 Januari 2027 — Diskusi ringan · Umum · Non-promosi
+     Tayang 10:30 (akhir pekan). Rencana: plan/2027-01-01-sd-2027-01-31-…
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "ai-bikin-programmer-nganggur",
+  topic: "DISKUSI",
+  accent: "#00A99D",          // topik tanpa warna brand → pakai teal
+  logo: { icon: "roadmap" },
+  level: "Umum",
+  day: "Sabtu",
+  date: "16 Januari 2027",
+  headline: "AI Bikin Programmer Nganggur?",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "\"Ngapain belajar coding, kan sudah ada AI?\" — pertanyaan yang makin sering saya dengar. 🤖\n\n" +
+    "Pengalaman saya sendiri: AI memang memangkas banyak pekerjaan berulang. " +
+    "Bikin kerangka CRUD, menulis validasi, menjelaskan error yang tidak saya kenali — jauh lebih cepat.\n\n" +
+    "Tapi yang belum tergantikan justru bagian yang paling menentukan: " +
+    "memahami kenapa klien butuh sesuatu, memutuskan bentuk sistemnya, " +
+    "dan bertanggung jawab kalau datanya rusak jam 2 pagi.\n\n" +
+    "Risiko terbesarnya bukan kehilangan pekerjaan — tapi terbiasa menerima kode yang tidak kita pahami.\n\n" +
+    "Kamu pakai AI buat ngoding? Sejauh apa? 👇",
+
+  hashtags: ["#ai", "#programmerindonesia", "#belajarcoding", "#karirIT"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "==AI== BISA NULIS\nKODE. TERUS\nKITA ==NGAPAIN==?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Pertanyaan yang pantas ditanyakan. Jawaban jujurnya: *sebagian* pekerjaan memang pindah — tapi tidak semuanya."
+        }
+      ]
+    },
+
+    /* ------------------------------------------- 02 — YANG AI BISA -- */
+    {
+      type: "content",
+      step: "01",
+      title: "Yang AI kerjakan ==dengan baik==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "**Kode berulang** — CRUD, validasi, konversi format",
+            "**Draf awal** — kerangka yang tinggal dirapikan",
+            "**Penjelasan** — membaca error asing atau kode orang lain",
+            "**Pekerjaan membosankan** — ubah 50 file dengan pola sama"
+          ]
+        },
+        {
+          type: "text",
+          text: "Menolak memakainya untuk hal-hal ini sama saja menolak memakai Google dulu."
+        }
+      ]
+    },
+
+    /* ----------------------------------------- 03 — YANG MASIH SULIT */
+    {
+      type: "content",
+      step: "02",
+      title: "Yang masih ==sulit== untuk AI",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "**Konteks bisnis** — kenapa sekolah ini butuh aturan berbeda",
+            "**Keputusan arsitektur** — yang akibatnya baru terasa setahun lagi",
+            "**Tanggung jawab** — AI tidak dipanggil saat data rusak jam 2 pagi"
+          ]
+        },
+        {
+          type: "card",
+          text: "AI menjawab pertanyaan yang kamu ajukan. **Merumuskan pertanyaan yang benar** masih pekerjaan manusia — dan itu bagian tersulitnya."
+        }
+      ]
+    },
+
+    /* ------------------------------------------ 04 — RISIKONYA ------ */
+    {
+      type: "content",
+      step: "03",
+      title: "Risiko ==menerima tanpa paham==",
+      blocks: [
+        {
+          type: "list",
+          variant: "num",
+          items: [
+            "Kodenya jalan, tapi kamu tidak bisa memperbaikinya saat rusak",
+            "Celah keamanan ikut tersalin diam-diam",
+            "Kemampuan membaca kode sendiri pelan-pelan tumpul"
+          ]
+        },
+        {
+          type: "text",
+          text: "Gejalanya gampang dikenali: kamu menempel kode yang **tidak bisa kamu jelaskan ke orang lain**."
+        }
+      ]
+    },
+
+    /* --------------------------------------- 05 — CARA MEMAKAINYA --- */
+    {
+      type: "content",
+      step: "04",
+      title: "Cara pakai ==tanpa jadi malas==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Minta **penjelasan**, bukan cuma kodenya",
+            "Tulis dulu versimu sendiri, baru minta dikritik",
+            "Jangan pakai AI untuk hal yang sedang kamu pelajari dasarnya",
+            "Perlakukan hasilnya seperti PR dari rekan kerja: **di-review**"
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 06 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Bukan ==pengganti==, tapi…",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "AI cepat di kode berulang dan draf awal",
+            "Konteks, arsitektur, dan tanggung jawab tetap di kamu",
+            "Bahayanya bukan nganggur — tapi berhenti berpikir",
+            "Review hasilnya seperti kamu me-review kode rekan"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Kamu pakai AI buat ngoding? Sejauh apa?" },
+        { type: "cta", items: ["Simpan buat bahan diskusi", "Bagikan ke teman sekelas"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

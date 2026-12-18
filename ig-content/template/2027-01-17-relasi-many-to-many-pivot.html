@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Minggu, 17 Januari 2027 — Database / SQL · Pemula–Menengah · Non-promosi
+     Sudut DB-nya: perancangan tabel. Sisi Eloquent-nya sudah dibahas 15 Jan.
+     Rencana: plan/2027-01-01-sd-2027-01-31-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "relasi-many-to-many-pivot",
+  topic: "DATABASE",
+  accent: "#00618A",          // warna khas MySQL
+  logo: { brand: "mysql" },
+  level: "Pemula–Menengah",
+  day: "Minggu",
+  date: "17 Januari 2027",
+  headline: "Relasi Many-to-Many dan Tabel Pivot",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Satu siswa bisa ikut banyak ekskul. Satu ekskul diikuti banyak siswa. Tabelnya gimana? 🤔\n\n" +
+    "Ini kasus yang hampir selalu muncul di proyek nyata — dan hampir selalu salah di percobaan pertama: " +
+    "dipaksa muat di dua tabel, dengan kolom ekskul_1, ekskul_2, ekskul_3.\n\n" +
+    "Jawabannya tabel ketiga. Isinya cuma pasangan id, plus informasi yang memang milik hubungan itu sendiri — " +
+    "tanggal daftar, status keanggotaan.\n\n" +
+    "Dan satu hal yang paling sering terlewat: kunci gabungan, supaya satu siswa tidak bisa " +
+    "terdaftar dua kali di ekskul yang sama.\n\n" +
+    "Relasi many-to-many apa yang ada di proyekmu? 👇",
+
+  hashtags: ["#database", "#sql", "#mysql", "#databasedesign"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "SATU SISWA\nBANYAK ==EKSKUL==.\n==TABELNYA== GIMANA?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Dua arah sama-sama \"banyak\". Dua tabel saja tidak akan cukup — dan memaksanya cuma menunda masalah."
+        }
+      ]
+    },
+
+    /* ------------------------------------ 02 — KENAPA 2 TABEL GAGAL - */
+    {
+      type: "content",
+      step: "01",
+      title: "Kenapa ==dua tabel== tidak cukup",
+      blocks: [
+        {
+          type: "code",
+          lang: "sql",
+          file: "cara yang salah",
+          tone: "bad",
+          code: `
+siswa
+  id · nama · ekskul_1 · ekskul_2 · ekskul_3
+`
+        },
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Siswa yang ikut 4 ekskul? Harus **ubah struktur tabel**",
+            "Mencari peserta satu ekskul berarti memeriksa tiga kolom",
+            "Kebanyakan baris berisi kolom kosong"
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------ 03 — TABEL PENGHUBUNG ----- */
+    {
+      type: "content",
+      step: "02",
+      title: "Tabel ketiga sebagai ==penghubung==",
+      blocks: [
+        {
+          type: "code",
+          lang: "sql",
+          file: "struktur yang benar",
+          tone: "good",
+          code: `
+siswa          ekskul         ekskul_siswa
+id · nama      id · nama      siswa_id · ekskul_id
+1    Rani      5    Futsal    1          5
+2    Dimas     6    Pramuka   1          6
+                              2          5
+`
+        },
+        {
+          type: "text",
+          text: "Satu baris = satu hubungan. Mau ikut sepuluh ekskul pun tidak perlu mengubah struktur — **cukup tambah baris**."
+        }
+      ]
+    },
+
+    /* ------------------------------------ 04 — KOLOM TAMBAHAN ------- */
+    {
+      type: "content",
+      step: "03",
+      title: "Kolom tambahan di ==pivot==",
+      blocks: [
+        {
+          type: "code",
+          lang: "sql",
+          file: "ekskul_siswa",
+          code: `
+siswa_id · ekskul_id · tanggal_daftar · status
+1          5           2027-01-05       aktif
+1          6           2027-01-07       cadangan
+`
+        },
+        {
+          type: "card",
+          text: "Tanggal daftar bukan milik siswa, bukan milik ekskul — **milik hubungan keduanya**. Di situlah tempatnya."
+        }
+      ]
+    },
+
+    /* ------------------------------------ 05 — KUNCI GABUNGAN ------- */
+    {
+      type: "content",
+      step: "04",
+      title: "Kunci gabungan agar ==tidak dobel==",
+      blocks: [
+        {
+          type: "code",
+          lang: "sql",
+          file: "yang paling sering terlewat",
+          code: `
+ALTER TABLE ekskul_siswa
+  ADD UNIQUE KEY uq_siswa_ekskul (siswa_id, ekskul_id);
+`
+        },
+        {
+          type: "text",
+          text: "Tanpa ini, satu siswa bisa terdaftar dua kali di ekskul yang sama — dan laporan jumlah peserta langsung meleset."
+        }
+      ]
+    },
+
+    /* ------------------------------------ 06 — CONTOH QUERY --------- */
+    {
+      type: "content",
+      step: "05",
+      title: "Mengambil ==daftar ekskul== siswa",
+      blocks: [
+        {
+          type: "code",
+          lang: "sql",
+          file: "query",
+          code: `
+SELECT e.nama, es.status
+FROM ekskul_siswa es
+JOIN ekskul e ON e.id = es.ekskul_id
+WHERE es.siswa_id = 1;
+
+-- Futsal   | aktif
+-- Pramuka  | cadangan
+`
+        },
+        {
+          type: "text",
+          text: "Dibalik arahnya pun sama mudahnya: ganti `WHERE` jadi `es.ekskul_id` untuk mendapat **daftar peserta** satu ekskul."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Pola yang ==selalu dipakai==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Dua arah \"banyak\" → wajib tabel ketiga",
+            "Isinya pasangan id + data milik hubungan itu",
+            "Beri `UNIQUE` gabungan agar tidak dobel",
+            "Index di kedua kolom id supaya query tetap cepat"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Relasi many-to-many apa yang ada di proyekmu?" },
+        { type: "cta", items: ["Simpan buat rancang tabel", "Bagikan ke teman belajar SQL"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Rabu, 20 Januari 2027 — Fundamental web · Pemula–Menengah · Non-promosi
+     Tayang 19:00. Rencana: plan/2027-01-01-sd-2027-01-31-rencana-konten.md
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "cookie-localstorage-sessionstorage",
+  topic: "BROWSER",
+  accent: "#00A99D",          // topik tanpa warna brand → pakai teal
+  logo: { icon: "server" },
+  level: "Pemula–Menengah",
+  day: "Rabu",
+  date: "20 Januari 2027",
+  headline: "Cookie, localStorage, atau sessionStorage?",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Tiga cara menyimpan data di browser, dan tiga kegunaan yang berbeda. " +
+    "Yang sering terjadi: semuanya ditaruh di localStorage karena itu yang paling gampang. 🍪\n\n" +
+    "Bedanya sebenarnya jelas. Cookie ikut terkirim ke server di tiap permintaan — " +
+    "itulah kenapa sesi login memakainya. localStorage tidak pernah terkirim, " +
+    "dan bertahan sampai sengaja dihapus. sessionStorage hilang begitu tab ditutup.\n\n" +
+    "Satu hal yang perlu ditegaskan: jangan simpan token sensitif di localStorage. " +
+    "Satu celah XSS saja, dan isinya bisa dibaca oleh skrip mana pun di halaman itu.\n\n" +
+    "Kamu simpan token login di mana? 👇",
+
+  hashtags: ["#javascript", "#frontend", "#websecurity", "#belajarcoding"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "SIMPAN DATA DI\n==BROWSER==: TIGA\nCARA ==BERBEDA==",
+      blocks: [
+        {
+          type: "lead",
+          text: "Bukan soal mana yang paling mudah dipakai — tapi *siapa yang boleh membacanya* dan *sampai kapan bertahan*."
+        }
+      ]
+    },
+
+    /* ----------------------------------------------- 02 — COOKIE ---- */
+    {
+      type: "content",
+      step: "01",
+      title: "Cookie ==ikut terkirim== ke server",
+      blocks: [
+        {
+          type: "code",
+          lang: "text",
+          file: "tiap permintaan",
+          code: `
+GET /dashboard HTTP/1.1
+Cookie: laravel_session=eyJpdiI6...
+`
+        },
+        {
+          type: "text",
+          text: "Inilah alasan sesi login memakai cookie: server butuh tahu siapa kamu **di setiap permintaan**, tanpa JavaScript ikut campur."
+        }
+      ]
+    },
+
+    /* ------------------------------------------- 03 — localStorage -- */
+    {
+      type: "content",
+      step: "02",
+      title: "localStorage ==bertahan== sampai dihapus",
+      blocks: [
+        {
+          type: "code",
+          lang: "javascript",
+          file: "script.js",
+          code: `
+localStorage.setItem('tema', 'gelap');
+localStorage.getItem('tema');     // 'gelap'
+localStorage.removeItem('tema');
+`
+        },
+        {
+          type: "list",
+          variant: "dot",
+          items: [
+            "Tidak pernah terkirim ke server",
+            "Tetap ada walau browser ditutup dan dibuka lagi",
+            "Hanya menyimpan teks — objek harus lewat `JSON.stringify`"
+          ]
+        }
+      ]
+    },
+
+    /* ----------------------------------------- 04 — sessionStorage - */
+    {
+      type: "content",
+      step: "03",
+      title: "sessionStorage ==hilang== saat tab ditutup",
+      blocks: [
+        {
+          type: "code",
+          lang: "javascript",
+          file: "script.js",
+          code: `
+// isian formulir bertahap, aman kalau halaman ter-refresh
+sessionStorage.setItem('langkah', '2');
+`
+        },
+        {
+          type: "card",
+          text: "Terpisah **per tab**. Dua tab yang sama tidak saling melihat isinya — berguna untuk data yang memang hanya berlaku di satu alur."
+        }
+      ]
+    },
+
+    /* ------------------------------------- 05 — JANGAN TOKEN SENSITIF */
+    {
+      type: "content",
+      step: "04",
+      title: "Jangan simpan ==token sensitif== di sana",
+      blocks: [
+        {
+          type: "code",
+          lang: "javascript",
+          file: "kebiasaan berisiko",
+          tone: "bad",
+          code: `
+localStorage.setItem('token', jwt);
+// satu celah XSS → skrip mana pun bisa membacanya
+`
+        },
+        {
+          type: "card",
+          title: "Yang lebih aman",
+          text: "Simpan token di **cookie `HttpOnly` + `Secure`** — JavaScript tidak bisa membacanya sama sekali, termasuk skrip yang disusupkan."
+        }
+      ]
+    },
+
+    /* ------------------------------------------- 06 — RINGKASAN ---- */
+    {
+      type: "content",
+      step: "05",
+      title: "Contoh ==penggunaan== masing-masing",
+      blocks: [
+        {
+          type: "table",
+          head: ["Tempat", "Hilang saat", "Contoh isi"],
+          rows: [
+            ["Cookie HttpOnly", "Kedaluwarsa", "Sesi login, token"],
+            ["localStorage", "Dihapus sendiri", "Tema, bahasa, draf"],
+            ["sessionStorage", "Tab ditutup", "Langkah formulir"]
+          ]
+        },
+        {
+          type: "text",
+          text: "Patokan singkat: **server butuh? cookie. Pengguna butuh di kunjungan berikutnya? localStorage. Cuma untuk alur ini? sessionStorage.**"
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 07 — PENUTUP --- */
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Pilih dari ==kebutuhannya==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Cookie ikut terkirim — dipakai untuk sesi",
+            "localStorage bertahan, tapi bisa dibaca JavaScript",
+            "sessionStorage per tab, hilang saat ditutup",
+            "Token sensitif → cookie `HttpOnly`, bukan localStorage"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Kamu simpan token login di mana?" },
+        { type: "cta", items: ["Simpan buat cek proyekmu", "Bagikan ke teman frontend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

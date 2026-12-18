@@ -97,6 +97,26 @@ Polanya mengikuti tabel di atas tanpa pengecualian, kecuali satu tanggal merah:
 
 ---
 
+## Penerapan pada rentang 1–28 Februari 2027
+
+Februari 2027 jatuh tepat 4 pekan penuh (1 Feb Senin, 28 Feb Minggu), jadi tiap hari muncul persis 4 kali dan polanya mengikuti tabel di atas tanpa pengecualian, kecuali satu tanggal merah:
+
+| Kelompok | Tanggal | Jam |
+|---|---|---|
+| Senin | 1, 8, 15, 22 | 19:30 |
+| Selasa–Kamis | 2, 3, 4, 9, 10, 11, 16, 17, 18, 23, 24, 25 | 19:00 |
+| Jumat | 5, 12, 19, 26 | 16:30 |
+| Sabtu | 13, 20, 27 | 10:30 |
+| Minggu | 7, 14, 21, 28 | 16:00 |
+| **6 Feb — tanggal merah** | 6 | **11:00** (+ ucapan 07:00) |
+
+> **6 Februari 2027 = Tahun Baru Imlek 2578.** Kebetulan jatuh pada hari Sabtu, jadi jam tanggal merah (11:00) dipakai menggantikan jam Sabtu (10:30) — selisihnya tipis karena dasar keduanya memang sama: aktivitas pindah ke pagi–siang.
+> **Belum diverifikasi.** Tanggalnya dari perhitungan kalender lunar, sedangkan penetapan libur nasional dan cuti bersama 2027 menunggu SKB 3 Menteri. Cocokkan sebelum menjadwalkan.
+
+> **Catatan Ramadan.** Awal Ramadan 1448 H diperkirakan jatuh di pertengahan Februari 2027. Awal puasa **bukan** libur nasional, jadi jadwal di atas tidak berubah. Tapi dokumen ini sendiri sudah memperingatkan (bagian penutup) bahwa pola audiens bergeser saat Ramadan — jam sahur dan menjelang buka jadi jendela baru. Itu hanya bisa dipastikan dari Insights, jadi **jangan diubah berdasarkan dugaan**; pantau dulu, baru sesuaikan.
+
+---
+
 ## Cara mengujinya (jangan dipakai mentah-mentah)
 
 Karena ini hipotesis, jadwalnya perlu diuji, bukan langsung dipercaya:

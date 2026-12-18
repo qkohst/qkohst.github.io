@@ -661,10 +661,25 @@
   }
 
   /**
+   * Halaman ini bisa dibuka langsung, atau dimuat di dalam dialog pratinjau
+   * index.html lewat <iframe>. Saat dipakai sebagai isi dialog, sebagian
+   * perabot halaman kerja disembunyikan — judulnya sudah ada di kepala dialog,
+   * dan tombol "← Semua konten" justru akan memuat index di dalam dialognya.
+   */
+  const DIDALAM_DIALOG = (() => {
+    try {
+      return window.self !== window.top;
+    } catch (err) {
+      return true; // akses ditolak = memang di dalam frame
+    }
+  })();
+
+  /**
    * Tombol kembali ke daftar konten — ditempatkan di dalam toolbar supaya
    * satu baris dengan tombol zoom, dan ikut sticky bersamanya.
    */
   function injectBacklink() {
+    if (DIDALAM_DIALOG) return; // dialog sudah punya tombol tutupnya sendiri
     const bar = document.querySelector(".toolbar");
     if (!bar || !document.getElementById("deck") || bar.querySelector(".backlink")) return;
     bar.insertBefore(el('<span class="toolbar__sep"></span>'), bar.firstElementChild);
@@ -740,6 +755,7 @@
   window.QKCarousel = { render, highlight, ILLU, ICON };
 
   document.addEventListener("DOMContentLoaded", () => {
+    if (DIDALAM_DIALOG) document.documentElement.classList.add("is-embed");
     injectBacklink();
     initToTop();
     watchSticky();

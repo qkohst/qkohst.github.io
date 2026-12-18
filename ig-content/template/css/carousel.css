@@ -1499,3 +1499,140 @@ body.has-capbar .totop { bottom: 88px; }
   body.has-capbar .totop { bottom: 80px; }
 }
 @media (prefers-reduced-motion: reduce) { .totop { transition: none; } }
+
+/* ==========================================================================
+   12. Dialog pratinjau konten (hanya di index.html)
+   Kartu konten tidak lagi berpindah halaman — halaman detailnya dimuat apa
+   adanya ke dalam <iframe> di dalam <dialog>. Dipakai iframe, bukan render
+   ulang, supaya isi dialog PERSIS sama dengan halaman detailnya: toolbar
+   zoom, peringatan overflow, Download PNG per slide, sampai bilah caption.
+   ========================================================================== */
+.viewer {
+  width: min(1800px, calc(100vw - 28px));
+  height: calc(100vh - 28px);
+  height: calc(100dvh - 28px);          /* bilah alamat di HP ikut diperhitungkan */
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: #eef2f2;                  /* samakan dengan latar halaman kerja */
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 30px 90px rgba(17, 17, 17, 0.34);
+}
+.viewer::backdrop { background: rgba(17, 17, 17, 0.55); }
+
+.viewer[open] { animation: viewer-masuk 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes viewer-masuk {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+.viewer__panel { display: flex; flex-direction: column; height: 100%; }
+
+.viewer__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+  padding: 13px 16px;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Garis aksen kiri memakai warna khas topik, sejalan dengan kartu di panel */
+.viewer__info {
+  min-width: 0;
+  flex: 1;
+  padding-left: 12px;
+  border-left: 5px solid var(--accent, var(--teal));
+}
+.viewer__topic {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent, var(--teal));
+}
+.viewer__title {
+  display: block;
+  margin-top: 1px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.viewer__meta { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+
+.viewer__open {
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal-dark);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.viewer__open:hover { text-decoration: underline; }
+
+.viewer__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+.viewer__close:hover { color: var(--white); background: var(--danger); border-color: var(--danger); }
+.viewer__close:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.viewer__close svg { width: 19px; height: 19px; }
+
+.viewer__body { position: relative; flex: 1; min-height: 0; }
+.viewer__frame { display: block; width: 100%; height: 100%; border: 0; }
+
+.viewer__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  background: #eef2f2;
+}
+.viewer__loading[hidden] { display: none; }
+
+/* Halaman di belakang dialog jangan ikut tergulir */
+body.has-viewer { overflow: hidden; }
+
+@media (max-width: 699px) {
+  .viewer {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .viewer__head { gap: 10px; padding: 10px 12px; }
+  .viewer__open { display: none; }      /* ruangnya dipakai judul */
+  .viewer__title { font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewer[open] { animation: none; }
+  .viewer__close { transition: none; }
+}
+
+/* ------- Mode tertanam: halaman konten yang sedang jadi isi dialog ------
+   Kepala halaman kerja disembunyikan karena judul, hari, dan jumlah slide
+   sudah tampil di kepala dialog. Sisanya dibiarkan apa adanya. */
+.is-embed .workbench { padding-top: 16px; }
+.is-embed .workbench__head { display: none; }

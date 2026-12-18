@@ -120,6 +120,30 @@
   </div>
 </div>
 
+<!-- Dialog pratinjau konten.
+     Isinya halaman detail yang sama persis, dimuat lewat <iframe> — bukan
+     dirender ulang — supaya toolbar zoom, peringatan overflow, tombol
+     Download PNG, dan bilah caption tetap berfungsi seperti biasa. -->
+<dialog class="viewer" id="viewer" aria-labelledby="viewerTitle">
+  <div class="viewer__panel">
+    <div class="viewer__head">
+      <span class="viewer__info" id="viewerInfo">
+        <span class="viewer__topic" id="viewerTopic"></span>
+        <span class="viewer__title" id="viewerTitle"></span>
+        <span class="viewer__meta" id="viewerMeta"></span>
+      </span>
+      <a class="viewer__open" id="viewerOpen" href="#" target="_blank" rel="noopener">Buka di tab baru ↗</a>
+      <button class="viewer__close" type="button" id="viewerClose" aria-label="Tutup pratinjau" autofocus>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="viewer__body">
+      <p class="viewer__loading" id="viewerLoading">Memuat konten…</p>
+      <iframe class="viewer__frame" id="viewerFrame" title="Pratinjau konten"></iframe>
+    </div>
+  </div>
+</dialog>
+
 <script src="template/js/catalog.js"></script>
 <script>
 (function () {
@@ -378,8 +402,10 @@
       var tip = (st ? st.teks + " · " + it.day + ", " + it.date + " pukul " + jam + "\n\n" : "") +
                 (it.reason || JADWAL.reason || "");
 
+      /* href tetap dipasang walau kliknya dibajak jadi dialog — supaya
+         Ctrl/Cmd-klik dan klik tengah tetap bisa membuka di tab baru. */
       return "<" + tag + ' class="ev-item' + (siap ? "" : " ev-item--rencana") + '"' +
-        (siap ? ' href="' + BASIS + esc(it.file) + '"' : "") +
+        (siap ? ' href="' + BASIS + esc(it.file) + '" data-file="' + esc(it.file) + '"' : "") +
         ' style="--accent:' + esc(it.accent || "#00A99D") + '">' +
           '<span class="ev-item__top">' +
             '<span class="ev-item__topic">' + esc(it.topic) + "</span>" +
@@ -575,6 +601,108 @@
     if (e.target.closest && e.target.closest("[data-tip]")) tipbox.classList.remove("is-on");
   });
   document.addEventListener("scroll", function () { tipbox.classList.remove("is-on"); }, true);
+
+  /* ------------------------------------------- dialog pratinjau konten
+     Kartu konten tidak lagi berpindah halaman: halaman detailnya dimuat apa
+     adanya ke dalam <iframe> di dalam <dialog>, jadi isinya persis sama
+     dengan halaman detail (toolbar zoom, peringatan overflow, Download PNG,
+     bilah caption).
+
+     Riwayat: satu kali buka = satu entri `pushState`. Invarian itu yang
+     dijaga supaya tombol Back (terutama di HP) menutup dialognya, dan tombol
+     tutup tidak menggandakan langkah mundur. Tidak pernah memuat halaman baru. */
+  var dialog = document.getElementById("viewer");
+  var bingkai = document.getElementById("viewerFrame");
+  var muat = document.getElementById("viewerLoading");
+  var dariPopstate = false;
+
+  function cariItem(file) {
+    for (var i = 0; i < semua.length; i++) {
+      if (semua[i].file === file) return semua[i];
+    }
+    return null;
+  }
+
+  /** Isi kepala dialog + muat halaman detailnya. Tidak menyentuh riwayat. */
+  function isiDialog(item) {
+    var st = statusTayang(item);
+    var jam = item.time || JADWAL.time;
+    var judul = document.getElementById("viewerTitle");
+
+    document.getElementById("viewerInfo").style.setProperty("--accent", item.accent || "#00A99D");
+    document.getElementById("viewerTopic").textContent = item.topic +
+      (item.promo ? " · promosi" : item.event ? " · event" : "");
+    judul.textContent = item.title;
+    judul.setAttribute("title", item.title);
+    document.getElementById("viewerMeta").textContent =
+      item.day + ", " + item.date + " · " + jam + " · " + item.slides + " slide" +
+      (st ? " · " + st.teks : "");
+    document.getElementById("viewerOpen").href = BASIS + item.file;
+
+    muat.hidden = false;
+    bingkai.src = BASIS + item.file;
+    if (!dialog.open) dialog.showModal();
+    document.body.classList.add("has-viewer");
+    tipbox.classList.remove("is-on");
+  }
+
+  /** Buka dialog sekaligus mencatatnya di riwayat. */
+  function bukaDialog(item) {
+    if (!item || !item.file) return;
+    isiDialog(item);
+    history.pushState({ qkview: item.file }, "", "#" + encodeURIComponent(item.file));
+  }
+
+  document.getElementById("viewerClose").addEventListener("click", function () {
+    dialog.close();
+  });
+
+  /* Klik di area gelap = klik pada elemen <dialog>-nya sendiri, bukan panel */
+  dialog.addEventListener("click", function (e) {
+    if (e.target === dialog) dialog.close();
+  });
+
+  bingkai.addEventListener("load", function () {
+    if (bingkai.getAttribute("src")) muat.hidden = true;
+  });
+
+  /* Escape ditangani <dialog> sendiri dan tetap bermuara ke event "close" */
+  dialog.addEventListener("close", function () {
+    bingkai.removeAttribute("src");     // hentikan halaman di dalamnya
+    muat.hidden = false;
+    document.body.classList.remove("has-viewer");
+    if (dariPopstate) { dariPopstate = false; return; }
+    if (history.state && history.state.qkview) history.back();
+  });
+
+  window.addEventListener("popstate", function () {
+    var file = history.state && history.state.qkview;
+    var item = file ? cariItem(file) : null;
+    if (item) { isiDialog(item); return; }      // maju lagi ke dialog yang sama
+    if (dialog.open) { dariPopstate = true; dialog.close(); }
+  });
+
+  /* Klik kartu → dialog. Ctrl/Cmd/Shift-klik dan klik tengah dibiarkan
+     memakai href-nya, jadi "buka di tab baru" tetap berfungsi. Listener
+     dipasang di wadahnya karena isi panel dirender ulang terus-menerus. */
+  document.getElementById("panelList").addEventListener("click", function (e) {
+    var kartu = e.target.closest ? e.target.closest("a.ev-item[data-file]") : null;
+    if (!kartu || !dialog.showModal) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    bukaDialog(cariItem(kartu.getAttribute("data-file")));
+  });
+
+  /* Tautan ber-hash dari luar: URL dibersihkan dulu, lalu dialognya dibuka
+     lewat alur normal supaya invarian satu-entri tetap terjaga. */
+  (function bukaDariHash() {
+    var file = (location.hash || "").replace(/^#/, "");
+    if (!file || !dialog.showModal) return;
+    try { file = decodeURIComponent(file); } catch (err) { return; }
+    var item = cariItem(file);
+    history.replaceState(null, "", location.pathname + location.search);
+    if (item) bukaDialog(item);
+  })();
 
   /* --------------------------------------------- tinggi panel = kalender */
   function samakanTinggi() {

@@ -205,7 +205,20 @@ Cara membuat hari baru: copy file hari sebelumnya, ganti nama sesuai tanggal, la
 **Tipe blok yang tersedia:**
 `heading` · `lead` · `text` · `card` · `list` (variant `dot|check|cross|num`) · `steps` ·
 `code` (`lang`, `file`, `tone: neutral|bad|good`) · `compare` (2 kolom) · `table` · `chips` ·
-`stats` (before/after) · `illu` · `ask` (pertanyaan interaksi) · `cta` · `spacer`
+`stats` (before/after) · `illu` · `shot` (screenshot produk) · `ask` (pertanyaan interaksi) · `cta` · `spacer`
+
+**Pustaka screenshot produk** (`js/shots-<produk>.js`) — untuk postingan promosi produk nyata:
+
+```js
+{ type: "shot", name: "kasir", cap: "keterangan di bawah gambar" }
+{ type: "shot", name: "dashboard", crop: "top" }   // potong bagian bawah, untuk tangkapan layar panjang
+```
+
+- Gambarnya **wajib data URI**, disimpan di `window.QKShots`. Alasannya sama dengan logo akun (§6): `<img src="assets/…">` membuat canvas tainted sehingga **Download PNG gagal di slide itu saja** — gejalanya menipu karena slide lain tetap berhasil.
+- Satu berkas per produk (`js/shots-st-smartpoint.js` ≈ 244 KB) dan **hanya dimuat oleh halaman yang memakainya**. Jangan menambahkannya ke file harian lain.
+- Sumbernya diambil dari `assets/img/portfolio/<produk>-*-960.jpg` di repo ini. Lebar 960 px pas untuk badan slide yang 936 px — jangan memakai yang 1440 px, ukuran berkasnya naik tanpa hasil yang lebih tajam.
+- **Pasangkan tiap screenshot dengan penjelasan fiturnya** (`cap`), jangan ditempel tanpa konteks. Tujuannya pembaca dapat gambaran nyata, bukan sekadar hiasan.
+- Setelah menambah slide bergambar, **uji export PNG-nya**, bukan hanya pratinjau — lihat §6.
 
 **Pustaka logo** (`js/logos.js`):
 `brands` = logo resmi (Simple Icons, CC0): git, javascript, php, laravel, mysql, tailwindcss, bootstrap, vuedotjs.

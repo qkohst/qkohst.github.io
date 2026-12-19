@@ -703,6 +703,37 @@ body {
 }
 .cta__item svg { width: 32px; height: 32px; color: var(--teal); flex: none; }
 
+/* ----- 6b. Screenshot produk (postingan promosi) -----
+   Gambarnya data URI dari js/shots-<produk>.js. Lebar badan slide 936 px,
+   sumbernya 960 px, jadi ditampilkan 1:1 tanpa pembesaran yang memburamkan.
+   Bingkai tipis dipakai supaya tangkapan layar yang latarnya putih tidak
+   lebur dengan latar slide yang juga putih. */
+.shot { margin: 0; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+
+.shot__frame {
+  display: block;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--code-bg);
+  box-shadow: 0 10px 30px rgba(17, 17, 17, 0.1);
+}
+.shot__frame img { display: block; width: 100%; height: auto; }
+
+/* Tangkapan layar yang tinggi: tampilkan bagian atasnya saja. Tingginya
+   dibatasi lewat wadahnya, bukan object-fit — html2canvas tidak selalu
+   menghormati object-fit saat mengekspor ke PNG. */
+.shot--crop .shot__frame { max-height: 430px; }
+
+.shot__cap {
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  border-left: 6px solid var(--accent, var(--teal));
+  padding-left: 16px;
+}
+
 /* ==========================================================================
    7. Bilah caption (bantu posting, TIDAK ter-export)
    Menempel di bawah layar dan bisa dibuka-tutup, supaya caption bisa disalin

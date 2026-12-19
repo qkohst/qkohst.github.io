@@ -248,6 +248,27 @@
         <div class="stat stat--good"><span class="stat__num">${esc(b.after.num)}</span><span class="stat__cap">${esc(b.after.cap)}</span></div>
       </div>`,
 
+    /**
+     * Screenshot produk untuk postingan promosi.
+     * name  : kunci di window.QKShots (lihat js/shots-<produk>.js)
+     * cap   : keterangan di bawah gambar (opsional)
+     * crop  : "top" memotong bagian bawah gambar, untuk tangkapan layar panjang
+     *
+     * Sumbernya WAJIB data URI. Gambar dari luar halaman membuat canvas
+     * tainted sehingga Download PNG gagal di slide ini saja (CLAUDE.md §6).
+     */
+    shot: (b) => {
+      const src = (window.QKShots || {})[b.name];
+      if (!src) {
+        console.warn("[qkoh] Screenshot tidak ketemu: " + b.name);
+        return "";
+      }
+      return `
+      <figure class="shot${b.crop === "top" ? " shot--crop" : ""}">
+        <span class="shot__frame"><img src="${esc(src)}" alt=""></span>
+        ${b.cap ? `<figcaption class="shot__cap">${rich(b.cap)}</figcaption>` : ""}
+      </figure>`;
+    },
     illu: (b) => `
       <div class="illu${b.size === "sm" ? " illu--sm" : ""}">
         <div class="illu__circle">${ILLU[b.name] || ILLU.code}</div>

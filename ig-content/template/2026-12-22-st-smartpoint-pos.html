@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/shots-st-smartpoint.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<!-- ==========================================================================
+     Selasa, 22 Desember 2026 — PROMOSI PRODUK (19:00)
+     Satu-satunya promosi pekan ini. Konten edukasi hari yang sama tayang 11:00.
+
+     Halaman ini memuat js/shots-st-smartpoint.js — pustaka screenshot produk
+     dalam bentuk data URI. Jangan memuatnya di file harian lain (244 KB).
+     Sumber data & gambar: https://qkohst.github.io/projects/st-smartpoint/
+     ========================================================================== -->
+<script>
+window.CONTENT = {
+  slug: "st-smartpoint-pos",
+  topic: "ST SMARTPOINT",
+  accent: "#00A99D",          // promosi produk → teal, seragam dengan promosi lain
+  logo: { icon: "roadmap" },
+  level: "Umum",
+  day: "Selasa",
+  date: "22 Desember 2026",
+  headline: "ST SmartPoint — Aplikasi Kasir Berbasis Web",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Buka di browser, langsung jadi mesin kasir. 🧾\n\n" +
+    "ST SmartPoint itu aplikasi kasir berbasis web untuk toko kelontong, minimarket, " +
+    "dan usaha kecil yang butuh kasir sederhana tapi lengkap. Karena jalan di browser, " +
+    "semua komputer kasir di jaringan toko bisa dipakai tanpa pasang aplikasi tambahan.\n\n" +
+    "Geser untuk lihat tampilan aslinya — layar kasir, pembayaran, dashboard, sampai laporan. " +
+    "Semua screenshot di sini diambil dari aplikasi yang benar-benar jalan, bukan mockup.\n\n" +
+    "Yang paling saya jaga: layar kasirnya harus cepat. Cari barang dengan mengetik nama " +
+    "atau scan SKU, subtotal dan kembalian dihitung berjalan, dan seluruh alurnya bisa " +
+    "dijalankan dari keyboard lewat F1, F2, dan F4 tanpa menyentuh mouse.\n\n" +
+    "Satu barang juga bisa dijual per pcs, per pak, atau per karton — stoknya tetap terhitung benar.\n\n" +
+    "Butuh sistem kasir untuk usahamu? DM atau cek link di bio 🚀",
+
+  hashtags: ["#aplikasikasir", "#jasapembuatanwebsite", "#umkm", "#webdeveloper"],
+
+  slides: [
+    /* ---------------------------------------------------- 01 — COVER --- */
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "KASIR ==CEPAT==\nTANPA PEGANG\n==MOUSE==",
+      blocks: [
+        {
+          type: "lead",
+          text: "**ST SmartPoint** — aplikasi kasir berbasis web untuk toko kelontong, minimarket, dan usaha kecil. Geser untuk lihat *tampilan aslinya*."
+        }
+      ]
+    },
+
+    /* ------------------------------------------- 02 — MASALAHNYA ------ */
+    {
+      type: "content",
+      step: "01",
+      title: "Yang biasanya ==bikin repot==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Antre panjang karena kasir mengetik harga satu per satu",
+            "Stok di catatan dan stok asli **selalu beda**",
+            "Barang dijual per pak dan per karton, stoknya jadi kacau",
+            "Laporan harian dihitung ulang manual tiap tutup toko"
+          ]
+        },
+        {
+          type: "card",
+          text: "Satu per satu masalah itu yang jadi daftar fitur ST SmartPoint."
+        }
+      ]
+    },
+
+    /* ----------------------------------- 03 — LAYAR KASIR (screenshot) */
+    {
+      type: "content",
+      step: "02",
+      title: "Layar kasir yang ==dikejar cepat==",
+      blocks: [
+        {
+          type: "shot",
+          name: "kasir",
+          cap: "Ketik nama barang atau **scan SKU** untuk menambah ke keranjang. Subtotal, diskon, pajak, dan total dihitung berjalan di panel kanan."
+        },
+        {
+          type: "chips",
+          items: [
+            { code: "F1", text: "cari" },
+            { code: "F2", text: "bayar" },
+            { code: "F4", text: "batal" }
+          ]
+        }
+      ]
+    },
+
+    /* --------------------------------- 04 — MULTI SATUAN (screenshot) */
+    {
+      type: "content",
+      step: "03",
+      title: "Satu barang, ==banyak satuan==",
+      blocks: [
+        {
+          type: "shot",
+          name: "produk",
+          cap: "Konversi satuan disimpan di data barang: **1 karton = 24 botol**, **1 slop = 10 bungkus**, **1 karton = 40 pcs**."
+        },
+        {
+          type: "text",
+          text: "Kasir tinggal memilih satuannya saat menjual. Sistem yang mengonversi, sehingga **stok tetap satu angka yang benar**."
+        }
+      ]
+    },
+
+    /* --------------------------------- 05 — PEMBAYARAN (screenshot) -- */
+    {
+      type: "content",
+      step: "04",
+      title: "Bayar dan ==cetak struk==",
+      blocks: [
+        {
+          type: "shot",
+          name: "bayar",
+          cap: "Tombol nominal cepat dan **Uang Pas** memangkas ketikan. Kembalian muncul begitu nominal diisi."
+        },
+        {
+          type: "text",
+          text: "Struk dicetak ke thermal **58mm**, **80mm**, atau kertas **A4** sesuai pengaturan — menyesuaikan printer yang sudah ada di toko."
+        }
+      ]
+    },
+
+    /* ---------------------------------- 06 — DASHBOARD (screenshot) -- */
+    {
+      type: "content",
+      step: "05",
+      title: "Dashboard yang ==langsung menjawab==",
+      blocks: [
+        {
+          type: "shot",
+          name: "dashboard",
+          cap: "Pendapatan hari ini, jumlah transaksi, barang terjual, dan **peringatan stok kritis** — semua di layar pertama."
+        },
+        {
+          type: "text",
+          text: "Di bawahnya ada tren penjualan 30 hari dan daftar barang terlaris bulan ini."
+        }
+      ]
+    },
+
+    /* ----------------------------------- 07 — LAPORAN (screenshot) --- */
+    {
+      type: "content",
+      step: "06",
+      title: "Laporan tanpa ==hitung ulang==",
+      blocks: [
+        {
+          type: "shot",
+          name: "laporan",
+          cap: "Laporan **harian**, **per barang**, dan **per kasir**, disaring per rentang tanggal, lalu **diekspor ke Excel**."
+        },
+        {
+          type: "text",
+          text: "Sisi admin juga mencatat pembelian ke supplier yang **otomatis menambah stok**, jadi tidak ada input dua kali."
+        }
+      ]
+    },
+
+    /* ------------------------------------------------- 08 — PENUTUP -- */
+    {
+      type: "closing",
+      eyebrow: "Tertarik?",
+      dots: ["tr", "bl"],
+      title: "Mau yang ==seperti ini== untuk tokomu?",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Bisa disesuaikan dengan alur toko kamu sendiri",
+            "Dilatih sampai kasirnya terbiasa memakai",
+            "Dirawat setelah rilis, bukan ditinggal begitu saja"
+          ]
+        },
+        { type: "ask", label: "Ngobrol dulu", text: "Cerita saja kebutuhanmu — konsultasi awal gratis, tanpa komitmen." },
+        { type: "cta", items: ["DM lewat Instagram", "Detail lengkap di link bio"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

@@ -203,6 +203,9 @@ Cara membuat hari baru: copy file hari sebelumnya, ganti nama sesuai tanggal, la
 
 **Markup teks:** `**tebal**`, `*miring*`, `` `inline code` ``, `==teal==`, `\n` untuk pindah baris judul.
 
+> Penanda **boleh melintasi pindah baris** — judul yang dipatahkan di tengah frasa tetap terender. Dulu tidak: `rich()` memakai `.` yang berhenti di `
+`, sehingga penandanya tampil mentah sebagai `==teks==` di slide. Ketahuan hanya saat halamannya dibuka di browser, bukan dari QC overflow.
+
 **Tipe blok yang tersedia:**
 `heading` · `lead` · `text` · `card` · `list` (variant `dot|check|cross|num`) · `steps` ·
 `code` (`lang`, `file`, `tone: neutral|bad|good`) · `compare` (2 kolom) · `table` · `chips` ·

@@ -18,8 +18,8 @@
   /** Markup mini: **tebal**, *miring*, `kode`, ==teal==, baris baru \n. */
   const rich = (s) =>
     esc(s)
-      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-      .replace(/==(.+?)==/g, "<mark>$1</mark>")
+      .replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/==([\s\S]+?)==/g, "<mark>$1</mark>")
       .replace(/\*([^*\n]+)\*/g, "<em>$1</em>")
       .replace(/`([^`]+)`/g, '<span class="inline-code">$1</span>')
       .replace(/\n/g, "<br>");

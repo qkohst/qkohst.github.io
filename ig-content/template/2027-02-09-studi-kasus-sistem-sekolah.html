@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<script>
+window.CONTENT = {
+  slug: "studi-kasus-sistem-sekolah",
+  topic: "STUDI KASUS",
+  accent: "#00A99D",
+  logo: { icon: "sekolah" },
+  level: "Umum",
+  day: "Selasa",
+  date: "9 Februari 2027",
+  headline: "Studi Kasus Sistem Informasi Sekolah",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Rapor, absensi, dan SPP di tiga tempat berbeda. 🏫\n\n" +
+    "Kondisi awalnya khas: tiap guru punya file Excel sendiri, format kolomnya beda-beda, " +
+    "dan tiap akhir semester semuanya disalin ulang jadi satu.\n\n" +
+    "Yang dibangun duluan bukan rapornya, tapi absensi — karena itu yang dipakai tiap hari. " +
+    "Rapor menyusul setelah gurunya terbiasa.\n\n" +
+    "Bagian tersulitnya ternyata bukan kodenya, tapi aturan perhitungan nilai " +
+    "yang berbeda tiap jenjang dan berubah tiap kurikulum.\n\n" +
+    "Sekolahmu butuh yang serupa? DM untuk ngobrol dulu 🚀",
+
+  hashtags: ["#sistemsekolah", "#jasapembuatanwebsite", "#studikasus", "#webdeveloper"],
+
+  slides: [
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "RAPOR, ABSENSI, SPP\nDI ==TIGA TEMPAT==\nBERBEDA",
+      blocks: [
+        {
+          type: "lead",
+          text: "Cerita lengkap satu sistem informasi sekolah: dari Excel tiap guru sampai dipakai satu semester penuh."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "01",
+      title: "Kondisi ==awalnya==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Tiap guru punya **file Excel sendiri**, format kolomnya beda",
+            "Absensi di buku, direkap ulang tiap akhir bulan",
+            "SPP dicatat terpisah di bagian tata usaha",
+            "Rapor disusun manual dari tiga sumber tadi"
+          ]
+        },
+        {
+          type: "card",
+          text: "Masalahnya bukan ketelitian. Tapi data yang sama diketik ulang **tiga kali** oleh tiga orang berbeda."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "02",
+      title: "Yang dibangun ==lebih dulu==",
+      blocks: [
+        {
+          type: "steps",
+          items: [
+            "**Data induk** — siswa, kelas, guru, mata pelajaran",
+            "**Absensi harian** — yang dipakai tiap hari, jadi paling cepat terasa",
+            "**Nilai dan rapor** — menyusul setelah guru terbiasa",
+            "**SPP dan tunggakan** — terakhir, karena alurnya paling kaku"
+          ]
+        },
+        {
+          type: "card",
+          text: "Urutannya sengaja dari yang **paling sering dipakai**, bukan dari yang paling diminta di awal."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "03",
+      title: "Bagian ==paling menantang==",
+      blocks: [
+        {
+          type: "text",
+          text: "Perhitungan nilai rapor. Aturannya berbeda tiap jenjang, dan berubah saat kurikulum berganti."
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Bobot nilai disimpan sebagai **data**, bukan ditulis di kode",
+            "Sekolah bisa mengubah bobotnya sendiri tanpa minta saya",
+            "Perubahan bobot **tidak mengubah rapor** yang sudah terbit"
+          ]
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "04",
+      title: "Melatih yang ==belum terbiasa==",
+      blocks: [
+        {
+          type: "list",
+          variant: "dot",
+          items: [
+            "Pelatihan per peran, bukan satu sesi untuk semua",
+            "Panduan satu halaman yang bisa ditempel di meja",
+            "Dua pekan pertama saya dampingi langsung",
+            "Data contoh untuk latihan, terpisah dari data asli"
+          ]
+        },
+        {
+          type: "card",
+          text: "Sistem yang bagus tapi tidak dipakai sama saja dengan tidak ada. Bagian ini sama pentingnya dengan koding."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "05",
+      title: "Setelah ==satu semester==",
+      blocks: [
+        {
+          type: "stats",
+          before: { num: "3", cap: "kali input" },
+          after: { num: "1", cap: "kali input" }
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Rapor terbit **di hari yang sama**, bukan menunggu rekap",
+            "Wali kelas bisa melihat absensi tanpa bertanya ke TU",
+            "Tunggakan SPP ketahuan sejak awal bulan"
+          ]
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "06",
+      title: "Yang saya ==pelajari==",
+      blocks: [
+        {
+          type: "list",
+          variant: "num",
+          items: [
+            "Bangun dulu yang **dipakai tiap hari**, bukan yang paling dibicarakan",
+            "Aturan yang bisa berubah disimpan sebagai data, bukan kode",
+            "Anggarkan waktu pelatihan sebanyak waktu koding fitur besar"
+          ]
+        }
+      ]
+    },
+    {
+      type: "closing",
+      eyebrow: "Tertarik?",
+      dots: ["tr", "bl"],
+      title: "Sekolahmu butuh ==yang serupa==?",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Disesuaikan dengan alur sekolahmu, bukan dipaksa seragam",
+            "Data lama ikut dipindahkan",
+            "Didampingi sampai gurunya terbiasa"
+          ]
+        },
+        { type: "ask", label: "Ngobrol dulu", text: "Cerita saja kondisinya sekarang — konsultasi awal gratis." },
+        { type: "cta", items: ["DM lewat Instagram", "Detail lengkap di link bio"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

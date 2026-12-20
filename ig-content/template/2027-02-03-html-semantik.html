@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<script>
+window.CONTENT = {
+  slug: "html-semantik",
+  topic: "HTML",
+  accent: "#00A99D",
+  logo: { icon: "kodetag" },
+  level: "Pemula",
+  day: "Rabu",
+  date: "3 Februari 2027",
+  headline: "HTML Semantik Itu Bukan Soal Rapi-rapian",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Semua dibikin <div>? Ada yang hilang dari webmu. 🧩\n\n" +
+    "HTML semantik sering dikira soal kerapian kode. Padahal yang hilang nyata: " +
+    "pembaca layar kehilangan arah, keyboard tidak bisa mencapai tombol, " +
+    "dan mesin pencari kehilangan struktur halamanmu.\n\n" +
+    "Tes paling cepat: buka webmu, lalu jelajahi pakai tombol Tab saja. " +
+    "Kalau ada yang tidak bisa dicapai atau tidak kelihatan sedang di mana, di situ masalahnya.\n\n" +
+    "Lima hal di carousel ini bisa kamu perbaiki hari ini juga, tanpa mengubah tampilan sedikit pun.\n\n" +
+    "Coba telusuri webmu pakai Tab — sampai mana? 👇",
+
+  hashtags: ["#html", "#frontend", "#aksesibilitas", "#belajarcoding"],
+
+  slides: [
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "SEMUA DIBIKIN\n==DIV==? ADA YANG\n==HILANG==",
+      blocks: [
+        {
+          type: "lead",
+          text: "HTML semantik bukan soal kode yang rapi. Tapi soal halaman yang *bisa dipakai* orang lain."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "01",
+      title: "`div` tidak ==punya arti==",
+      blocks: [
+        {
+          type: "code",
+          lang: "html",
+          file: "sebelum",
+          tone: "bad",
+          code: `
+<div class="header">...</div>
+<div class="nav">...</div>
+<div class="content">...</div>
+`
+        },
+        {
+          type: "code",
+          lang: "html",
+          file: "sesudah",
+          tone: "good",
+          code: `
+<header>...</header>
+<nav>...</nav>
+<main>...</main>
+`
+        },
+        {
+          type: "text",
+          text: "Tampilannya sama persis. Bedanya: pembaca layar sekarang bisa melompat antar bagian."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "02",
+      title: "`button` vs ==div yang diklik==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "`<div onclick>` tidak bisa dicapai pakai **Tab**",
+            "Tidak merespons tombol **Enter** dan **Spasi**",
+            "Tidak diumumkan sebagai tombol oleh pembaca layar"
+          ]
+        },
+        {
+          type: "card",
+          text: "Pakai `<button type=\"button\">`. Semua perilaku itu sudah gratis, tanpa satu baris JavaScript pun."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "03",
+      title: "Urutan `h1`–`h6` ==jangan dilompati==",
+      blocks: [
+        {
+          type: "text",
+          text: "Heading itu daftar isi halaman. Pembaca layar memakainya untuk melompat antar bagian."
+        },
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Memilih `h4` **karena ukurannya pas**, bukan karena tingkatannya"
+          ]
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Pilih tingkat sesuai struktur, atur ukurannya lewat CSS"
+          ]
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "04",
+      title: "`alt` yang ==berguna==",
+      blocks: [
+        {
+          type: "table",
+          head: ["Gambar", "alt yang benar"],
+          rows: [
+            ["Foto produk", "\"Sepatu lari biru ukuran 42\""],
+            ["Ikon di dalam tombol", "kosong, tombolnya yang diberi label"],
+            ["Hiasan", "`alt=\"\"` — sengaja dikosongkan"]
+          ]
+        },
+        {
+          type: "text",
+          text: "`alt=\"gambar\"` sama tidak bergunanya dengan tidak ada `alt` sama sekali."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "05",
+      title: "`label` yang ==benar-benar menempel==",
+      blocks: [
+        {
+          type: "code",
+          lang: "html",
+          file: "form.html",
+          tone: "good",
+          code: `
+<label for="email">Email</label>
+<input id="email" type="email" name="email">
+`
+        },
+        {
+          type: "text",
+          text: "Dengan `for` yang cocok, tulisannya **bisa diklik** untuk fokus ke isian — dan pembaca layar tahu isian itu untuk apa."
+        }
+      ]
+    },
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Lima hal yang bisa ==diperbaiki hari ini==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Ganti `div` pembungkus jadi `header`, `nav`, `main`",
+            "Ganti div yang diklik jadi `button`",
+            "Rapikan urutan heading, atur ukuran lewat CSS",
+            "Isi `alt` yang menjelaskan, bukan \"gambar\""
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Coba telusuri webmu pakai Tab saja — sampai mana?" },
+        { type: "cta", items: ["Simpan buat perbaikan berikutnya", "Bagikan ke teman frontend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

@@ -926,7 +926,7 @@ window.QKCatalog = [
     "plan": "../plan/2027-02-01-sd-2027-02-28-rencana-konten.md",
     "items": [
       {
-        "file": "",
+        "file": "2027-02-01-login-bukan-berarti-boleh-semua.html",
         "publish": "2027-02-01",
         "time": "19:30 WIB",
         "reason": "Senin hari tersibuk; audiens baru longgar setelah makan malam.",
@@ -938,12 +938,12 @@ window.QKCatalog = [
         "title": "Login Bukan Berarti Boleh Semua",
         "level": "Menengah",
         "accent": "#D64545",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-02-02-menghitung-harga-proyek.html",
         "publish": "2027-02-02",
         "time": "19:00 WIB",
         "reason": "Hari kerja — jam scroll santai setelah aktivitas selesai.",
@@ -955,12 +955,12 @@ window.QKCatalog = [
         "title": "Menghitung Harga Proyek Tanpa Rugi",
         "level": "Umum",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-02-03-html-semantik.html",
         "publish": "2027-02-03",
         "time": "19:00 WIB",
         "reason": "Hari kerja — jam scroll paling stabil di pertengahan pekan.",
@@ -972,12 +972,12 @@ window.QKCatalog = [
         "title": "HTML Semantik Itu Bukan Soal Rapi-rapian",
         "level": "Pemula",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-02-04-menelusuri-kapan-bug-masuk.html",
         "publish": "2027-02-04",
         "time": "19:00 WIB",
         "reason": "Hari kerja — audiens belum beralih ke rencana akhir pekan.",
@@ -989,12 +989,12 @@ window.QKCatalog = [
         "title": "Menelusuri Kapan Bug Itu Masuk",
         "level": "Pemula–Menengah",
         "accent": "#F05133",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-02-05-middleware-penjaga-controller.html",
         "publish": "2027-02-05",
         "time": "16:30 WIB",
         "reason": "Jumat: malamnya audiens keluar rumah, jadi ditangkap saat menjelang pulang.",
@@ -1006,12 +1006,12 @@ window.QKCatalog = [
         "title": "Middleware — Penjaga di Depan Controller",
         "level": "Menengah",
         "accent": "#FF2D20",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-02-06-burnout-menjaga-ritme.html",
         "publish": "2027-02-06",
         "time": "11:00 WIB",
         "reason": "Tanggal merah (Tahun Baru Imlek): aktivitas pindah ke siang, malam dipakai acara keluarga.",
@@ -1023,12 +1023,12 @@ window.QKCatalog = [
         "title": "Burnout dan Cara Menjaga Ritme",
         "level": "Umum",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 6,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-02-06-ucapan-imlek.html",
         "publish": "2027-02-06",
         "time": "07:00 WIB",
         "reason": "Ucapan dipasang pagi, saat orang saling berkirim ucapan — bukan sore seperti konten edukasi.",
@@ -1040,12 +1040,12 @@ window.QKCatalog = [
         "title": "Selamat Tahun Baru Imlek 2578",
         "level": "Umum",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 1,
         "promo": false,
         "event": true
       },
       {
-        "file": "",
+        "file": "2027-02-07-group-by-membaca-angka.html",
         "publish": "2027-02-07",
         "time": "16:00 WIB",
         "reason": "Minggu sore — jam paling pas untuk konten \"biar besok kepakai\".",
@@ -1057,12 +1057,12 @@ window.QKCatalog = [
         "title": "GROUP BY dan Cara Membaca Angka",
         "level": "Pemula–Menengah",
         "accent": "#00618A",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-02-08-kenapa-harus-https.html",
         "publish": "2027-02-08",
         "time": "19:30 WIB",
         "reason": "Senin hari tersibuk; audiens baru longgar setelah makan malam.",
@@ -1074,12 +1074,12 @@ window.QKCatalog = [
         "title": "Kenapa Harus HTTPS",
         "level": "Menengah",
         "accent": "#D64545",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-02-09-studi-kasus-sistem-sekolah.html",
         "publish": "2027-02-09",
         "time": "19:00 WIB",
         "reason": "Hari kerja — jam scroll santai setelah aktivitas selesai.",
@@ -1091,12 +1091,12 @@ window.QKCatalog = [
         "title": "Studi Kasus Sistem Informasi Sekolah",
         "level": "Umum",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 8,
         "promo": true,
         "event": false
       },
       {
-        "file": "",
+        "file": "2027-02-10-form-html-yang-benar.html",
         "publish": "2027-02-10",
         "time": "19:00 WIB",
         "reason": "Hari kerja — jam scroll paling stabil di pertengahan pekan.",
@@ -1108,7 +1108,7 @@ window.QKCatalog = [
         "title": "Form HTML yang Benar",
         "level": "Pemula",
         "accent": "#00A99D",
-        "slides": 0,
+        "slides": 7,
         "promo": false,
         "event": false
       },

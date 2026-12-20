@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<script>
+window.CONTENT = {
+  slug: "login-bukan-berarti-boleh-semua",
+  topic: "KEAMANAN WEB",
+  accent: "#D64545",
+  logo: { icon: "security" },
+  level: "Menengah",
+  day: "Senin",
+  date: "1 Februari 2027",
+  headline: "Login Bukan Berarti Boleh Semua",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Sudah login bukan berarti boleh membuka semua data. 🔒\n\n" +
+    "Celah ini namanya broken access control, dan tahun demi tahun dia duduk di urutan atas OWASP. " +
+    "Bentuknya sederhana: user ganti angka di URL, lalu data milik orang lain terbuka.\n\n" +
+    "Yang sering jadi akar masalahnya: tombolnya sudah disembunyikan di tampilan, " +
+    "tapi route-nya tidak pernah mengecek siapa pemilik datanya.\n\n" +
+    "Menyembunyikan tombol itu kenyamanan. Mengecek di server itu keamanan.\n\n" +
+    "Coba buka salah satu halaman detail di proyekmu, ganti angkanya, lihat apa yang terjadi 👇",
+
+  hashtags: ["#websecurity", "#laravel", "#cybersecurity", "#owasp"],
+
+  slides: [
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "GANTI ==ANGKA==\nDI URL, DATA\n==ORANG LAIN== KEBUKA",
+      blocks: [
+        {
+          type: "lead",
+          text: "Celahnya bukan di *login*-nya, tapi di yang terjadi **sesudah** login. Ini beda autentikasi dan otorisasi."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "01",
+      title: "Dua hal yang ==sering dikira sama==",
+      blocks: [
+        {
+          type: "compare",
+          cols: [
+            { head: "Autentikasi", text: "**Siapa kamu?** Dijawab sekali saat login. Ini yang sudah dipunyai hampir semua aplikasi." },
+            { head: "Otorisasi", text: "**Boleh apa kamu?** Harus dijawab di **setiap** permintaan. Ini yang sering terlewat.", tone: "good" }
+          ]
+        },
+        {
+          type: "text",
+          text: "Punya kunci masuk gedung bukan berarti boleh membuka semua ruangan di dalamnya."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "02",
+      title: "Bentuk celahnya ==sesederhana ini==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "InvoiceController.php",
+          tone: "bad",
+          code: `
+public function show($id)
+{
+    // Sudah login? Boleh lihat. Punya siapa pun.
+    $invoice = Invoice::findOrFail($id);
+
+    return view('invoice.show', compact('invoice'));
+}
+`
+        },
+        {
+          type: "text",
+          text: "`/invoice/41` jadi `/invoice/42`, dan tagihan milik orang lain terbuka. Tidak perlu alat khusus."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "03",
+      title: "Perbaikan paling ==langsung==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "InvoiceController.php",
+          tone: "good",
+          code: `
+public function show($id)
+{
+    $invoice = auth()->user()
+        ->invoices()          // dibatasi sejak query
+        ->findOrFail($id);
+
+    return view('invoice.show', compact('invoice'));
+}
+`
+        },
+        {
+          type: "text",
+          text: "Datanya diambil **lewat relasi pemiliknya**. Id milik orang lain otomatis tidak ketemu, bukan ditolak belakangan."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "04",
+      title: "Kalau aturannya ==lebih rumit==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "InvoicePolicy.php",
+          code: `
+public function view(User $user, Invoice $invoice)
+{
+    return $user->id === $invoice->user_id
+        || $user->hasRole('finance');
+}
+`
+        },
+        {
+          type: "text",
+          text: "Aturannya pindah ke **Policy**, satu tempat per model. Dipanggil dengan `$this->authorize('view', $invoice)`."
+        },
+        {
+          type: "card",
+          text: "`Gate` untuk aturan lepas yang tidak terikat model, `Policy` untuk aturan per model. Keduanya mengumpulkan logika izin agar tidak tersebar."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "05",
+      title: "Yang paling sering ==keliru dikira cukup==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Menyembunyikan tombolnya saja di Blade",
+            "Mengandalkan id acak supaya **sulit ditebak**",
+            "Mengecek peran di frontend, bukan di server"
+          ]
+        },
+        {
+          type: "card",
+          text: "Ketiganya cuma menyulitkan, bukan menutup. Permintaan bisa dikirim langsung tanpa lewat tampilanmu sama sekali."
+        }
+      ]
+    },
+    {
+      type: "closing",
+      eyebrow: "Checklist",
+      dots: ["tr", "bl"],
+      title: "Sebelum rilis, ==pastikan ini==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Tiap halaman detail dicek **siapa pemiliknya**",
+            "Aturan izin ditulis di Policy, bukan disebar di controller",
+            "Endpoint API ikut diperiksa, bukan hanya halaman web"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Pernah cek, apa data user lain bisa dibuka cuma dari URL?" },
+        { type: "cta", items: ["Simpan buat audit proyekmu", "Bagikan ke teman satu tim"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

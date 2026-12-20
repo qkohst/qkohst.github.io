@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<script>
+window.CONTENT = {
+  slug: "middleware-penjaga-controller",
+  topic: "LARAVEL",
+  accent: "#FF2D20",
+  logo: { icon: "saring" },
+  level: "Menengah",
+  day: "Jumat",
+  date: "5 Februari 2027",
+  headline: "Middleware — Penjaga di Depan Controller",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Pengecekan yang sama ditulis ulang di 20 controller? 🛡️\n\n" +
+    "Itu tanda pekerjaannya salah tempat. Middleware adalah lapisan yang dilewati " +
+    "setiap request sebelum sampai ke controller — tempat yang tepat untuk pertanyaan " +
+    "seperti \"sudah login?\", \"perannya apa?\", atau \"sudah terlalu sering?\".\n\n" +
+    "Kamu sebenarnya sudah memakainya tiap hari: auth, throttle, dan verified semuanya middleware.\n\n" +
+    "Yang perlu diperhatikan: urutannya menentukan hasil, dan tidak semua hal cocok ditaruh di sana. " +
+    "Logika bisnis tetap milik service, bukan middleware.\n\n" +
+    "Pengecekan apa yang masih kamu ulang-ulang di controller? 👇",
+
+  hashtags: ["#laravel", "#php", "#backenddeveloper", "#devtips"],
+
+  slides: [
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "PENGECEKAN SAMA\nDITULIS ULANG\nDI ==20 CONTROLLER==?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Ada lapisan yang dilewati *setiap* request sebelum masuk controller. Di situ tempatnya."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "01",
+      title: "Middleware itu ==lapisan di depan==",
+      blocks: [
+        {
+          type: "steps",
+          items: [
+            "Request masuk dari browser",
+            "Lewat **middleware** satu per satu",
+            "Baru sampai ke controller",
+            "Response balik lewat middleware lagi"
+          ]
+        },
+        {
+          type: "card",
+          text: "Middleware boleh **meneruskan**, **menolak**, atau **mengubah** request di tengah jalan — sebelum controller tahu apa-apa."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "02",
+      title: "Kamu sudah ==memakainya tiap hari==",
+      blocks: [
+        {
+          type: "table",
+          head: ["Middleware", "Tugasnya"],
+          rows: [
+            ["`auth`", "Tolak yang belum login"],
+            ["`verified`", "Tolak yang emailnya belum diverifikasi"],
+            ["`throttle`", "Batasi jumlah permintaan per menit"],
+            ["`signed`", "Pastikan URL-nya belum diubah orang"]
+          ]
+        },
+        {
+          type: "text",
+          text: "Semua itu middleware bawaan. Yang perlu kamu buat sendiri biasanya cuma soal **peran pengguna**."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "03",
+      title: "Membuat ==punya sendiri==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+php artisan make:middleware EnsureUserIsAdmin
+`
+        },
+        {
+          type: "code",
+          lang: "php",
+          file: "EnsureUserIsAdmin.php",
+          code: `
+public function handle($request, Closure $next)
+{
+    if (! $request->user()?->isAdmin()) {
+        abort(403);
+    }
+
+    return $next($request);   // teruskan
+}
+`
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "04",
+      title: "Dipasang di ==route==",
+      blocks: [
+        {
+          type: "code",
+          lang: "php",
+          file: "routes/web.php",
+          code: `
+Route::middleware(['auth', 'admin'])
+    ->prefix('admin')
+    ->group(function () {
+        Route::get('/pengguna', [UserController::class, 'index']);
+        Route::get('/laporan', [LaporanController::class, 'index']);
+    });
+`
+        },
+        {
+          type: "text",
+          text: "Satu baris menjaga seluruh grup. Controller-nya kembali bersih, isinya hanya pekerjaan utamanya."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "05",
+      title: "Yang ==tidak cocok== ditaruh di sini",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Logika bisnis — itu milik **service class**",
+            "Query berat yang hasilnya cuma dipakai satu controller",
+            "Aturan izin per data — itu tugas **Policy**"
+          ]
+        },
+        {
+          type: "card",
+          text: "**Urutan menentukan hasil.** `throttle` sebelum `auth` membatasi semua orang; sesudahnya membatasi per pengguna. Pastikan urutannya memang yang kamu maksud."
+        }
+      ]
+    },
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Middleware ==dipakai untuk==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Pertanyaan yang sama di banyak route",
+            "Penolakan yang terjadi **sebelum** controller jalan",
+            "Hal lintas halaman: bahasa, zona waktu, pencatatan"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Pengecekan apa yang masih kamu ulang-ulang di controller?" },
+        { type: "cta", items: ["Simpan buat rapikan route-mu", "Bagikan ke teman backend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

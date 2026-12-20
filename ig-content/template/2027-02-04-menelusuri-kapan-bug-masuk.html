@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<script>
+window.CONTENT = {
+  slug: "menelusuri-kapan-bug-masuk",
+  topic: "GIT",
+  accent: "#F05133",
+  logo: { brand: "git" },
+  level: "Pemula–Menengah",
+  day: "Kamis",
+  date: "4 Februari 2027",
+  headline: "Menelusuri Kapan Bug Itu Masuk",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Kemarin jalan, sekarang error. Commit mana pelakunya? 🔍\n\n" +
+    "Kebanyakan orang menjawabnya dengan membaca ulang kode sambil menebak. " +
+    "Padahal Git menyimpan seluruh riwayatnya, dan ada perintah khusus untuk menelusurinya.\n\n" +
+    "Yang paling jarang dipakai tapi paling ampuh: git bisect. " +
+    "Dia membagi dua riwayatmu berulang kali sampai ketemu commit tepatnya. " +
+    "Seratus commit selesai dalam tujuh langkah.\n\n" +
+    "Syaratnya satu: commit-mu harus kecil-kecil. Commit raksasa membuat semua alat ini tumpul.\n\n" +
+    "Pernah pakai git bisect? Komen di bawah 👇",
+
+  hashtags: ["#git", "#github", "#devtips", "#tipsprogramming"],
+
+  slides: [
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "KEMARIN JALAN,\nSEKARANG ==ERROR==.\n==SIAPA== PELAKUNYA?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Berhenti menebak sambil membaca ulang kode. Git sudah menyimpan jawabannya — tinggal cara bertanyanya."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "01",
+      title: "Persempit ke ==satu berkas==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+# riwayat satu berkas saja
+git log --oneline -- app/Services/Invoice.php
+
+# ikut tampilkan perubahan barisnya
+git log -p -- app/Services/Invoice.php
+`
+        },
+        {
+          type: "text",
+          text: "Dari ratusan commit, biasanya sisa belasan. Ini langkah pertama yang paling murah."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "02",
+      title: "Cari kapan ==sebaris kode lahir==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+# commit mana yang menambah / menghapus teks ini
+git log -S "round(" --oneline
+`
+        },
+        {
+          type: "card",
+          text: "`-S` mencari **isi perubahan**, bukan pesan commit. Berguna saat kamu ingat potongan kodenya tapi lupa kapan ditulis."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "03",
+      title: "`git blame` untuk ==konteks==, bukan tuduhan",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+git blame -L 40,60 app/Services/Invoice.php
+`
+        },
+        {
+          type: "text",
+          text: "Yang dicari bukan **siapa yang salah**, tapi commit-nya — lalu baca pesan dan perubahan lain di commit itu."
+        },
+        {
+          type: "card",
+          text: "Sering kali barisnya benar saat ditulis, dan baru jadi salah setelah ada perubahan lain menyusul."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "04",
+      title: "`git bisect` ==membagi dua==",
+      blocks: [
+        {
+          type: "code",
+          lang: "bash",
+          file: "terminal",
+          code: `
+git bisect start
+git bisect bad                 # sekarang rusak
+git bisect good v1.4.0         # versi ini masih benar
+
+# Git melompat ke tengah, kamu uji lalu jawab:
+git bisect good    # atau: git bisect bad
+
+git bisect reset               # selesai, kembali
+`
+        },
+        {
+          type: "stats",
+          before: { num: "100", cap: "commit" },
+          after: { num: "7", cap: "langkah uji" }
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "05",
+      title: "Kenapa ==commit kecil== penting",
+      blocks: [
+        {
+          type: "text",
+          text: "Semua perintah di atas menunjuk ke **satu commit**. Kalau commit itu berisi 40 berkas, kamu belum selesai mencari."
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Satu commit = satu perubahan yang bisa dijelaskan satu kalimat",
+            "Pisahkan perapian format dari perubahan perilaku",
+            "Pesan commit menjelaskan **kenapa**, bukan apa"
+          ]
+        }
+      ]
+    },
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Urutan yang ==saya pakai==",
+      blocks: [
+        {
+          type: "list",
+          variant: "num",
+          items: [
+            "`git log -- berkas` untuk mempersempit",
+            "`git log -S` kalau ingat potongan kodenya",
+            "`git bisect` kalau masih belum ketemu juga"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Pernah pakai `git bisect`? Atau masih menebak manual?" },
+        { type: "cta", items: ["Simpan buat debug berikutnya", "Bagikan ke teman satu tim"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

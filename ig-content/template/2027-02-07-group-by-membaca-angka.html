@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<script>
+window.CONTENT = {
+  slug: "group-by-membaca-angka",
+  topic: "SQL",
+  accent: "#00618A",
+  logo: { icon: "batang" },
+  level: "Pemula–Menengah",
+  day: "Minggu",
+  date: "7 Februari 2027",
+  headline: "GROUP BY dan Cara Membaca Angka",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Diminta laporan penjualan per bulan, lalu bingung mulai dari mana? 📊\n\n" +
+    "Jawabannya hampir selalu GROUP BY. Dia memecah data jadi kelompok, " +
+    "lalu COUNT, SUM, atau AVG meringkas tiap kelompok jadi satu angka.\n\n" +
+    "Yang paling sering bikin salah: WHERE dan HAVING dikira sama. " +
+    "WHERE menyaring sebelum dikelompokkan, HAVING sesudahnya. " +
+    "Salah pilih, angkanya ikut salah tanpa error sama sekali.\n\n" +
+    "Laporan apa yang paling sering kamu buat? 👇",
+
+  hashtags: ["#sql", "#mysql", "#database", "#belajarcoding"],
+
+  slides: [
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "BUTUH LAPORAN\n==PER BULAN==?\nINI ==PERINTAHNYA==",
+      blocks: [
+        {
+          type: "lead",
+          text: "Satu perintah yang mengubah ribuan baris jadi tabel ringkas yang bisa dibaca orang non-teknis."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "01",
+      title: "Satu angka dari ==banyak baris==",
+      blocks: [
+        {
+          type: "table",
+          head: ["Fungsi", "Menjawab"],
+          rows: [
+            ["`COUNT(*)`", "Ada berapa baris?"],
+            ["`SUM(total)`", "Berapa jumlahnya?"],
+            ["`AVG(total)`", "Berapa rata-ratanya?"],
+            ["`MAX` / `MIN`", "Paling besar / paling kecil"]
+          ]
+        },
+        {
+          type: "text",
+          text: "Tanpa `GROUP BY`, keempatnya menghasilkan **satu baris** untuk seluruh tabel."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "02",
+      title: "`GROUP BY` ==memecah per kelompok==",
+      blocks: [
+        {
+          type: "code",
+          lang: "sql",
+          file: "query",
+          code: `
+SELECT
+  DATE_FORMAT(tanggal, '%Y-%m') AS bulan,
+  COUNT(*)   AS jumlah_transaksi,
+  SUM(total) AS pendapatan
+FROM penjualan
+GROUP BY bulan
+ORDER BY bulan;
+`
+        },
+        {
+          type: "text",
+          text: "Hasilnya satu baris **per bulan**, bukan satu baris per transaksi."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "03",
+      title: "Kolom yang ==boleh ikut==",
+      blocks: [
+        {
+          type: "code",
+          lang: "sql",
+          file: "salah",
+          tone: "bad",
+          code: `
+SELECT bulan, nama_kasir, SUM(total)
+FROM penjualan
+GROUP BY bulan;      -- nama_kasir yang mana?
+`
+        },
+        {
+          type: "text",
+          text: "Kolom di `SELECT` harus **ikut dikelompokkan** atau dibungkus fungsi agregat. Kalau tidak, hasilnya tidak bisa ditentukan."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "04",
+      title: "`WHERE` vs `HAVING` — ==ini yang sering keliru==",
+      blocks: [
+        {
+          type: "compare",
+          cols: [
+            { head: "WHERE", text: "Menyaring **sebelum** dikelompokkan. Dipakai untuk kolom asli, misal rentang tanggal." },
+            { head: "HAVING", text: "Menyaring **sesudah** dikelompokkan. Dipakai untuk hasil agregat, misal `SUM(total) > 1000000`.", tone: "good" }
+          ]
+        },
+        {
+          type: "code",
+          lang: "sql",
+          file: "query",
+          tone: "good",
+          code: `
+SELECT bulan, SUM(total) AS pendapatan
+FROM penjualan
+WHERE tahun = 2027          -- sebelum
+GROUP BY bulan
+HAVING pendapatan > 10000000;   -- sesudah
+`
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "05",
+      title: "Laporan ==lintas tabel==",
+      blocks: [
+        {
+          type: "code",
+          lang: "sql",
+          file: "query",
+          code: `
+SELECT k.nama, COUNT(*) AS transaksi, SUM(p.total) AS omzet
+FROM penjualan p
+JOIN kasir k ON k.id = p.kasir_id
+GROUP BY k.id, k.nama
+ORDER BY omzet DESC;
+`
+        },
+        {
+          type: "text",
+          text: "`JOIN` dulu untuk mengambil namanya, baru dikelompokkan. Urutan ini yang membentuk laporan per kasir."
+        }
+      ]
+    },
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Yang perlu ==diingat==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "`GROUP BY` menentukan **satu baris per apa**",
+            "Kolom di `SELECT` ikut dikelompokkan atau diagregasi",
+            "`WHERE` sebelum, `HAVING` sesudah"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Laporan apa yang paling sering kamu buat?" },
+        { type: "cta", items: ["Simpan buat bikin laporan", "Bagikan ke teman yang lagi belajar SQL"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

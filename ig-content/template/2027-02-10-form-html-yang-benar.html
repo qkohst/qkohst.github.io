@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<script>
+window.CONTENT = {
+  slug: "form-html-yang-benar",
+  topic: "HTML",
+  accent: "#00A99D",
+  logo: { icon: "isian" },
+  level: "Pemula",
+  day: "Rabu",
+  date: "10 Februari 2027",
+  headline: "Form HTML yang Benar",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Form isian nomor HP tapi di HP keluar keyboard huruf? ⌨️\n\n" +
+    "Itu tanda `type` belum dipakai dengan benar. Satu atribut kecil ini " +
+    "menentukan keyboard apa yang muncul, dan langsung terasa di ponsel.\n\n" +
+    "Ditambah label yang menempel, validasi bawaan browser, dan autocomplete yang tepat, " +
+    "form-mu bisa jauh lebih enak diisi tanpa satu baris JavaScript pun.\n\n" +
+    "Satu hal yang tidak boleh tertukar: validasi browser itu kenyamanan, " +
+    "validasi server itu keamanan. Yang pertama bisa dimatikan siapa saja.\n\n" +
+    "Form apa yang paling bikin kamu malas mengisi? 👇",
+
+  hashtags: ["#html", "#frontend", "#webdesign", "#belajarcoding"],
+
+  slides: [
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "ISIAN ==NOMOR HP==\nTAPI KELUAR\n==KEYBOARD HURUF==?",
+      blocks: [
+        {
+          type: "lead",
+          text: "Lima atribut HTML yang membuat form jauh lebih enak diisi — tanpa JavaScript sama sekali."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "01",
+      title: "`type` mengubah ==keyboard di HP==",
+      blocks: [
+        {
+          type: "table",
+          head: ["type", "Keyboard yang muncul"],
+          rows: [
+            ["`email`", "Ada tombol @ dan titik"],
+            ["`tel`", "Papan angka besar"],
+            ["`number`", "Angka, dengan tombol naik-turun"],
+            ["`date`", "Pemilih tanggal bawaan"]
+          ]
+        },
+        {
+          type: "text",
+          text: "Satu atribut, perbedaannya langsung terasa di ponsel — tempat sebagian besar form diisi."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "02",
+      title: "`label` yang ==menempel==",
+      blocks: [
+        {
+          type: "code",
+          lang: "html",
+          file: "form.html",
+          tone: "good",
+          code: `
+<label for="nama">Nama lengkap</label>
+<input id="nama" name="nama" type="text">
+`
+        },
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Tulisannya **bisa diklik** untuk fokus ke isian",
+            "Area sentuh jadi lebih besar di layar kecil",
+            "Pembaca layar tahu isian itu untuk apa"
+          ]
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "03",
+      title: "Validasi yang ==sudah gratis==",
+      blocks: [
+        {
+          type: "code",
+          lang: "html",
+          file: "form.html",
+          code: `
+<input type="email" required>
+<input type="text" minlength="3" maxlength="50">
+<input type="tel" pattern="08[0-9]{8,11}">
+`
+        },
+        {
+          type: "text",
+          text: "Browser menampilkan pesannya sendiri, dalam bahasa penggunanya, sebelum apa pun dikirim ke server."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "04",
+      title: "`autocomplete` yang ==benar==",
+      blocks: [
+        {
+          type: "code",
+          lang: "html",
+          file: "form.html",
+          code: `
+<input name="nama"   autocomplete="name">
+<input name="email"  autocomplete="email">
+<input name="alamat" autocomplete="street-address">
+`
+        },
+        {
+          type: "card",
+          text: "Dengan nilai yang tepat, pengguna mengisi form panjang dalam satu ketukan. Matikan hanya untuk isian yang memang rahasia."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "05",
+      title: "Yang ==tidak boleh tertukar==",
+      blocks: [
+        {
+          type: "compare",
+          cols: [
+            { head: "Validasi browser", text: "**Kenyamanan.** Cepat dan langsung, tapi bisa dimatikan siapa saja lewat DevTools." },
+            { head: "Validasi server", text: "**Keamanan.** Satu-satunya yang benar-benar menentukan data masuk atau ditolak.", tone: "good" }
+          ]
+        },
+        {
+          type: "text",
+          text: "Pakai keduanya. Tapi jangan pernah menganggap yang pertama sudah cukup."
+        }
+      ]
+    },
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Lima hal yang ==langsung terasa==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "`type` yang sesuai isinya",
+            "`label` + `for` di tiap isian",
+            "`required`, `minlength`, `pattern` seperlunya",
+            "`autocomplete` yang tepat",
+            "Validasi server tetap jalan"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Form apa yang paling bikin kamu malas mengisi?" },
+        { type: "cta", items: ["Simpan buat form berikutnya", "Bagikan ke teman frontend"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

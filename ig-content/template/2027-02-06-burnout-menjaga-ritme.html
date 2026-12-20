@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<script>
+window.CONTENT = {
+  slug: "burnout-menjaga-ritme",
+  topic: "DISKUSI",
+  accent: "#00A99D",
+  logo: { icon: "baterai" },
+  level: "Umum",
+  day: "Sabtu",
+  date: "6 Februari 2027",
+  headline: "Burnout dan Cara Menjaga Ritme",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Masih ngoding tiap hari, tapi sudah lama tidak menikmatinya. 🔋\n\n" +
+    "Burnout bukan malas. Justru tandanya sering muncul pada yang paling rajin — " +
+    "orang yang terus mengerjakan sampai batas antara kerja dan istirahat hilang sama sekali.\n\n" +
+    "Yang sering diabaikan: tidur berantakan, mudah kesal pada kode sendiri, " +
+    "dan menunda-nunda hal yang sebenarnya mudah.\n\n" +
+    "Saya tulis yang benar-benar menolong, dan yang cuma terasa menolong padahal bukan.\n\n" +
+    "Kamu biasanya istirahat dengan cara apa? 👇",
+
+  hashtags: ["#programmerindonesia", "#burnout", "#worklifebalance", "#belajarcoding"],
+
+  slides: [
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "MASIH NGODING,\nTAPI SUDAH TIDAK\n==MENIKMATINYA==",
+      blocks: [
+        {
+          type: "lead",
+          text: "Burnout bukan malas. Tandanya justru muncul pada yang paling rajin."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "01",
+      title: "Tanda yang sering ==diabaikan==",
+      blocks: [
+        {
+          type: "list",
+          variant: "dot",
+          items: [
+            "Tidur berantakan, padahal badan lelah",
+            "Mudah kesal pada kode sendiri yang kemarin biasa saja",
+            "**Menunda hal yang mudah** — bukan yang sulit",
+            "Membuka editor, menatap layar, lalu menutupnya lagi"
+          ]
+        },
+        {
+          type: "card",
+          text: "Ini bukan tanda kemampuanmu turun. Ini tanda tangki sedang kosong."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "02",
+      title: "Penyebab yang ==paling sering==",
+      blocks: [
+        {
+          type: "text",
+          text: "Bukan jam kerja yang panjang. Tapi **tidak ada garis** antara kerja dan istirahat."
+        },
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Notifikasi pekerjaan menyala sampai tengah malam",
+            "Akhir pekan dipakai \"sedikit saja\" membereskan sisa",
+            "Belajar hal baru pun terasa seperti kejar setoran"
+          ]
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "03",
+      title: "Yang ==benar-benar menolong==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Jam berhenti yang **tegas**, bukan \"nanti kalau selesai\"",
+            "Satu hari penuh tanpa layar kerja, tiap minggu",
+            "Olahraga ringan — yang penting rutin, bukan berat",
+            "Bicara ke orang lain, bukan dipendam sendiri"
+          ]
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "04",
+      title: "Yang cuma ==terasa== menolong",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "Scroll media sosial sampai larut — otak tidak istirahat",
+            "Ganti proyek baru tiap kali bosan",
+            "Beli alat atau kursus baru, berharap semangat ikut datang"
+          ]
+        },
+        {
+          type: "card",
+          text: "Ketiganya memberi rasa lega sebentar, lalu meninggalkan lelah yang sama — kadang lebih."
+        }
+      ]
+    },
+    {
+      type: "closing",
+      eyebrow: "Giliran kamu",
+      dots: ["tr", "bl"],
+      title: "Istirahat itu ==bagian dari kerja==",
+      blocks: [
+        {
+          type: "card",
+          text: "Karier ini panjang. Yang bertahan bukan yang paling kencang setahun, tapi yang ritmenya bisa dijaga bertahun-tahun."
+        },
+        { type: "ask", label: "Giliran kamu", text: "Kamu biasanya istirahat dengan cara apa?" },
+        { type: "cta", items: ["Simpan buat pengingat", "Bagikan ke teman yang lagi kelelahan"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

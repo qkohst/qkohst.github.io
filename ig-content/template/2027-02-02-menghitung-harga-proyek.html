@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel @qkoh_st</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/carousel.css">
+</head>
+<body>
+
+<div class="workbench">
+  <header class="workbench__head">
+    <h1>Carousel @qkoh_st</h1>
+    <p>Memuat…</p>
+  </header>
+
+  <!-- Toolbar & panel caption TIDAK ikut ter-export ke PNG -->
+  <div class="toolbar">
+    <span class="toolbar__label">Zoom preview</span>
+    <button class="btn is-active" type="button" data-scale="auto">Pas 3 kolom</button>
+    <button class="btn" type="button" data-scale="0.42">42%</button>
+    <button class="btn" type="button" data-scale="0.6">60%</button>
+    <button class="btn" type="button" data-scale="1">100%</button>
+    <span class="toolbar__spacer"></span>
+    <button class="btn btn--primary" type="button" id="download-all">Download semua PNG</button>
+  </div>
+
+  <div class="warnings" id="warnings"></div>
+
+  <!-- Slide dirender ke sini oleh js/carousel.js -->
+  <div class="deck" id="deck"></div>
+
+  <section class="caption-panel" id="caption">
+    <h2>Caption &amp; hashtag</h2>
+    <pre></pre>
+    <button class="btn js-copy" type="button">Copy caption</button>
+    <p class="caption-panel__meta"></p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/logos.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/carousel.js"></script>
+
+<script>
+window.CONTENT = {
+  slug: "menghitung-harga-proyek",
+  topic: "HARGA PROYEK",
+  accent: "#00A99D",
+  logo: { icon: "kalkulator" },
+  level: "Umum",
+  day: "Selasa",
+  date: "2 Februari 2027",
+  headline: "Menghitung Harga Proyek Tanpa Rugi",
+
+  socials: { fb: "Qkoh Santoso", ig: "qkoh_st", yt: "qkoh st" },
+
+  caption:
+    "Dibayar 3 juta, dikerjakan 3 bulan. Pernah? 😮‍💨\n\n" +
+    "Kesalahan yang hampir semua orang lakukan di proyek pertama: menghitung harga dari " +
+    "perasaan, bukan dari jam kerja. Lalu revisi datang, rapat bertambah, pelatihan diminta, " +
+    "dan angka tadi sudah lama tidak masuk akal.\n\n" +
+    "Yang paling sering lupa dihitung bukan koding-nya. Tapi semua yang mengelilinginya.\n\n" +
+    "Saya tulis cara hitung yang saya pakai sendiri, termasuk tanda-tanda proyek bakal membengkak " +
+    "sebelum kamu terlanjur menyepakati harganya.\n\n" +
+    "Proyek paling rugi yang pernah kamu ambil berapa? Cerita di komentar 👇",
+
+  hashtags: ["#freelance", "#webdeveloper", "#programmerindonesia", "#tipsfreelance"],
+
+  slides: [
+    {
+      type: "cover",
+      titleSize: "sm",
+      title: "DIBAYAR ==3 JUTA==,\nDIKERJAKAN\n==3 BULAN==",
+      blocks: [
+        {
+          type: "lead",
+          text: "Bukan karena kamu lambat. Tapi karena yang dihitung cuma *koding*-nya, bukan seluruh pekerjaannya."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "01",
+      title: "Mulai dari ==jam==, bukan perasaan",
+      blocks: [
+        {
+          type: "steps",
+          items: [
+            "Pecah pekerjaan jadi daftar fitur sekecil mungkin",
+            "Perkirakan jam tiap fitur, lalu **kalikan 1,5**",
+            "Kalikan tarif per jam yang kamu tetapkan",
+            "Tambahkan biaya di luar koding (slide berikutnya)"
+          ]
+        },
+        {
+          type: "card",
+          text: "Pengali **1,5** itu bukan markup. Itu jarak antara perkiraan dan kenyataan yang selalu ada di tiap proyek."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "02",
+      title: "Yang paling sering ==lupa dihitung==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "**Revisi** — berapa putaran yang masuk harga?",
+            "**Rapat** dan balas pesan di luar jam kerja",
+            "**Migrasi data lama** dari Excel atau sistem sebelumnya",
+            "**Pelatihan** pengguna sampai benar-benar terbiasa",
+            "**Perawatan** setelah rilis: hosting, perbaikan, perubahan kecil"
+          ]
+        },
+        {
+          type: "text",
+          text: "Lima hal ini sering memakan waktu **sebanyak koding-nya sendiri**."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "03",
+      title: "Borongan atau ==per tahap==?",
+      blocks: [
+        {
+          type: "compare",
+          cols: [
+            { head: "Harga borongan", text: "Cocok kalau lingkupnya **jelas dan tertulis**. Risikonya kamu yang tanggung kalau meleset." },
+            { head: "Per tahap", text: "Cocok untuk proyek yang arahnya masih bisa berubah. Bayar per tahap selesai.", tone: "good" }
+          ]
+        },
+        {
+          type: "card",
+          text: "Apa pun yang dipilih, **tulis lingkupnya**. Yang tidak tertulis akan dianggap termasuk."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "04",
+      title: "Tanda proyek bakal ==membengkak==",
+      blocks: [
+        {
+          type: "list",
+          variant: "cross",
+          items: [
+            "\"Fiturnya nanti kita bahas sambil jalan\"",
+            "Yang memutuskan lebih dari satu orang, dan belum sepakat",
+            "\"Mirip aplikasi X saja\" tanpa daftar fitur",
+            "Minta diskon besar dengan janji **proyek berikutnya**"
+          ]
+        },
+        {
+          type: "card",
+          text: "Bukan berarti harus ditolak. Tapi harganya perlu menanggung risikonya, atau lingkupnya dikunci dulu."
+        }
+      ]
+    },
+    {
+      type: "content",
+      step: "05",
+      title: "Menaikkan harga ==tanpa kehilangan klien==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Naikkan untuk **klien baru** dulu, bukan yang berjalan",
+            "Tunjukkan hasil proyek sebelumnya, bukan daftar teknologi",
+            "Tawarkan paket perawatan, bukan sekadar harga bangun"
+          ]
+        },
+        {
+          type: "card",
+          title: "Yang saya pelajari",
+          text: "Klien yang pergi karena harga naik sedikit, biasanya memang yang paling banyak menyita waktu."
+        }
+      ]
+    },
+    {
+      type: "closing",
+      eyebrow: "Ringkasan",
+      dots: ["tr", "bl"],
+      title: "Harga yang ==masuk akal==",
+      blocks: [
+        {
+          type: "list",
+          variant: "check",
+          items: [
+            "Dihitung dari jam, lalu dikali 1,5",
+            "Sudah termasuk revisi, migrasi, dan pelatihan",
+            "Lingkupnya tertulis sebelum mulai"
+          ]
+        },
+        { type: "ask", label: "Giliran kamu", text: "Proyek paling rugi yang pernah kamu ambil berapa?" },
+        { type: "cta", items: ["Simpan buat penawaran berikutnya", "Bagikan ke teman yang baru mulai freelance"] }
+      ]
+    }
+  ]
+};
+
+/* carousel.js merender otomatis saat DOMContentLoaded; script ini berada
+   setelahnya sehingga perlu dirender ulang bila event sudah lewat. */
+if (document.readyState !== "loading" && window.QKCarousel) {
+  window.QKCarousel.render(window.CONTENT);
+}
+</script>
+</body>
+</html>

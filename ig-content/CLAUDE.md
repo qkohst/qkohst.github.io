@@ -23,6 +23,7 @@
   - ❌ Jangan lebih dari 1 postingan promosi per minggu.
   - ❌ Jangan pakai badge inisial huruf sebagai logo cover — pakai logo resmi / ikon di `js/logos.js` (§5).
   - ❌ Jangan pasang strip aksen teal vertikal di tepi kiri slide (§3.4).
+  - ❌ **Jangan memakai ikon/logo cover yang sama dua kali dalam satu rentang rencana** (§5.1).
 
 ---
 
@@ -207,6 +208,27 @@ Cara membuat hari baru: copy file hari sebelumnya, ganti nama sesuai tanggal, la
 `code` (`lang`, `file`, `tone: neutral|bad|good`) · `compare` (2 kolom) · `table` · `chips` ·
 `stats` (before/after) · `illu` · `shot` (screenshot produk) · `ask` (pertanyaan interaksi) · `cta` · `spacer`
 
+### 5.1 Satu ikon hanya untuk satu postingan per rentang
+
+**Dalam satu rentang rencana (biasanya satu bulan), tiap postingan wajib memakai ikon/logo cover yang berbeda.** Tidak boleh ada yang dipakai dua kali.
+
+Alasannya tampilan feed: cover adalah hal pertama yang dilihat, dan ikon yang berulang membuat postingan berbeda terlihat seperti unggahan yang sama. Januari 2027 sempat memakai 8 ikon untuk 31 postingan (`roadmap` 6×, `mysql` 5×, `laravel` 5×) — itu yang diperbaiki.
+
+Cara menerapkannya:
+
+1. **Pilih ikon dari topik postingan itu sendiri, bukan dari tema harinya.** Lima postingan Laravel dalam sebulan bukan berarti lima logo Laravel — `migrasi` untuk migration, `antrean` untuk queue, `cache` untuk cache, dan seterusnya. Warna `accent` yang tetap merah Laravel sudah cukup menandai teknologinya (§3.2).
+2. **Kalau belum ada ikon yang cocok, gambar baru** di `js/logos.js` — jangan memaksakan ikon lama yang maknanya jauh. Ikut gaya yang ada: `viewBox` 24×24, `sw: 1.5`, garis saja tanpa isian, ujung membulat.
+3. **Logo brand (`git`, `laravel`, `mysql`, …) boleh muncul lagi di rentang berikutnya** — itu identitas teknologi, bukan hiasan. Yang tidak boleh berulang adalah di dalam satu rentang yang sama. Ikon generik sebaiknya tetap diganti antar rentang supaya feed tidak terasa monoton.
+4. **Periksa sebelum selesai.** Dari folder `template/`:
+
+   ```bash
+   for f in 2027-01-*.html; do grep -m1 -oE 'logo: {[^}]*}' "$f"; done | sort | uniq -c | sort -rn
+   ```
+
+   Setiap baris harus berangka **1**. Angka lebih dari 1 berarti ada ikon yang dipakai ulang.
+
+> Lembar kontak seluruh ikon bisa dibuat cepat dengan halaman sementara yang me-render `window.QKLogos.icons` dalam kisi — jauh lebih cepat daripada memeriksa ikon satu per satu lewat cover.
+
 **Pustaka screenshot produk** (`js/shots-<produk>.js`) — untuk postingan promosi produk nyata:
 
 ```js
@@ -277,6 +299,7 @@ Ketika diminta membuat rencana untuk rentang tanggal tertentu, **ikuti struktur 
 1. Judul + catatan acuan ke CLAUDE.md
 2. Tabel **ritme mingguan** berisi hari, tanggal, tema, tingkat, dan **status** file HTML-nya
 3. Satu bagian per hari, masing-masing memuat: tujuan (jika perlu), `accent` + `logo` cover, cover, rincian isi per slide, penutup, caption, hashtag
+   > **Tiap hari wajib dapat ikon cover yang berbeda** — lihat §5.1. Tentukan ikonnya sejak menyusun rencana, jangan menunggu file HTML-nya dibuat.
 4. Bagian **langkah berikutnya**
 5. Bagian **topik yang sudah terpakai** pada rentang itu
 

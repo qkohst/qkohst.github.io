@@ -27,6 +27,26 @@ window.QKLogos = {
     vuedotjs: { color: "#4FC08D", d: "M24,1.61H14.06L12,5.16,9.94,1.61H0L12,22.39ZM12,14.08,5.16,2.23H9.59L12,6.41l2.41-4.18h4.43Z" },
   },
   icons: {
+    sampah: { vb: "0 0 24 24", sw: 1.5, inner: "<path d='M3.5 6h17' /> <path d='M8.5 6V4.5A1.5 1.5 0 0 1 10 3h4a1.5 1.5 0 0 1 1.5 1.5V6' /> <path d='M5.5 6v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V6' /> <path d='M10 11v5M14 11v5' />" },
+    peringatan: { vb: "0 0 24 24", sw: 1.5, inner: "<path d='M10.3 3.9 2.6 17.1a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z' /> <path d='M12 9.5v4' /> <path d='M12 17h.01' />" },
+    obrolan: { vb: "0 0 24 24", sw: 1.5, inner: "<path d='M8.5 14.5H6l-3 3V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2' /> <path d='M21 20.5l-2.5-2.5H13a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2Z' />" },
+    kuas: { vb: "0 0 24 24", sw: 1.5, inner: "<path d='M16.5 3.5a2.1 2.1 0 0 1 3 3L11 15l-4 1 1-4Z' /> <path d='M14.5 5.5l3 3' /> <path d='M6 17c-1.5 1.5-1 4-4 4 1-1.5.5-3 1.5-4a1.8 1.8 0 0 1 2.5 0Z' />" },
+    putaran: { vb: "0 0 24 24", sw: 1.5, inner: "<path d='M21 12a9 9 0 1 1-2.6-6.4' /> <path d='M21 4v5h-5' /> <path d='m9 12 2 2 4-4' />" },
+    catatan: { vb: "0 0 24 24", sw: 1.5, inner: "<rect x='3' y='3' width='18' height='18' rx='2.5' /> <path d='M7 8h4M7 12h7M7 16h5' /> <circle cx='17.5' cy='8' r='1.2' />" },
+    topeng: { vb: "0 0 24 24", sw: 1.5, inner: "<path d='M3 7.5c0-1.4 1.2-2.5 2.6-2.5h12.8c1.4 0 2.6 1.1 2.6 2.5 0 5-2 11.5-6.5 11.5-1.6 0-2.1-1.4-2.5-2.5-.4 1.1-.9 2.5-2.5 2.5C5 19 3 12.5 3 7.5Z' /> <path d='M8 10h1.5M14.5 10H16' />" },
+    jejak: { vb: "0 0 24 24", sw: 1.5, inner: "<path d='M6 3.5c1.7 0 2.8 1.6 2.5 3.6-.3 1.8-1 3-2.5 3S3.2 8.9 3 7.1C2.7 5.1 4.3 3.5 6 3.5Z' /> <path d='M4 14c0-1.2 1-2 2-2s2 .8 2 2c0 1.6-.6 2.5-2 2.5S4 15.6 4 14Z' /> <path d='M18 8.5c1.7 0 3.3 1.6 3 3.6-.3 1.8-1 3-2.5 3s-2.2-1.2-2.5-3c-.3-2 .3-3.6 2-3.6Z' /> <path d='M16 19c0-1.2 1-2 2-2s2 .8 2 2c0 1.6-.6 2.5-2 2.5s-2-.9-2-2.5Z' />" },
+    paket: { vb: "0 0 24 24", sw: 1.5, inner: "<path d='m12 2.5 9 4.5v10l-9 4.5-9-4.5V7Z' /> <path d='m3 7 9 4.5L21 7' /> <path d='M12 11.5v10' /> <path d='m7.5 4.75 9 4.5' />" },
+    labu: { vb: "0 0 24 24", sw: 1.5, inner: "<path d='M9.5 2.5v6.2L4.2 17.8A2.4 2.4 0 0 0 6.3 21.5h11.4a2.4 2.4 0 0 0 2.1-3.7L14.5 8.7V2.5' /> <path d='M8 2.5h8' /> <path d='M7 15.5h10' />" },
+    kalkulator: { vb: "0 0 24 24", sw: 1.5, inner: "<rect x='4' y='2.5' width='16' height='19' rx='2.5' /> <rect x='7.5' y='6' width='9' height='3.5' rx='1' /> <path d='M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01' />" },
+    kodetag: { vb: "0 0 24 24", sw: 1.5, inner: "<path d='m8 8-4 4 4 4' /> <path d='m16 8 4 4-4 4' /> <path d='m13.5 5-3 14' />" },
+    saring: { vb: "0 0 24 24", sw: 1.5, inner: "<path d='M3 5h18' /> <path d='M6.5 11h11' /> <path d='M10 17h4' /> <path d='M12 17v4' />" },
+    baterai: { vb: "0 0 24 24", sw: 1.5, inner: "<rect x='2.5' y='7' width='16' height='10' rx='2.5' /> <path d='M21.5 10.5v3' /> <path d='M6 10.5v3' />" },
+    batang: { vb: "0 0 24 24", sw: 1.5, inner: "<path d='M3 21h18' /> <rect x='5' y='12' width='3.5' height='6' rx='1' /> <rect x='10.25' y='7' width='3.5' height='11' rx='1' /> <rect x='15.5' y='14.5' width='3.5' height='3.5' rx='1' />" },
+    ssl: { vb: "0 0 24 24", sw: 1.5, inner: "<rect x='2.5' y='4.5' width='19' height='15' rx='2.5' /> <path d='M2.5 9h19' /> <rect x='9.5' y='12' width='5' height='4' rx='1' /> <path d='M10.75 12v-1.25a1.25 1.25 0 0 1 2.5 0V12' />" },
+    sekolah: { vb: "0 0 24 24", sw: 1.5, inner: "<path d='m12 3 9 4-9 4-9-4 9-4Z' /> <path d='M5 9v6.5c0 1.9 3.1 3.5 7 3.5s7-1.6 7-3.5V9' /> <path d='M21 7v6' />" },
+    isian: { vb: "0 0 24 24", sw: 1.5, inner: "<rect x='2.5' y='7' width='19' height='10' rx='2.5' /> <path d='M6.5 10v4' /> <path d='M10 12h7' />" },
+    label: { vb: "0 0 24 24", sw: 1.5, inner: "<path d='M3 11.5V4.5a1.5 1.5 0 0 1 1.5-1.5h7a2 2 0 0 1 1.4.6l7 7a2 2 0 0 1 0 2.8l-7 7a2 2 0 0 1-2.8 0l-7-7a2 2 0 0 1-.6-1.4Z' /> <circle cx='7.5' cy='7.5' r='1.3' />" },
+    bahasa: { vb: "0 0 24 24", sw: 1.5, inner: "<circle cx='12' cy='12' r='9.5' /> <path d='M2.5 12h19' /> <path d='M12 2.5a14 14 0 0 1 0 19' /> <path d='M12 2.5a14 14 0 0 0 0 19' />" },
     formulir: { vb: "0 0 24 24", sw: 1.5, inner: "<path d='M14 2.5H5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h4' /> <path d='M14 2.5v13' /> <path d='M6.5 7h5M6.5 11h5' /> <circle cx='17' cy='17' r='4.5' /> <path d='m15.1 17 1.4 1.4 2.6-2.8' />" },
     alur: { vb: "0 0 24 24", sw: 1.5, inner: "<path d='m2.5 6.2 1.7 1.7 3.3-3.4' /> <path d='m2.5 12.2 1.7 1.7 3.3-3.4' /> <path d='m2.5 18.2 1.7 1.7 3.3-3.4' /> <path d='M11 6h10.5M11 12h10.5M11 18h10.5' />" },
     gedung: { vb: "0 0 24 24", sw: 1.5, inner: "<rect x='3' y='3' width='9' height='18' rx='1.5' /> <rect x='12' y='9' width='9' height='12' rx='1.5' /> <path d='M6 7h3M6 11h3M6 15h3M15.5 13h2.5M15.5 17h2.5' />" },
@@ -127,6 +147,32 @@ window.QKLogos = {
    Palet: teal merek + emas, supaya tetap satu keluarga dengan feed.
    ========================================================================== */
 window.QKEventArt = {
+  /* Lampion gantung — lambang Imlek yang paling dikenal. Palet tetap
+     teal + emas seperti ilustrasi event lain, bukan merah, supaya satu
+     keluarga dengan feed. */
+  imlek:
+    /* tali gantung */
+    "<path d='M100 8v38M44 24v30M156 24v30' stroke='#E0A528' stroke-width='4' stroke-linecap='round'/>" +
+    /* lampion kecil kiri */
+    "<rect x='30' y='54' width='28' height='8' rx='2' fill='#E0A528'/>" +
+    "<ellipse cx='44' cy='86' rx='17' ry='24' fill='#00A99D'/>" +
+    "<rect x='30' y='110' width='28' height='8' rx='2' fill='#E0A528'/>" +
+    "<path d='M44 118v16' stroke='#E0A528' stroke-width='4' stroke-linecap='round'/>" +
+    /* lampion kecil kanan */
+    "<rect x='142' y='54' width='28' height='8' rx='2' fill='#E0A528'/>" +
+    "<ellipse cx='156' cy='86' rx='17' ry='24' fill='#00A99D'/>" +
+    "<rect x='142' y='110' width='28' height='8' rx='2' fill='#E0A528'/>" +
+    "<path d='M156 118v16' stroke='#E0A528' stroke-width='4' stroke-linecap='round'/>" +
+    /* lampion utama */
+    "<rect x='74' y='44' width='52' height='11' rx='2' fill='#E0A528'/>" +
+    "<ellipse cx='100' cy='99' rx='38' ry='44' fill='#00A99D'/>" +
+    "<g stroke='#fff' stroke-width='3' fill='none' opacity='.7'>" +
+    "<path d='M100 56v86'/><path d='M79 63a62 62 0 0 0 0 72'/><path d='M121 63a62 62 0 0 1 0 72'/></g>" +
+    "<rect x='74' y='143' width='52' height='11' rx='2' fill='#E0A528'/>" +
+    /* rumbai */
+    "<g stroke='#E0A528' stroke-width='4' stroke-linecap='round'>" +
+    "<path d='M100 154v26M90 154v20M110 154v20'/></g>" +
+    "<circle cx='100' cy='186' r='7' fill='#E0A528'/>",
   natal:
     "<path d='M100 12l5 12 12 5-12 5-5 12-5-12-12-5 12-5z' fill='#E0A528'/>" +
     "<path d='M100 40 62 96h76z' fill='#00A99D'/>" +

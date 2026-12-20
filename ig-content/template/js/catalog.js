@@ -165,7 +165,7 @@ window.QKCatalog = [
         "time": "19:00 WIB",
         "reason": "Hari promosi tetap 19:00 — pembaca butuh waktu membuka profil dan mengirim DM. Konten edukasi hari ini digeser ke 11:00.",
         "special": true,
-        "scheduled": false,
+        "scheduled": true,
         "date": "22 Desember 2026",
         "day": "Selasa",
         "topic": "ST SMARTPOINT",
